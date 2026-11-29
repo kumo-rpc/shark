@@ -51,7 +51,7 @@ annotation key = "point";
 struct Point {
     required int64 x @ 1 = 0;
     optional int64 y @ 2;
-    atomic int32 z @ 3 = 1;
+    required int32 z @ 3 = 1;
     constexpr int32 zero @ 4 = 0;
     enum class Kind : int32 {
         NONE = 0;

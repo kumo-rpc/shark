@@ -45,14 +45,12 @@ namespace shark {
         CONTAINER_MAX = MAP,
     };
 
-    /// Field qualifier. The four values do not combine.
+    /// Field qualifier. The three values do not combine.
     /// CONSTEXPR requires a ConstValueParser and is not serialized.
-    /// ATOMIC has the same presence as REQUIRED and is accessed atomically.
     enum class FieldLabel : uint8_t {
         REQUIRED,
         OPTIONAL,
         CONSTEXPR,
-        ATOMIC,
     };
 
 
@@ -74,7 +72,6 @@ namespace shark {
     static constexpr std::string_view kRequiredKey    = "required";
     static constexpr std::string_view kOptionalKey    = "optional";
     static constexpr std::string_view kConstExprKey   = "constexpr";
-    static constexpr std::string_view kAtomicKey      = "atomic";
 
     ///////////////////////////////////////////////////////////////////////
     /// global annotation keys

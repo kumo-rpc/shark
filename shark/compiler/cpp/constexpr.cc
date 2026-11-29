@@ -78,14 +78,6 @@ std::string escape_printer(const std::string& text) {
     return out;
 }
 
-bool atomic_integer(const SchemaType* type) {
-    if (!type_is_integer(type)) {
-        return false;
-    }
-    const PhysicalType phy = type->phy_type();
-    return phy != PhysicalType::INT128 && phy != PhysicalType::UINT128;
-}
-
 void report_constexpr(bool report, const std::string& where, const char* tail) {
     if (report) {
         shark::common::report_error(where + tail);
@@ -234,12 +226,7 @@ std::string value_text(const SchemaTypeName* written, const SchemaType* type, co
 }
 
 std::string member_initializer(const SchemaField* field, const SchemaConstValue* value, const std::string& where, bool report) {
-    const SchemaType* type_info = field->type();
-    if (field->label() == FieldLabel::ATOMIC && !atomic_integer(type_info)) {
-        report_constexpr(report, where, " constexpr value is not supported");
-        return {};
-    }
-    return value_text(field->type_name(), type_info, value, field, where, report);
+    return value_text(field->type_name(), field->type(), value, field, where, report);
 }
 
 const SchemaField* named_field(const SchemaStruct* item, const SchemaConstValue* key) {
@@ -295,11 +282,7 @@ std::string struct_initializer(const SchemaStruct* item, const SchemaConstValue*
             report_constexpr(report, field->full_name(), " field name is not a C++ member name");
             return {};
         }
-        std::string piece = field->label() == FieldLabel::ATOMIC ? "{}" : "std::nullopt";
-        if (field->label() == FieldLabel::ATOMIC && !atomic_integer(field->type())) {
-            report_constexpr(report, where, " constexpr value is not supported");
-            return {};
-        }
+        std::string piece = "std::nullopt";
         const auto found = given.find(field);
         if (found != given.end()) {
             piece = member_initializer(field, found->second, where, report);

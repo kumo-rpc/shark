@@ -179,7 +179,7 @@ namespace {
 
     bool is_field_label(const Token& t) {
         return t.type == TokenType::BareWord
-            && (t == kRequiredKey || t == kOptionalKey || t == kConstExprKey || t == kAtomicKey);
+            && (t == kRequiredKey || t == kOptionalKey || t == kConstExprKey);
     }
 
 } // namespace

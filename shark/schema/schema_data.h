@@ -254,7 +254,6 @@ namespace shark::schema {
         REQUIRED,
         OPTIONAL,
         CONSTEXPR,
-        ATOMIC,
     };
 
     struct FieldInfo {

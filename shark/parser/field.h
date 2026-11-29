@@ -31,9 +31,8 @@ namespace shark::parser {
 
     // required: the field is present and serialized.
     // optional: the field may be absent.
-    // atomic: same presence as required, and the generated field is atomic.
     // constexpr: a public compile-time constant. It is not serialized.
-    // These four qualifiers do not combine. `static` is not a field qualifier.
+    // These three qualifiers do not combine. `static` is not a field qualifier.
     class FieldParser : public SymbolNode {
     public:
         friend class RegistryPool;

@@ -63,8 +63,6 @@ namespace shark::parser {
             label = FieldLabel::OPTIONAL;
         } else if (t == kConstExprKey) {
             label = FieldLabel::CONSTEXPR;
-        } else if (t == kAtomicKey) {
-            label = FieldLabel::ATOMIC;
         } else {
             report_error(ErrorType::SYNTAX, "expected a field label, but got `%s`", t.view());
             return false;

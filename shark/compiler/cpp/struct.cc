@@ -127,14 +127,6 @@ std::string tailing_comment(const SchemaField* field) {
     return tail;
 }
 
-bool atomic_integer(const SchemaType* type) {
-    if (!type_is_integer(type)) {
-        return false;
-    }
-    const PhysicalType phy = type->phy_type();
-    return phy != PhysicalType::INT128 && phy != PhysicalType::UINT128;
-}
-
 std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
     std::vector<const SchemaStruct*> structs;
     for (uint32_t i = 0; i < item->nested_type_size(); ++i) {
@@ -389,12 +381,6 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
             member["type"] = type;
             member["name"] = field->name();
             const std::string value = field_default(field, type);
-            const bool atomic = field->label() == FieldLabel::ATOMIC;
-            if (atomic && !atomic_integer(field->type())) {
-                shark::common::report_error(field->full_name() + " atomic field type is not supported");
-                continue;
-            }
-            member["prefix"] = atomic ? "std::atomic<" : "std::optional<";
             member["id"] = std::to_string(field->id());
             print_leading_comments(printer, field);
             printer.print(member, "/// @$id$\n");
@@ -403,11 +389,11 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
                 member["tail"] = tail;
             }
             if (value.empty()) {
-                printer.print(member, tail.empty() ? "$prefix$$type$> $name$;\n" : "$prefix$$type$> $name$; $tail$\n");
+                printer.print(member, tail.empty() ? "std::optional<$type$> $name$;\n" : "std::optional<$type$> $name$; $tail$\n");
                 continue;
             }
             member["value"] = value;
-            printer.print(member, tail.empty() ? "$prefix$$type$> $name${$value$};\n" : "$prefix$$type$> $name${$value$}; $tail$\n");
+            printer.print(member, tail.empty() ? "std::optional<$type$> $name${$value$};\n" : "std::optional<$type$> $name${$value$}; $tail$\n");
         }
         printer.outdent();
         printer.print("};\n");
