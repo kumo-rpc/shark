@@ -135,14 +135,18 @@ type string;
 /// Ordered list. One type parameter.
 annotation.builtin phy_type = "LIST";
 annotation.builtin traits = ["is_container"];
+annotation.cpp list = "std::vector";
+annotation.cpp include = "vector";
 struct list<T> {};
 
 /// Unique keys. One type parameter.
 annotation.builtin phy_type = "SET";
 annotation.builtin traits = ["is_container"];
+annotation.cpp set = "std::set";
 struct set<K> {};
 
 /// Key to value mapping. Two type parameters.
 annotation.builtin phy_type = "MAP";
 annotation.builtin traits = ["is_container"];
+annotation.cpp map = "std::map";
 struct map<K[is_integer or is_string], V> {};

@@ -17,6 +17,7 @@
 #include <shark/schema/schema_pool_api.h>
 #include <shark/common/clog.h>
 
+#include <set>
 #include <string>
 #include <string_view>
 #include <variant>
@@ -144,6 +145,84 @@ namespace shark {
                 return nullptr;
             }
             return static_cast<const ServletBase*>(symbol);
+        }
+
+        std::string type_key(const TypeName& type) {
+            if (type.type_ != nullptr && type.arguments_.empty() && !type.type_->full_name_.empty()) {
+                return type.type_->full_name_;
+            }
+            std::string out = type.name_;
+            if (type.arguments_.empty()) {
+                return out;
+            }
+            out.push_back('<');
+            for (std::size_t i = 0; i < type.arguments_.size(); ++i) {
+                if (i != 0) {
+                    out.append(",");
+                }
+                out.append(type_key(type.arguments_[i]));
+            }
+            out.push_back('>');
+            return out;
+        }
+
+        ServletBase* instantiate_servlet(SchemaPoolBase* pool, const ServletBase* generic, const TypeName& use) {
+            const std::string suffix = type_key(use).substr(use.name_.size());
+            const std::string full_name = generic->full_name_ + suffix;
+            if (SymbolBase* existing = pool->get_symbol(full_name)) {
+                if (existing->symbol_type_ != SymbolType::SERVLET) {
+                    shark::common::report_error("servlet `" + full_name + "` instantiation is not a servlet");
+                    return nullptr;
+                }
+                return static_cast<ServletBase*>(existing);
+            }
+            ServletBase* instance = pool->create<ServletBase>();
+            instance->symbol_type_ = SymbolType::SERVLET;
+            instance->source_location_ = generic->source_location_;
+            instance->name_ = use;
+            instance->name_.name_ = generic->name_.name_;
+            instance->full_name_ = full_name;
+            instance->full_name_without_package_ = generic->full_name_without_package_ + suffix;
+            instance->method_ = generic->method_;
+            instance->container_ = generic->container_;
+            if (!pool->add_symbol(instance)) {
+                shark::common::report_error("servlet `" + full_name + "` instantiation was not registered");
+                return nullptr;
+            }
+            return instance;
+        }
+
+        StructBase* instantiate_struct(SchemaPoolBase* pool, const StructBase* generic, const TypeName& use) {
+            const std::string suffix = type_key(use).substr(use.name_.size());
+            const std::string full_name = generic->full_name_ + suffix;
+            if (SymbolBase* existing = pool->get_symbol(full_name)) {
+                if (existing->symbol_type_ != SymbolType::STRUCT) {
+                    shark::common::report_error("struct `" + full_name + "` instantiation is not a struct");
+                    return nullptr;
+                }
+                return static_cast<StructBase*>(existing);
+            }
+            StructBase* instance = pool->create<StructBase>();
+            instance->symbol_type_ = SymbolType::STRUCT;
+            instance->source_location_ = generic->source_location_;
+            instance->name_ = use;
+            instance->name_.name_ = generic->name_.name_;
+            instance->full_name_ = full_name;
+            instance->full_name_without_package_ = generic->full_name_without_package_ + suffix;
+            instance->annotations_ = generic->annotations_;
+            instance->fields_ = generic->fields_;
+            instance->nested_types_ = generic->nested_types_;
+            instance->nested_enums_ = generic->nested_enums_;
+            instance->aliases_ = generic->aliases_;
+            instance->phy_type_ = generic->phy_type_;
+            instance->generic_ = generic->generic_;
+            instance->is_union_ = generic->is_union_;
+            instance->container_ = generic->container_;
+            if (!pool->add_symbol(instance)) {
+                shark::common::report_error("struct `" + full_name + "` instantiation was not registered");
+                return nullptr;
+            }
+            return instance;
         }
 
         std::string located(const FileBase* file, const SourceLocation& location, std::string_view level, const std::string& message) {
@@ -289,44 +368,131 @@ namespace shark {
             return static_cast<const TypeInfo*>(symbol);
         }
 
-        void bind_type_name(SchemaPoolBase* pool, const FileBase* file, TypeName& type) {
+        bool bind_type_name(SchemaPoolBase* pool, const FileBase* file, TypeName& type, const SourceLocation& location) {
             if (!type.is_parameter_) {
                 type.type_ = lookup_type(pool, file, type);
             }
             for (TypeName& argument : type.arguments_) {
-                bind_type_name(pool, file, argument);
+                if (!bind_type_name(pool, file, argument, location)) {
+                    return false;
+                }
             }
+            if (type.type_ != nullptr && type.type_->symbol_type_ == SymbolType::STRUCT && !type.arguments_.empty()) {
+                const StructBase* generic = static_cast<const StructBase*>(type.type_);
+                if (generic->generic_) {
+                    if (!check_type_arguments(pool, file, location, type)) {
+                        return false;
+                    }
+                    StructBase* instance = instantiate_struct(pool, generic, type);
+                    if (instance == nullptr) {
+                        return false;
+                    }
+                    type.type_ = instance;
+                }
+            }
+            return true;
         }
 
-        void bind_field(SchemaPoolBase* pool, const FileBase* file, FieldBase* field) {
+        bool bind_field(SchemaPoolBase* pool, const FileBase* file, FieldBase* field) {
             if (field == nullptr) {
-                return;
+                return true;
             }
-            bind_type_name(pool, file, field->type_ref_);
+            if (!bind_type_name(pool, file, field->type_ref_, field->source_location_)) {
+                return false;
+            }
             field->type_ = field->type_ref_.type_;
+            return true;
         }
 
-        void bind_struct(SchemaPoolBase* pool, const FileBase* file, StructBase* node) {
+        bool bind_struct(SchemaPoolBase* pool, const FileBase* file, StructBase* node) {
             if (node == nullptr) {
-                return;
+                return true;
             }
             for (FieldBase* field : node->fields_) {
-                bind_field(pool, file, field);
+                if (!bind_field(pool, file, field)) {
+                    return false;
+                }
             }
             for (StructBase* nested : node->nested_types_) {
-                bind_struct(pool, file, nested);
+                if (!bind_struct(pool, file, nested)) {
+                    return false;
+                }
             }
+            return true;
         }
 
-        void bind_function(SchemaPoolBase* pool, const FileBase* file, FunctionBase* node) {
+        bool bind_function(SchemaPoolBase* pool, const FileBase* file, FunctionBase* node) {
             if (node == nullptr) {
-                return;
+                return true;
             }
             for (FieldBase* field : node->params_) {
-                bind_field(pool, file, field);
+                if (!bind_field(pool, file, field)) {
+                    return false;
+                }
             }
-            bind_type_name(pool, file, node->return_type_);
+            if (!bind_type_name(pool, file, node->return_type_, node->source_location_)) {
+                return false;
+            }
             node->ret_type_ = node->return_type_.type_;
+            return true;
+        }
+
+        std::string param_type_key(const FieldBase* field) {
+            if (field == nullptr) {
+                return {};
+            }
+            if (field->type_ref_.is_parameter_) {
+                return field->type_ref_.name_;
+            }
+            if (field->type_ != nullptr) {
+                return field->type_->full_name_;
+            }
+            return field->type_ref_.name_;
+        }
+
+        bool same_method(const FunctionBase* left, const FunctionBase* right) {
+            if (left == nullptr || right == nullptr || left->name_ != right->name_ || left->params_.size() != right->params_.size()) {
+                return false;
+            }
+            for (std::size_t i = 0; i < left->params_.size(); ++i) {
+                if (param_type_key(left->params_[i]) != param_type_key(right->params_[i])) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        bool method_overrides(const ServletBase* servlet, const FunctionBase* method, std::set<const ServletBase*>& seen) {
+            if (servlet == nullptr || !seen.insert(servlet).second) {
+                return false;
+            }
+            for (const ServletBase* base : servlet->bases_) {
+                if (base == nullptr) {
+                    continue;
+                }
+                for (const FunctionBase* base_method : base->method_) {
+                    if (same_method(method, base_method)) {
+                        return true;
+                    }
+                }
+                if (method_overrides(base, method, seen)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        bool check_servlet_override(const FileBase* file, const ServletBase* servlet) {
+            for (const FunctionBase* method : servlet->method_) {
+                std::set<const ServletBase*> seen;
+                if (!method_overrides(servlet, method, seen)) {
+                    continue;
+                }
+                const SourceLocation location = method == nullptr ? servlet->source_location_ : method->source_location_;
+                shark::common::report_error(located(file, location, "error", "servlet method overrides base"));
+                return false;
+            }
+            return true;
         }
 
         bool check_function(SchemaPoolBase* pool, const FileBase* file, const FunctionBase* node) {
@@ -349,23 +515,51 @@ namespace shark {
         }
         SchemaPoolBase* pool = file->pool_;
         for (StructBase* node : file->structs_) {
-            bind_struct(pool, file, node);
+            if (!bind_struct(pool, file, node)) {
+                return false;
+            }
         }
         for (FieldBase* field : file->constexprs_) {
-            bind_field(pool, file, field);
+            if (!bind_field(pool, file, field)) {
+                return false;
+            }
         }
         for (FunctionBase* node : file->functions_) {
-            bind_function(pool, file, node);
+            if (!bind_function(pool, file, node)) {
+                return false;
+            }
         }
         for (ServletBase* servlet : file->servlets_) {
             if (servlet == nullptr) {
                 continue;
             }
-            for (TypeName& base_name : servlet->base_names_) {
-                bind_type_name(pool, file, base_name);
+            for (std::size_t i = 0; i < servlet->base_names_.size(); ++i) {
+                TypeName& base_name = servlet->base_names_[i];
+                if (!bind_type_name(pool, file, base_name, servlet->source_location_)) {
+                    return false;
+                }
+                if (base_name.arguments_.empty()) {
+                    continue;
+                }
+                const ServletBase* generic = lookup_servlet(pool, file, base_name);
+                if (generic == nullptr || generic->name_.arguments_.empty()) {
+                    continue;
+                }
+                if (!check_type_arguments(pool, file, servlet->source_location_, base_name)) {
+                    return false;
+                }
+                ServletBase* instance = instantiate_servlet(pool, generic, base_name);
+                if (instance == nullptr) {
+                    return false;
+                }
+                if (i < servlet->bases_.size()) {
+                    servlet->bases_[i] = instance;
+                }
             }
             for (FunctionBase* node : servlet->method_) {
-                bind_function(pool, file, node);
+                if (!bind_function(pool, file, node)) {
+                    return false;
+                }
             }
         }
         return true;
@@ -401,6 +595,9 @@ namespace shark {
                 if (!check_function(pool, file, node)) {
                     return false;
                 }
+            }
+            if (!check_servlet_override(file, servlet)) {
+                return false;
             }
         }
         shark::common::report_debug(file->absolute_path_ + " constrain check success");

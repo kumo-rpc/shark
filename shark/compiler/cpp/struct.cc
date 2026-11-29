@@ -15,15 +15,18 @@
 
 #include <shark/common/clog.h>
 #include <shark/compiler/cpp/constexpr.h>
+#include <shark/compiler/cpp/keyword.h>
 #include <shark/compiler/cpp/enum.h>
 #include <shark/compiler/cpp/struct.h>
 #include <shark/schema/constrain.h>
+#include <shark/schema/uri.h>
 #include <shark/schema/schema_defines.h>
 
+#include <algorithm>
 #include <map>
+#include <set>
 #include <string>
-
-#include <turbo/strings/str_replace.h>
+#include <vector>
 
 namespace shark::compiler::cpp {
 namespace {
@@ -32,18 +35,157 @@ std::string alias_type_name(const SchemaType* type) {
     if (type == nullptr) {
         return {};
     }
-    for (uint32_t i = 0; i < type->annotation_size(); ++i) {
-        const SchemaAnnotation* annotation = type->annotation(i);
-        if (annotation == nullptr || annotation->classify() != kCppClassify || annotation->key() != kTypeKey) {
-            continue;
-        }
-        const SchemaConstValue* value = annotation->value();
-        if (value == nullptr || value->kind() != SchemaConstValue::Kind::STRING) {
-            continue;
-        }
-        return value->string_value();
+    const SchemaStruct* defined = type->as_struct();
+    if (defined != nullptr && defined->generic()) {
+        return spell_type(defined->type_name(), type, nullptr);
     }
-    return turbo::StrReplaceAll(type->full_name_without_package(), {{".", "::"}});
+    return spell_type(nullptr, type, nullptr);
+}
+
+std::string field_type_name(const SchemaField* field) {
+    return spell_type(field->type_name(), field->type(), field);
+}
+
+std::string field_default(const SchemaField* field, const std::string& type) {
+    const SchemaConstValue* value = field->default_value();
+    if (value == nullptr || value->kind() == SchemaConstValue::Kind::NONE) {
+        return {};
+    }
+    switch (value->kind()) {
+        case SchemaConstValue::Kind::BOOL:
+            return value->bool_value() ? "true" : "false";
+        case SchemaConstValue::Kind::INT:
+            return std::to_string(value->int_value());
+        case SchemaConstValue::Kind::FLOAT:
+            return std::to_string(value->float_value());
+        case SchemaConstValue::Kind::STRING: {
+            std::string out = "\"";
+            for (char c : value->string_value()) {
+                if (c == '\\' || c == '"' || c == '$') {
+                    out.push_back(c == '$' ? '$' : '\\');
+                }
+                out.push_back(c);
+            }
+            out.push_back('"');
+            return out;
+        }
+        case SchemaConstValue::Kind::IDENTIFIER: {
+            if (value->identifier_enum() == nullptr || value->identifier_enumerator() == nullptr) {
+                shark::common::report_error(field->full_name() + " field default is missing");
+                return {};
+            }
+            if (value->identifier_enum()->is_class()) {
+                return type + "::" + value->identifier_enumerator()->name();
+            }
+            return value->identifier_enumerator()->name();
+        }
+        default:
+            shark::common::report_error(field->full_name() + " field default is not supported");
+            return {};
+    }
+}
+
+std::string escape_printer_text(const std::string& text) {
+    std::string out;
+    out.reserve(text.size());
+    for (char c : text) {
+        if (c == '$') {
+            out.append("$$");
+        } else {
+            out.push_back(c);
+        }
+    }
+    return out;
+}
+
+void print_leading_comments(io::Printer& printer, const SchemaField* field) {
+    for (uint32_t i = 0; i < field->leading_comment_size(); ++i) {
+        const SchemaComment* comment = field->leading_comment(i);
+        if (comment == nullptr) {
+            continue;
+        }
+        for (uint32_t line = 0; line < comment->comment_size(); ++line) {
+            std::map<std::string, std::string> vars;
+            vars["text"] = escape_printer_text(comment->comment(line));
+            printer.print(vars, "$text$\n");
+        }
+    }
+}
+
+std::string tailing_comment(const SchemaField* field) {
+    const SchemaComment* comment = field->tailing_comment();
+    if (comment == nullptr) {
+        return {};
+    }
+    std::string tail;
+    for (uint32_t line = 0; line < comment->comment_size(); ++line) {
+        if (!tail.empty()) {
+            tail.push_back(' ');
+        }
+        tail += escape_printer_text(comment->comment(line));
+    }
+    return tail;
+}
+
+bool atomic_integer(const SchemaType* type) {
+    if (!type_is_integer(type)) {
+        return false;
+    }
+    const PhysicalType phy = type->phy_type();
+    return phy != PhysicalType::INT128 && phy != PhysicalType::UINT128;
+}
+
+std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
+    std::vector<const SchemaStruct*> structs;
+    for (uint32_t i = 0; i < item->nested_type_size(); ++i) {
+        const SchemaStruct* nested = item->nested_type(i);
+        if (nested != nullptr) {
+            structs.push_back(nested);
+        }
+    }
+    const std::size_t count = structs.size();
+    std::map<std::string, std::size_t> index;
+    for (std::size_t i = 0; i < count; ++i) {
+        index.emplace(structs[i]->full_name(), i);
+    }
+    std::vector<std::vector<std::size_t>> dependents(count);
+    std::vector<uint32_t> indegree(count, 0);
+    for (std::size_t i = 0; i < count; ++i) {
+        std::set<std::size_t> seen;
+        for (uint32_t field_index = 0; field_index < structs[i]->field_size(); ++field_index) {
+            const SchemaField* field = structs[i]->field(field_index);
+            if (field == nullptr || field->type() == nullptr) {
+                continue;
+            }
+            auto found = index.find(field->type()->full_name());
+            if (found == index.end() || found->second == i || !seen.insert(found->second).second) {
+                continue;
+            }
+            dependents[found->second].push_back(i);
+            indegree[i] += 1;
+        }
+    }
+    std::vector<const SchemaStruct*> ordered;
+    std::vector<bool> done(count, false);
+    while (ordered.size() < count) {
+        std::size_t next = count;
+        for (std::size_t i = 0; i < count; ++i) {
+            if (!done[i] && indegree[i] == 0) {
+                next = i;
+                break;
+            }
+        }
+        if (next == count) {
+            shark::common::report_error("struct field dependency cycle");
+            return structs;
+        }
+        done[next] = true;
+        ordered.push_back(structs[next]);
+        for (std::size_t dependent : dependents[next]) {
+            indegree[dependent] -= 1;
+        }
+    }
+    return ordered;
 }
 
 }  // namespace
@@ -118,9 +260,6 @@ std::string alias_type_name(const SchemaType* type) {
     }
 
     void StructGenerator::generate_alias_declare(io::Printer& printer) {
-        if (_struct->container() != nullptr) {
-            return;
-        }
         for (uint32_t i = 0; i < _struct->alias_size(); ++i) {
             const SchemaTypeAlias* alias = _struct->alias(i);
             if (alias == nullptr || alias->name().empty()) {
@@ -139,9 +278,6 @@ std::string alias_type_name(const SchemaType* type) {
     }
 
     void StructGenerator::generate_define(io::Printer& printer) {
-        if (_struct->container() != nullptr) {
-            return;
-        }
         const SchemaTypeName* type_name = _struct->type_name();
         if (type_name == nullptr || type_name->name().empty()) {
             return;
@@ -213,8 +349,187 @@ std::string alias_type_name(const SchemaType* type) {
             generator.generate_contained_fwd(printer);
         }
         generate_alias_declare(printer);
+        for (const SchemaStruct* nested : order_nested(_struct)) {
+            StructGenerator generator(nested);
+            generator.generate_define(printer);
+        }
+        for (uint32_t i = 0; i < _struct->field_size(); ++i) {
+            const SchemaField* field = _struct->field(i);
+            if (field == nullptr || field->label() != FieldLabel::CONSTEXPR) {
+                continue;
+            }
+            ConstexprGenerator generator(field);
+            std::string type;
+            if (!generator.member_constexpr(true, &type, nullptr)) {
+                continue;
+            }
+            std::map<std::string, std::string> member;
+            member["type"] = escape_printer_text(type);
+            member["name"] = field->name();
+            printer.print(member, "static const $type$ $name$;\n");
+        }
+        for (uint32_t i = 0; i < _struct->field_size(); ++i) {
+            const SchemaField* field = _struct->field(i);
+            if (field == nullptr || field->name().empty() || field->label() == FieldLabel::CONSTEXPR) {
+                continue;
+            }
+            if (!can_be_member(field->name())) {
+                shark::common::report_error(field->full_name() + " field name is not a C++ member name");
+                continue;
+            }
+            const std::string type = field_type_name(field);
+            if (type.empty()) {
+                shark::common::report_error(field->full_name() + " field type is missing");
+                continue;
+            }
+            std::map<std::string, std::string> member;
+            member["type"] = type;
+            member["name"] = field->name();
+            const std::string value = field_default(field, type);
+            const bool atomic = field->label() == FieldLabel::ATOMIC;
+            if (atomic && !atomic_integer(field->type())) {
+                shark::common::report_error(field->full_name() + " atomic field type is not supported");
+                continue;
+            }
+            member["prefix"] = atomic ? "std::atomic<" : "std::optional<";
+            member["id"] = std::to_string(field->id());
+            print_leading_comments(printer, field);
+            printer.print(member, "/// @$id$\n");
+            const std::string tail = tailing_comment(field);
+            if (!tail.empty()) {
+                member["tail"] = tail;
+            }
+            if (value.empty()) {
+                printer.print(member, tail.empty() ? "$prefix$$type$> $name$;\n" : "$prefix$$type$> $name$; $tail$\n");
+                continue;
+            }
+            member["value"] = value;
+            printer.print(member, tail.empty() ? "$prefix$$type$> $name${$value$};\n" : "$prefix$$type$> $name${$value$}; $tail$\n");
+        }
         printer.outdent();
         printer.print("};\n");
+        if (_struct->container() == nullptr) {
+            generate_constexpr_define(printer, true);
+        }
+    }
+
+    bool generic_chain(const SchemaStruct* item) {
+        for (const SchemaStruct* current = item; current != nullptr; current = current->container()) {
+            if (current->generic()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    std::vector<const SchemaStruct*> scope_chain(const SchemaStruct* item) {
+        std::vector<const SchemaStruct*> chain;
+        for (const SchemaStruct* current = item; current != nullptr; current = current->container()) {
+            chain.push_back(current);
+        }
+        std::reverse(chain.begin(), chain.end());
+        return chain;
+    }
+
+    std::string class_name(const SchemaStruct* item) {
+        const SchemaTypeName* type_name = item->type_name();
+        if (type_name == nullptr || type_name->name().empty()) {
+            return {};
+        }
+        std::string name = type_name->name();
+        if (!item->generic()) {
+            return name;
+        }
+        name.push_back('<');
+        for (uint32_t i = 0; i < type_name->argument_size(); ++i) {
+            const SchemaTypeName* argument = type_name->argument(i);
+            if (argument == nullptr || argument->name().empty()) {
+                return {};
+            }
+            if (i != 0) {
+                name.append(", ");
+            }
+            name.append(argument->name());
+        }
+        name.push_back('>');
+        return name;
+    }
+
+    void StructGenerator::generate_constexpr_define(io::Printer& printer, bool header) {
+        if (generic_chain(_struct) == header) {
+            std::vector<std::pair<std::string, std::string>> lines;
+            std::vector<std::string> names;
+            for (uint32_t i = 0; i < _struct->field_size(); ++i) {
+                const SchemaField* field = _struct->field(i);
+                if (field == nullptr || field->label() != FieldLabel::CONSTEXPR) {
+                    continue;
+                }
+                ConstexprGenerator generator(field);
+                std::string type;
+                std::string init;
+                if (!generator.member_constexpr(false, &type, &init)) {
+                    continue;
+                }
+                names.push_back(field->name());
+                lines.emplace_back(type, init);
+            }
+            if (!lines.empty()) {
+                for (const SchemaStruct* item : scope_chain(_struct)) {
+                    if (!item->generic()) {
+                        continue;
+                    }
+                    const SchemaTypeName* type_name = item->type_name();
+                    std::string params;
+                    for (uint32_t i = 0; type_name != nullptr && i < type_name->argument_size(); ++i) {
+                        const SchemaTypeName* argument = type_name->argument(i);
+                        if (argument == nullptr || argument->name().empty()) {
+                            params.clear();
+                            break;
+                        }
+                        if (!params.empty()) {
+                            params.append(", ");
+                        }
+                        params.append("typename ");
+                        params.append(argument->name());
+                    }
+                    if (!params.empty()) {
+                        std::map<std::string, std::string> vars;
+                        vars["params"] = params;
+                        printer.print(vars, "template <$params$>\n");
+                    }
+                }
+                std::string scope;
+                for (const SchemaStruct* item : scope_chain(_struct)) {
+                    const std::string name = class_name(item);
+                    if (name.empty()) {
+                        scope.clear();
+                        break;
+                    }
+                    if (!scope.empty()) {
+                        scope.append("::");
+                    }
+                    scope.append(name);
+                }
+                if (!scope.empty()) {
+                    for (std::size_t i = 0; i < lines.size(); ++i) {
+                        std::map<std::string, std::string> vars;
+                        vars["type"] = escape_printer_text(lines[i].first);
+                        vars["scope"] = scope;
+                        vars["name"] = names[i];
+                        vars["value"] = escape_printer_text(lines[i].second);
+                        printer.print(vars, "const $type$ $scope$::$name$ = $value$;\n");
+                    }
+                }
+            }
+        }
+        for (uint32_t i = 0; i < _struct->nested_type_size(); ++i) {
+            const SchemaStruct* nested = _struct->nested_type(i);
+            if (nested == nullptr) {
+                continue;
+            }
+            StructGenerator generator(nested);
+            generator.generate_constexpr_define(printer, header);
+        }
     }
 
 }  // namespace shark::compiler::cpp

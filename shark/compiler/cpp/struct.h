@@ -31,6 +31,8 @@ namespace shark::compiler::cpp {
         void generate_alias_declare(io::Printer& printer);
         void generate_define(io::Printer& printer);
         void generate_contained_fwd(io::Printer& printer);
+        /// `header` selects definitions of constexpr members on a generic class.
+        void generate_constexpr_define(io::Printer& printer, bool header);
 
     private:
         const SchemaStruct* _struct;

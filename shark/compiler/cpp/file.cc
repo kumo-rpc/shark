@@ -19,7 +19,6 @@
 #include <shark/schema/schema_defines.h>
 #include <shark/schema/uri.h>
 
-#include <turbo/strings/str_replace.h>
 
 #include <map>
 #include <set>
@@ -33,18 +32,11 @@ std::string alias_type_name(const SchemaType* type) {
     if (type == nullptr) {
         return {};
     }
-    for (uint32_t i = 0; i < type->annotation_size(); ++i) {
-        const SchemaAnnotation* annotation = type->annotation(i);
-        if (annotation == nullptr || annotation->classify() != kCppClassify || annotation->key() != kTypeKey) {
-            continue;
-        }
-        const SchemaConstValue* value = annotation->value();
-        if (value == nullptr || value->kind() != SchemaConstValue::Kind::STRING) {
-            continue;
-        }
-        return value->string_value();
+    const SchemaStruct* defined = type->as_struct();
+    if (defined != nullptr && defined->generic()) {
+        return spell_type(defined->type_name(), type, nullptr);
     }
-    return turbo::StrReplaceAll(type->full_name_without_package(), {{".", "::"}});
+    return spell_type(nullptr, type, nullptr);
 }
 
 std::vector<const SchemaStruct*> order_structs(const std::vector<const SchemaStruct*>& structs) {
@@ -87,6 +79,62 @@ std::vector<const SchemaStruct*> order_structs(const std::vector<const SchemaStr
         }
         done[next] = true;
         ordered.push_back(structs[next]);
+        for (std::size_t dependent : dependents[next]) {
+            indegree[dependent] -= 1;
+        }
+    }
+    return ordered;
+}
+
+std::vector<const SchemaServlet*> order_servlets(const std::vector<const SchemaServlet*>& servlets) {
+    const std::size_t count = servlets.size();
+    std::map<std::string, std::size_t> index;
+    for (std::size_t i = 0; i < count; ++i) {
+        index.emplace(servlets[i]->full_name(), i);
+    }
+    std::vector<std::vector<std::size_t>> dependents(count);
+    std::vector<uint32_t> indegree(count, 0);
+    for (std::size_t i = 0; i < count; ++i) {
+        const SchemaServlet* item = servlets[i];
+        std::set<std::size_t> seen;
+        for (uint32_t base_index = 0; base_index < item->base_size(); ++base_index) {
+            const SchemaServlet* base = item->base(base_index);
+            if (base == nullptr) {
+                continue;
+            }
+            auto found = index.find(base->full_name());
+            if (found == index.end()) {
+                for (std::size_t j = 0; j < count; ++j) {
+                    const std::string prefix = servlets[j]->full_name() + "<";
+                    if (base->full_name().compare(0, prefix.size(), prefix) == 0) {
+                        found = index.find(servlets[j]->full_name());
+                        break;
+                    }
+                }
+            }
+            if (found == index.end() || found->second == i || !seen.insert(found->second).second) {
+                continue;
+            }
+            dependents[found->second].push_back(i);
+            indegree[i] += 1;
+        }
+    }
+    std::vector<const SchemaServlet*> ordered;
+    std::vector<bool> done(count, false);
+    while (ordered.size() < count) {
+        std::size_t next = count;
+        for (std::size_t i = 0; i < count; ++i) {
+            if (!done[i] && indegree[i] == 0) {
+                next = i;
+                break;
+            }
+        }
+        if (next == count) {
+            shark::common::report_error("servlet base dependency cycle");
+            return servlets;
+        }
+        done[next] = true;
+        ordered.push_back(servlets[next]);
         for (std::size_t dependent : dependents[next]) {
             indegree[dependent] -= 1;
         }
@@ -155,6 +203,8 @@ void FileGenerator::generate_file_comment(io::Printer& printer) {
 
 bool collect_header_includes(const SchemaFile* file, std::vector<std::string>& headers, std::set<std::string>& seen) {
     add_include(headers, seen, "shark/runtime.h");
+    add_include(headers, seen, "optional");
+    add_include(headers, seen, "atomic");
     if (file == nullptr) {
         return true;
     }
@@ -247,11 +297,15 @@ void FileGenerator::initialize() {
     for (const SchemaStruct* item : order_structs(structs)) {
         _struct_generators.emplace_back(item);
     }
+    std::vector<const SchemaServlet*> servlets;
     for (uint32_t i = 0; i < _file->servlet_size(); ++i) {
         const SchemaServlet* item = _file->servlet(i);
         if (item == nullptr) {
             continue;
         }
+        servlets.push_back(item);
+    }
+    for (const SchemaServlet* item : order_servlets(servlets)) {
         _servlet_generators.emplace_back(item);
     }
     for (uint32_t i = 0; i < _file->function_size(); ++i) {
@@ -354,6 +408,18 @@ void FileGenerator::generate_header(io::Printer& printer) {
         }
         printer.print("\n");
         printer.print("//////////////////////////////////////////////////////////////////////////////\n");
+        printer.print("/// struct constexprs\n");
+        for (auto &it : _constexpr_generators) {
+            it.generate_struct_constexpr_declare(printer);
+        }
+        printer.print("\n");
+        printer.print("//////////////////////////////////////////////////////////////////////////////\n");
+        printer.print("/// servlets define\n");
+        for (auto &it : _servlet_generators) {
+            it.generate_define(printer);
+        }
+        printer.print("\n");
+        printer.print("//////////////////////////////////////////////////////////////////////////////\n");
         printer.print("/// alias declare\n");
 
     }
@@ -392,6 +458,12 @@ void FileGenerator::generate_source(io::Printer& printer) {
         printer.print("/// constexpr scope\n");
         for (auto &it : _constexpr_generators) {
             it.generate_primitive_constexpr_define(printer);
+        }
+        for (auto &it : _constexpr_generators) {
+            it.generate_struct_constexpr_define(printer);
+        }
+        for (auto &it : _struct_generators) {
+            it.generate_constexpr_define(printer, false);
         }
 
         printer.print("//////////////////////////////////////////////////////////////////////////////\n");

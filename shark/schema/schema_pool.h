@@ -503,6 +503,7 @@ namespace shark {
         uint16_t                          id_{0};
         ConstValue                       *default_value_{nullptr};
         bool                              static_const_{false};
+        const FileBase                   *file_{nullptr};
 
     private:
         FieldBase() = default;

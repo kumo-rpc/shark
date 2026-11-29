@@ -38,6 +38,9 @@ namespace shark::compiler::cpp {
         void generate_struct_constexpr_declare(io::Printer &printer);
         void generate_struct_constexpr_define(io::Printer &printer);
 
+        /// Struct member whose definition is outside the class. Empty when this field stays inline.
+        bool member_constexpr(bool report, std::string* type_name, std::string* init) const;
+
     private:
         const SchemaField* _field;
     };

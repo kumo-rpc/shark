@@ -77,6 +77,15 @@ namespace shark::parser {
         if (!assign_names()) {
             return false;
         }
+        for (std::size_t i = 0; i < constexprs.size(); ++i) {
+            for (std::size_t j = i + 1; j < constexprs.size(); ++j) {
+                if (constexprs[i]->id != constexprs[j]->id) {
+                    continue;
+                }
+                constexprs[j]->report_error(ErrorType::SEMANTIC, "constexpr `%s` number `%u` duplicates constexpr `%s`", constexprs[j]->name, static_cast<unsigned>(constexprs[j]->id), constexprs[i]->name);
+                return false;
+            }
+        }
         for (PrimitiveParser* node : primitives) {
             node->bind = true;
             if (!node->emit_to_pool()) {

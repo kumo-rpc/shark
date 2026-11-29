@@ -79,6 +79,7 @@ namespace shark::parser {
             bool fill_field(FieldParser* node);
 
             SchemaPoolBase& destination_;
+            FileBase* file_{nullptr};
             std::unordered_map<const void*, SymbolBase*> made_;
         };
 
@@ -423,6 +424,7 @@ namespace shark::parser {
             out->id_ = node->id;
             out->default_value_ = copy_value(node->default_value);
             out->static_const_ = node->static_const;
+            out->file_ = file_;
             return true;
         }
 
@@ -588,6 +590,7 @@ namespace shark::parser {
             if (!destination_.add_file(out)) {
                 return false;
             }
+            file_ = out;
 
             for (EnumParser* node : file.enums) {
                 if (!create_enum(node)) {

@@ -21,6 +21,14 @@
 
 namespace shark {
 
+    class SchemaTypeName;
+    class SchemaType;
+    class SchemaField;
+
+    /// C++ spelling of a type. `field` supplies list, set, and map container overrides.
+    /// Empty when the type cannot be spelled.
+    std::string spell_type(const SchemaTypeName* written, const SchemaType* resolved, const SchemaField* field);
+
     std::string package_to_cpp_namespace(std::string_view package);
 
     /// Relative `.shark` path to a `.sk.h` or `.sk.cc` path. `cc` selects the source suffix.

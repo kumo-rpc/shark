@@ -13,11 +13,109 @@
 // limitations under the License.
 //
 
+#include <shark/common/clog.h>
+#include <shark/schema/annotation.h>
+#include <shark/schema/schema_defines.h>
+#include <shark/schema/schema_pool_api.h>
 #include <shark/schema/uri.h>
 
 #include <filesystem>
 
+#include <turbo/strings/str_replace.h>
+
 namespace shark {
+namespace {
+
+std::string annotation_text(const SchemaStruct* item, std::string_view key) {
+    if (item == nullptr) {
+        return {};
+    }
+    for (uint32_t i = 0; i < item->annotation_size(); ++i) {
+        const SchemaAnnotation* annotation = item->annotation(i);
+        if (annotation == nullptr || annotation->classify() != kCppClassify || annotation->key() != key) {
+            continue;
+        }
+        const SchemaConstValue* value = annotation->value();
+        if (value != nullptr && value->kind() == SchemaConstValue::Kind::STRING && !value->string_value().empty()) {
+            return value->string_value();
+        }
+    }
+    return {};
+}
+
+std::string container_head(const SchemaStruct* defined, const SchemaField* field) {
+    const PhysicalType phy = defined->phy_type();
+    if (phy == PhysicalType::LIST) {
+        return field != nullptr ? Annotations::cpp_list(field) : annotation_text(defined, kListKey);
+    }
+    if (phy == PhysicalType::SET) {
+        return field != nullptr ? Annotations::cpp_set(field) : annotation_text(defined, kSetKey);
+    }
+    if (phy == PhysicalType::MAP) {
+        return field != nullptr ? Annotations::cpp_map(field) : annotation_text(defined, kMapKey);
+    }
+    const std::string annotated = annotation_text(defined, kTypeKey);
+    if (!annotated.empty()) {
+        return annotated;
+    }
+    const std::string& full_name = defined->full_name_without_package();
+    const std::size_t args = full_name.find('<');
+    const std::string head = args == std::string::npos ? full_name : full_name.substr(0, args);
+    return turbo::StrReplaceAll(head, {{".", "::"}});
+}
+
+}  // namespace
+
+std::string spell_type(const SchemaTypeName* written, const SchemaType* resolved, const SchemaField* field) {
+    if (written != nullptr && written->is_parameter()) {
+        return written->name();
+    }
+    if (resolved == nullptr && written != nullptr) {
+        resolved = written->type();
+    }
+    if (resolved == nullptr) {
+        return {};
+    }
+    const SchemaStruct* defined = resolved->as_struct();
+    if (defined != nullptr && defined->generic()) {
+        const SchemaTypeName* parameters = defined->type_name();
+        const uint32_t expect = parameters == nullptr ? 0 : parameters->argument_size();
+        const uint32_t actual = written == nullptr ? 0 : written->argument_size();
+        if (written == nullptr || actual != expect) {
+            const std::string where = field != nullptr ? field->full_name() : written == nullptr ? std::string{} : written->name();
+            shark::common::report_error(where + " field type argument count mismatch");
+            return {};
+        }
+        const std::string head = container_head(defined, field);
+        if (head.empty()) {
+            return {};
+        }
+        std::string args;
+        for (uint32_t i = 0; i < actual; ++i) {
+            const SchemaTypeName* argument = written->argument(i);
+            const std::string spelled = spell_type(argument, argument == nullptr ? nullptr : argument->type(), nullptr);
+            if (spelled.empty()) {
+                return {};
+            }
+            if (!args.empty()) {
+                args.append(", ");
+            }
+            args.append(spelled);
+        }
+        return head + "<" + args + ">";
+    }
+    for (uint32_t i = 0; i < resolved->annotation_size(); ++i) {
+        const SchemaAnnotation* annotation = resolved->annotation(i);
+        if (annotation == nullptr || annotation->classify() != kCppClassify || annotation->key() != kTypeKey) {
+            continue;
+        }
+        const SchemaConstValue* value = annotation->value();
+        if (value != nullptr && value->kind() == SchemaConstValue::Kind::STRING && !value->string_value().empty()) {
+            return value->string_value();
+        }
+    }
+    return turbo::StrReplaceAll(resolved->full_name_without_package(), {{".", "::"}});
+}
 
     std::string package_to_cpp_namespace(std::string_view package) {
         std::string out;

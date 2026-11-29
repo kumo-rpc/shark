@@ -28,6 +28,7 @@ namespace shark::compiler::cpp {
 
         void generate_fwd_declare(io::Printer& printer);
         void generate_generic_fwd_declare(io::Printer& printer);
+        void generate_define(io::Printer& printer);
 
     private:
         const SchemaServlet* _servlet;

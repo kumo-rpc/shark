@@ -28,12 +28,14 @@ namespace shark {
     class SchemaEnumValue;
     class SchemaEnum;
     class SchemaTypeName;
+    class SchemaType;
     class SchemaTypeConstraint;
     class SchemaField;
     class SchemaTypeAlias;
     class SchemaFunctionAlias;
     class SchemaServletAlias;
     class SchemaStruct;
+    class SchemaPrimitive;
     class SchemaFunction;
     class SchemaServlet;
     class SchemaFile;
@@ -68,6 +70,7 @@ namespace shark {
         [[nodiscard]] uint32_t argument_size() const { return static_cast<uint32_t>(arguments_.size()); }
         [[nodiscard]] const SchemaTypeName* argument(uint32_t index) const;
         [[nodiscard]] const SchemaTypeConstraint* constraint() const;
+        [[nodiscard]] const SchemaType* type() const;
     };
 
     class SchemaTypeConstraint : protected TypeConstraint {
@@ -238,7 +241,15 @@ namespace shark {
         }
         [[nodiscard]] const SchemaStruct* container() const;
         [[nodiscard]] PhysicalType phy_type() const { return phy_type_; }
+        [[nodiscard]] const SchemaEnum* as_enum() const;
+        [[nodiscard]] const SchemaStruct* as_struct() const;
+        [[nodiscard]] const SchemaPrimitive* as_primitive() const;
+        [[nodiscard]] const SchemaTypeAlias* as_alias() const;
     };
+
+    inline const SchemaType* SchemaTypeName::type() const {
+        return SchemaType::from(type_);
+    }
 
     class SchemaEnum : protected EnumBase {
     public:
@@ -315,6 +326,7 @@ namespace shark {
         [[nodiscard]] uint16_t id() const { return id_; }
         [[nodiscard]] const SchemaConstValue* default_value() const { return SchemaConstValue::from(default_value_); }
         [[nodiscard]] bool static_const() const { return static_const_; }
+        [[nodiscard]] const SchemaFile* file() const;
     };
 
     class SchemaTypeAlias : protected TypeAlias {
@@ -397,6 +409,34 @@ namespace shark {
         [[nodiscard]] const SchemaStruct* container() const { return SchemaStruct::from(container_); }
         [[nodiscard]] PhysicalType phy_type() const { return phy_type_; }
     };
+
+    inline const SchemaEnum* SchemaType::as_enum() const {
+        if (symbol_type_ != SymbolType::ENUM) {
+            return nullptr;
+        }
+        return SchemaEnum::from(static_cast<const EnumBase*>(static_cast<const TypeInfo*>(this)));
+    }
+
+    inline const SchemaStruct* SchemaType::as_struct() const {
+        if (symbol_type_ != SymbolType::STRUCT) {
+            return nullptr;
+        }
+        return SchemaStruct::from(static_cast<const StructBase*>(static_cast<const TypeInfo*>(this)));
+    }
+
+    inline const SchemaPrimitive* SchemaType::as_primitive() const {
+        if (symbol_type_ != SymbolType::PRIMITIVE) {
+            return nullptr;
+        }
+        return SchemaPrimitive::from(static_cast<const PrimitiveBase*>(static_cast<const TypeInfo*>(this)));
+    }
+
+    inline const SchemaTypeAlias* SchemaType::as_alias() const {
+        if (symbol_type_ != SymbolType::TYPE_ALIAS) {
+            return nullptr;
+        }
+        return SchemaTypeAlias::from(static_cast<const TypeAlias*>(static_cast<const TypeInfo*>(this)));
+    }
 
     class SchemaFunction : protected FunctionBase {
     public:
@@ -524,6 +564,10 @@ namespace shark {
         [[nodiscard]] uint32_t dependency_size() const { return static_cast<uint32_t>(dependencies_.size()); }
         [[nodiscard]] const SchemaFile* dependency(uint32_t index) const { return from(dependencies_[index]); }
     };
+
+    inline const SchemaFile* SchemaField::file() const {
+        return SchemaFile::from(file_);
+    }
 
     inline SchemaConstValue::Kind SchemaConstValue::kind() const {
         switch (value_.index()) {
