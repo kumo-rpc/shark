@@ -13,76 +13,12 @@
 // limitations under the License.
 //
 
-#include <shark/common/clog.h>
 #include <shark/schema/annotation.h>
 #include <shark/schema/schema_defines.h>
 
 #include <set>
 
 namespace shark {
-namespace {
-
-std::string cpp_string(const SchemaAnnotation* annotation, std::string_view key) {
-    if (annotation == nullptr || annotation->classify() != kCppClassify || annotation->key() != key) {
-        return {};
-    }
-    const SchemaConstValue* value = annotation->value();
-    if (value == nullptr || value->kind() != SchemaConstValue::Kind::STRING || value->string_value().empty()) {
-        return {};
-    }
-    return value->string_value();
-}
-
-std::string cpp_container(const SchemaField* field, std::string_view key) {
-    if (field != nullptr) {
-        for (uint32_t i = 0; i < field->annotation_size(); ++i) {
-            const std::string value = cpp_string(field->annotation(i), key);
-            if (!value.empty()) {
-                return value;
-            }
-        }
-        const SchemaFile* file = field->file();
-        if (file != nullptr) {
-            for (uint32_t i = 0; i < file->annotation_size(); ++i) {
-                const SchemaAnnotation* annotation = file->annotation(i);
-                if (annotation == nullptr || !annotation->file_level()) {
-                    continue;
-                }
-                const std::string value = cpp_string(annotation, key);
-                if (!value.empty()) {
-                    return value;
-                }
-            }
-        }
-        const SchemaType* type = field->type();
-        if (type != nullptr) {
-            for (uint32_t i = 0; i < type->annotation_size(); ++i) {
-                const std::string value = cpp_string(type->annotation(i), key);
-                if (!value.empty()) {
-                    return value;
-                }
-            }
-        }
-        shark::common::report_error(field->full_name() + " " + std::string(key) + " container is missing");
-        return {};
-    }
-    shark::common::report_error(std::string(key) + " container is missing");
-    return {};
-}
-
-}  // namespace
-
-std::string Annotations::cpp_list(const SchemaField* field) {
-    return cpp_container(field, kListKey);
-}
-
-std::string Annotations::cpp_set(const SchemaField* field) {
-    return cpp_container(field, kSetKey);
-}
-
-std::string Annotations::cpp_map(const SchemaField* field) {
-    return cpp_container(field, kMapKey);
-}
 
 std::string Annotations::cpp_include(const SchemaType* type) {
     if (type == nullptr) {

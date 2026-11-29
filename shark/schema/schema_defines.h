@@ -81,9 +81,6 @@ namespace shark {
 
     static constexpr std::string_view kCppClassify = "cpp";
     static constexpr std::string_view kIncludeKey = "include";
-    static constexpr std::string_view kListKey = "list";
-    static constexpr std::string_view kSetKey = "set";
-    static constexpr std::string_view kMapKey = "map";
 
     ///////////////////////////////////////////////////////////////////////
     /// enum annotation

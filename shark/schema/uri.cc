@@ -14,7 +14,6 @@
 //
 
 #include <shark/common/clog.h>
-#include <shark/schema/annotation.h>
 #include <shark/schema/schema_defines.h>
 #include <shark/schema/schema_pool_api.h>
 #include <shark/schema/uri.h>
@@ -43,16 +42,27 @@ std::string annotation_text(const SchemaStruct* item, std::string_view key) {
     return {};
 }
 
+std::string field_type_text(const SchemaField* field) {
+    if (field == nullptr) {
+        return {};
+    }
+    for (uint32_t i = 0; i < field->annotation_size(); ++i) {
+        const SchemaAnnotation* annotation = field->annotation(i);
+        if (annotation == nullptr || annotation->classify() != kCppClassify || annotation->key() != kTypeKey) {
+            continue;
+        }
+        const SchemaConstValue* value = annotation->value();
+        if (value != nullptr && value->kind() == SchemaConstValue::Kind::STRING && !value->string_value().empty()) {
+            return value->string_value();
+        }
+    }
+    return {};
+}
+
 std::string container_head(const SchemaStruct* defined, const SchemaField* field) {
-    const PhysicalType phy = defined->phy_type();
-    if (phy == PhysicalType::LIST) {
-        return field != nullptr ? Annotations::cpp_list(field) : annotation_text(defined, kListKey);
-    }
-    if (phy == PhysicalType::SET) {
-        return field != nullptr ? Annotations::cpp_set(field) : annotation_text(defined, kSetKey);
-    }
-    if (phy == PhysicalType::MAP) {
-        return field != nullptr ? Annotations::cpp_map(field) : annotation_text(defined, kMapKey);
+    const std::string from_field = field_type_text(field);
+    if (!from_field.empty()) {
+        return from_field;
     }
     const std::string annotated = annotation_text(defined, kTypeKey);
     if (!annotated.empty()) {

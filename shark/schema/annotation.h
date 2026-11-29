@@ -65,17 +65,6 @@ namespace shark {
         ////////////////////////////////////////////////
         static std::vector<std::string> cpp_includes(const SchemaFile* file);
 
-        /// Container spelling for a list field.
-        /// Field `annotation.cpp list`, then the declaring file `annotation@.cpp list`,
-        /// then `annotation.cpp list` on the list type. The type annotation is required.
-        static std::string cpp_list(const SchemaField* field);
-
-        /// Container spelling for a set field. Same lookup as `cpp_list`, with key `set`.
-        static std::string cpp_set(const SchemaField* field);
-
-        /// Container spelling for a map field. Same lookup as `cpp_list`, with key `map`.
-        static std::string cpp_map(const SchemaField* field);
-
         /// True when this enum has `annotation allow_alias = true`.
         static bool allow_enum_alias(const SchemaEnum* item);
 

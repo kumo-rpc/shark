@@ -172,3 +172,7 @@ struct TestConstrain {
 }
 
 constexpr list<int8> kMyList @6 = [1, 32,4];
+
+struct Ptr {
+    required unique_ptr<int32> ptr @2;
+}
