@@ -205,6 +205,9 @@ bool collect_header_includes(const SchemaFile* file, std::vector<std::string>& h
     add_include(headers, seen, "shark/runtime.h");
     add_include(headers, seen, "optional");
     add_include(headers, seen, "bitset");
+    add_include(headers, seen, "new");
+    add_include(headers, seen, "memory");
+    add_include(headers, seen, "utility");
     if (file == nullptr) {
         return true;
     }

@@ -228,7 +228,7 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
         }
         std::map<std::string, std::string> vars;
         vars["name"] = type_name->name();
-        printer.print(vars, _struct->is_union() ? "union $name$;\n" : "class $name$;\n");
+        printer.print(vars, "class $name$;\n");
     }
 
     void StructGenerator::generate_contained_fwd(io::Printer& printer) {
@@ -257,7 +257,7 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
             vars["params"] = params;
             printer.print(vars, "template <$params$>\n");
         }
-        printer.print(vars, _struct->is_union() ? "union $name$;\n" : "class $name$;\n");
+        printer.print(vars, "class $name$;\n");
     }
 
     void StructGenerator::generate_generic_fwd_declare(io::Printer& printer) {
@@ -284,7 +284,7 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
         vars["params"] = params;
         vars["name"] = type_name->name();
         printer.print(vars, "template <$params$>\n");
-        printer.print(vars, _struct->is_union() ? "union $name$;\n" : "class $name$;\n");
+        printer.print(vars, "class $name$;\n");
     }
 
     void StructGenerator::generate_alias_declare(io::Printer& printer) {
@@ -305,9 +305,212 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
         }
     }
 
+bool brace_init(const SchemaType* type) {
+    if (type == nullptr || type_is_list(type) || type_is_set(type) || type_is_map(type)) {
+        return false;
+    }
+    const SchemaStruct* item = type->as_struct();
+    return item != nullptr && !item->is_union();
+}
+
+std::string upper_name(std::string name) {
+    for (char& c : name) {
+        if (c >= 'a' && c <= 'z') {
+            c = static_cast<char>(c - 'a' + 'A');
+        }
+    }
+    return name;
+}
+
+std::vector<const SchemaField*> union_fields(const SchemaStruct* item) {
+    std::vector<const SchemaField*> fields;
+    if (item == nullptr) {
+        return fields;
+    }
+    for (uint32_t i = 0; i < item->field_size(); ++i) {
+        const SchemaField* field = item->field(i);
+        if (field == nullptr || field->name().empty() || field->label() == FieldLabel::CONSTEXPR) {
+            continue;
+        }
+        if (!can_be_member(field->name()) || field_type_name(field).empty()) {
+            continue;
+        }
+        fields.push_back(field);
+    }
+    return fields;
+}
+
+std::string place_new(const SchemaField* field, const std::string& source) {
+    const std::string type = field_type_name(field);
+    const std::string name = field->name();
+    if (brace_init(field->type())) {
+        return "::new (static_cast<void*>(&_data." + name + ")) " + type + "{" + source + "}";
+    }
+    return "::new (static_cast<void*>(&_data." + name + ")) " + type + "(" + source + ")";
+}
+
+    void StructGenerator::generate_union(io::Printer& printer) {
+        const SchemaTypeName* type_name = _struct->type_name();
+        if (type_name == nullptr || type_name->name().empty()) {
+            return;
+        }
+        const std::vector<const SchemaField*> fields = union_fields(_struct);
+        std::string params;
+        if (_struct->generic()) {
+            if (type_name->argument_size() == 0) {
+                return;
+            }
+            for (uint32_t i = 0; i < type_name->argument_size(); ++i) {
+                const SchemaTypeName* argument = type_name->argument(i);
+                if (argument == nullptr || argument->name().empty()) {
+                    return;
+                }
+                if (!params.empty()) {
+                    params.append(", ");
+                }
+                params.append("typename ");
+                params.append(argument->name());
+            }
+        }
+        std::map<std::string, std::string> vars;
+        vars["name"] = type_name->name();
+        vars["type"] = type_name->name() + "Type";
+        printer.print(vars, "enum class $type$ : uint8_t {\n");
+        printer.indent();
+        printer.print("NONE = 0,\n");
+        for (std::size_t i = 0; i < fields.size(); ++i) {
+            vars["enumerator"] = upper_name(fields[i]->name());
+            vars["value"] = std::to_string(i + 1);
+            printer.print(vars, "$enumerator$ = $value$,\n");
+        }
+        printer.outdent();
+        printer.print("};\n");
+        if (!params.empty()) {
+            vars["params"] = params;
+            printer.print(vars, "template <$params$>\n");
+        }
+        printer.print(vars, "class $name$ final {\n");
+        printer.print("public:\n");
+        printer.indent();
+        printer.print(vars, "$name$() = default;\n");
+        printer.print(vars, "$name$(const $name$& other) { copy_from(other); }\n");
+        printer.print(vars, "$name$& operator=(const $name$& other) {\n");
+        printer.indent();
+        printer.print("if (this != &other) {\n");
+        printer.indent();
+        printer.print("clear();\n");
+        printer.print("copy_from(other);\n");
+        printer.outdent();
+        printer.print("}\n");
+        printer.print("return *this;\n");
+        printer.outdent();
+        printer.print("}\n");
+        printer.print(vars, "$name$($name$&& other) noexcept { move_from(other); }\n");
+        printer.print(vars, "$name$& operator=($name$&& other) noexcept {\n");
+        printer.indent();
+        printer.print("if (this != &other) {\n");
+        printer.indent();
+        printer.print("clear();\n");
+        printer.print("move_from(other);\n");
+        printer.outdent();
+        printer.print("}\n");
+        printer.print("return *this;\n");
+        printer.outdent();
+        printer.print("}\n");
+        printer.print(vars, "~$name$() { clear(); }\n");
+        for (const SchemaField* field : fields) {
+            vars["field"] = field->name();
+            vars["member"] = escape_printer_text(field_type_name(field));
+            vars["enumerator"] = upper_name(field->name());
+            printer.print(vars, "bool is_$field$() const { return _type == $type$::$enumerator$; }\n");
+            printer.print(vars, "void set_$field$($member$ value) {\n");
+            printer.indent();
+            printer.print("clear();\n");
+            vars["stmt"] = place_new(field, "std::move(value)");
+            printer.print(vars, "$stmt$;\n");
+            printer.print(vars, "_type = $type$::$enumerator$;\n");
+            printer.outdent();
+            printer.print("}\n");
+            printer.print(vars, "const $member$& $field$() const { return _data.$field$; }\n");
+        }
+        printer.outdent();
+        printer.print("private:\n");
+        printer.indent();
+        printer.print("void clear() noexcept {\n");
+        printer.indent();
+        printer.print("switch (_type) {\n");
+        for (const SchemaField* field : fields) {
+            vars["enumerator"] = upper_name(field->name());
+            vars["field"] = field->name();
+            printer.print(vars, "case $type$::$enumerator$: std::destroy_at(&_data.$field$); break;\n");
+        }
+        printer.print("default: break;\n");
+        printer.print("}\n");
+        printer.print(vars, "_type = $type$::NONE;\n");
+        printer.outdent();
+        printer.print("}\n");
+        printer.print(vars, "void copy_from(const $name$& other) {\n");
+        printer.indent();
+        printer.print("switch (other._type) {\n");
+        for (const SchemaField* field : fields) {
+            vars["enumerator"] = upper_name(field->name());
+            vars["field"] = field->name();
+            printer.print(vars, "case $type$::$enumerator$:\n");
+            printer.indent();
+            vars["stmt"] = place_new(field, "other._data." + field->name());
+            printer.print(vars, "$stmt$;\n");
+            printer.print("break;\n");
+            printer.outdent();
+        }
+        printer.print("default: break;\n");
+        printer.print("}\n");
+        printer.print("_type = other._type;\n");
+        printer.outdent();
+        printer.print("}\n");
+        printer.print(vars, "void move_from($name$& other) noexcept {\n");
+        printer.indent();
+        printer.print("switch (other._type) {\n");
+        for (const SchemaField* field : fields) {
+            vars["enumerator"] = upper_name(field->name());
+            vars["field"] = field->name();
+            printer.print(vars, "case $type$::$enumerator$:\n");
+            printer.indent();
+            vars["stmt"] = place_new(field, "std::move(other._data." + field->name() + ")");
+            printer.print(vars, "$stmt$;\n");
+            printer.print(vars, "std::destroy_at(&other._data.$field$);\n");
+            printer.print("break;\n");
+            printer.outdent();
+        }
+        printer.print("default: break;\n");
+        printer.print("}\n");
+        printer.print("_type = other._type;\n");
+        printer.print(vars, "other._type = $type$::NONE;\n");
+        printer.outdent();
+        printer.print("}\n");
+        printer.print("union Data {\n");
+        printer.indent();
+        printer.print("Data() {}\n");
+        printer.print("~Data() {}\n");
+        for (const SchemaField* field : fields) {
+            vars["member"] = escape_printer_text(field_type_name(field));
+            vars["field"] = field->name();
+            printer.print(vars, "$member$ $field$;\n");
+        }
+        printer.outdent();
+        printer.print("};\n");
+        printer.print("Data _data;\n");
+        printer.print(vars, "$type$ _type = $type$::NONE;\n");
+        printer.outdent();
+        printer.print("};\n");
+    }
+
     void StructGenerator::generate_define(io::Printer& printer) {
         const SchemaTypeName* type_name = _struct->type_name();
         if (type_name == nullptr || type_name->name().empty()) {
+            return;
+        }
+        if (_struct->is_union()) {
+            generate_union(printer);
             return;
         }
         std::map<std::string, std::string> vars;
@@ -331,7 +534,7 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
             vars["params"] = params;
             printer.print(vars, "template <$params$>\n");
         }
-        printer.print(vars, _struct->is_union() ? "union $name$ {\n" : "class $name$ {\n");
+        printer.print(vars, "class $name$ {\n");
         if (!_struct->is_union()) {
             printer.print("public:\n");
         }
