@@ -204,6 +204,7 @@ void FileGenerator::generate_file_comment(io::Printer& printer) {
 bool collect_header_includes(const SchemaFile* file, std::vector<std::string>& headers, std::set<std::string>& seen) {
     add_include(headers, seen, "shark/runtime.h");
     add_include(headers, seen, "optional");
+    add_include(headers, seen, "bitset");
     if (file == nullptr) {
         return true;
     }

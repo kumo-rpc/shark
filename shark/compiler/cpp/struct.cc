@@ -127,6 +127,42 @@ std::string tailing_comment(const SchemaField* field) {
     return tail;
 }
 
+std::vector<const SchemaField*> presence_fields(const SchemaStruct* item) {
+    std::vector<const SchemaField*> fields;
+    if (item == nullptr) {
+        return fields;
+    }
+    for (uint32_t i = 0; i < item->field_size(); ++i) {
+        const SchemaField* field = item->field(i);
+        if (field == nullptr || field->name().empty() || field->label() == FieldLabel::CONSTEXPR) {
+            continue;
+        }
+        if (!can_be_member(field->name()) || field_type_name(field).empty()) {
+            continue;
+        }
+        fields.push_back(field);
+    }
+    return fields;
+}
+
+bool field_has_default(const SchemaField* field) {
+    const SchemaConstValue* value = field == nullptr ? nullptr : field->default_value();
+    if (value == nullptr || value->kind() == SchemaConstValue::Kind::NONE) {
+        return false;
+    }
+    switch (value->kind()) {
+        case SchemaConstValue::Kind::BOOL:
+        case SchemaConstValue::Kind::INT:
+        case SchemaConstValue::Kind::FLOAT:
+        case SchemaConstValue::Kind::STRING:
+            return true;
+        case SchemaConstValue::Kind::IDENTIFIER:
+            return value->identifier_enum() != nullptr && value->identifier_enumerator() != nullptr;
+        default:
+            return false;
+    }
+}
+
 std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
     std::vector<const SchemaStruct*> structs;
     for (uint32_t i = 0; i < item->nested_type_size(); ++i) {
@@ -389,17 +425,70 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
                 member["tail"] = tail;
             }
             if (value.empty()) {
-                printer.print(member, tail.empty() ? "std::optional<$type$> $name$;\n" : "std::optional<$type$> $name$; $tail$\n");
+                if (_struct->is_union()) {
+                    printer.print(member, tail.empty() ? "std::optional<$type$> $name$;\n" : "std::optional<$type$> $name$; $tail$\n");
+                } else {
+                    printer.print(member, tail.empty() ? "$type$ $name$;\n" : "$type$ $name$; $tail$\n");
+                }
                 continue;
             }
             member["value"] = value;
-            printer.print(member, tail.empty() ? "std::optional<$type$> $name${$value$};\n" : "std::optional<$type$> $name${$value$}; $tail$\n");
+            if (_struct->is_union()) {
+                printer.print(member, tail.empty() ? "std::optional<$type$> $name${$value$};\n" : "std::optional<$type$> $name${$value$}; $tail$\n");
+            } else {
+                printer.print(member, tail.empty() ? "$type$ $name${$value$};\n" : "$type$ $name${$value$}; $tail$\n");
+            }
+        }
+        if (!_struct->is_union()) {
+            generate_presence_api(printer);
         }
         printer.outdent();
+        if (!_struct->is_union()) {
+            generate_presence(printer);
+        }
         printer.print("};\n");
         if (_struct->container() == nullptr) {
             generate_constexpr_define(printer, true);
         }
+    }
+
+    void StructGenerator::generate_presence_api(io::Printer& printer) {
+        const std::vector<const SchemaField*> fields = presence_fields(_struct);
+        for (std::size_t i = 0; i < fields.size(); ++i) {
+            std::map<std::string, std::string> vars;
+            vars["name"] = fields[i]->name();
+            vars["index"] = std::to_string(i);
+            printer.print(vars, "bool has_$name$() const { return _presence.test($index$); }\n");
+            printer.print(vars, "void mark_$name$() { _presence.set($index$); }\n");
+            printer.print(vars, "void unmark_$name$() { _presence.reset($index$); }\n");
+        }
+    }
+
+    void StructGenerator::generate_presence(io::Printer& printer) {
+        const std::vector<const SchemaField*> fields = presence_fields(_struct);
+        if (fields.empty()) {
+            return;
+        }
+        std::map<std::string, std::string> vars;
+        vars["count"] = std::to_string(fields.size());
+        std::string sets;
+        for (std::size_t i = 0; i < fields.size(); ++i) {
+            if (!field_has_default(fields[i])) {
+                continue;
+            }
+            sets.append(".set(");
+            sets.append(std::to_string(i));
+            sets.append(")");
+        }
+        printer.print("private:\n");
+        printer.indent();
+        if (sets.empty()) {
+            printer.print(vars, "std::bitset<$count$> _presence;\n");
+        } else {
+            vars["sets"] = sets;
+            printer.print(vars, "std::bitset<$count$> _presence = std::bitset<$count$>()$sets$;\n");
+        }
+        printer.outdent();
     }
 
     bool generic_chain(const SchemaStruct* item) {

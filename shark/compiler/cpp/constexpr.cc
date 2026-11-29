@@ -282,7 +282,7 @@ std::string struct_initializer(const SchemaStruct* item, const SchemaConstValue*
             report_constexpr(report, field->full_name(), " field name is not a C++ member name");
             return {};
         }
-        std::string piece = "std::nullopt";
+        std::string piece = "{}";
         const auto found = given.find(field);
         if (found != given.end()) {
             piece = member_initializer(field, found->second, where, report);
