@@ -142,6 +142,7 @@ namespace shark::compiler::cpp {
         } else {
             printer.print(vars, "class $name$ : $bases$ {\n");
         }
+        printer.print("public:\n");
         printer.indent();
         for (uint32_t i = 0; i < _servlet->method_size(); ++i) {
             const SchemaFunction* method = _servlet->method(i);

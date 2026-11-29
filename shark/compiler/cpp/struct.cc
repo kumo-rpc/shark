@@ -304,6 +304,9 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
             printer.print(vars, "template <$params$>\n");
         }
         printer.print(vars, _struct->is_union() ? "union $name$ {\n" : "class $name$ {\n");
+        if (!_struct->is_union()) {
+            printer.print("public:\n");
+        }
         printer.indent();
         for (uint32_t i = 0; i < _struct->field_size(); ++i) {
             const SchemaField* field = _struct->field(i);
