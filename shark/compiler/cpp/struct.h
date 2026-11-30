@@ -30,6 +30,9 @@ namespace shark::compiler::cpp {
         void generate_generic_fwd_declare(io::Printer& printer);
         void generate_alias_declare(io::Printer& printer);
         void generate_define(io::Printer& printer);
+        void generate_traits_declare(io::Printer& printer);
+        void generate_traits_define(io::Printer& printer);
+        void generate_schema_inline(io::Printer& printer);
         void generate_union(io::Printer& printer);
         void generate_presence_api(io::Printer& printer);
         void generate_presence(io::Printer& printer);

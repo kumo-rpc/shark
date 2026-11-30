@@ -103,6 +103,36 @@ namespace shark {
         *value = it->second;
         return true;
     }
+    const TypeInfo* StructTraitImpl<shark::parser::Point>::schema() {
+        return generated_type_info("shark.parser.Point");
+    }
+    const TypeInfo* StructTraitImpl<shark::parser::Point::Inner>::schema() {
+        return generated_type_info("shark.parser.Point.Inner");
+    }
+    const TypeInfo* StructTraitImpl<shark::parser::Point::Choice>::schema() {
+        return generated_type_info("shark.parser.Point.Choice");
+    }
+    const TypeInfo* StructTraitImpl<shark::parser::PointX>::schema() {
+        return generated_type_info("shark.parser.PointX");
+    }
+    const TypeInfo* StructTraitImpl<shark::parser::PointW>::schema() {
+        return generated_type_info("shark.parser.PointW");
+    }
+    const TypeInfo* StructTraitImpl<shark::parser::Payload>::schema() {
+        return generated_type_info("shark.parser.Payload");
+    }
+    const TypeInfo* StructTraitImpl<shark::parser::CppAttr>::schema() {
+        return generated_type_info("shark.parser.CppAttr");
+    }
+    const TypeInfo* StructTraitImpl<shark::parser::Holder>::schema() {
+        return generated_type_info("shark.parser.Holder");
+    }
+    const TypeInfo* StructTraitImpl<shark::parser::TestConstrain>::schema() {
+        return generated_type_info("shark.parser.TestConstrain");
+    }
+    const TypeInfo* StructTraitImpl<shark::parser::Ptr>::schema() {
+        return generated_type_info("shark.parser.Ptr");
+    }
 }  // namespace shark 
 
 namespace shark {

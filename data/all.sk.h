@@ -96,6 +96,8 @@ namespace shark::parser{
     /// structs define
     class Point {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         static constexpr int32_t zero = 0;
         enum class Kind : int32_t {
             NONE = 0,
@@ -105,6 +107,8 @@ namespace shark::parser{
         class Choice;
         class Inner {
         public:
+            static const ::shark::TypeInfo* schema();
+            const ::shark::TypeInfo* get_schema() const;
             /// @1
             std::string name{"inner"};
             bool has_name() const { return _presence.test(0); }
@@ -120,6 +124,8 @@ namespace shark::parser{
         };
         class Choice final {
         public:
+            static const ::shark::TypeInfo* schema();
+            const ::shark::TypeInfo* get_schema() const;
             Choice() = default;
             Choice(const Choice& other) { copy_from(other); }
             Choice& operator=(const Choice& other) {
@@ -217,6 +223,8 @@ namespace shark::parser{
     };
     class PointX {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         int64_t i;
         bool has_i() const { return _presence.test(0); }
@@ -227,6 +235,8 @@ namespace shark::parser{
     };
     class PointW {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         PointX i;
         bool has_i() const { return _presence.test(0); }
@@ -242,6 +252,8 @@ namespace shark::parser{
     };
     class Payload final {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         Payload() = default;
         Payload(const Payload& other) { copy_from(other); }
         Payload& operator=(const Payload& other) {
@@ -321,6 +333,8 @@ namespace shark::parser{
     };
     class CppAttr {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         int32_t level;
         /// @2
@@ -368,6 +382,8 @@ namespace shark::parser{
     };
     class Holder {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         static const std::vector<int8_t> kMyList;
         /// @1
         Slot<int32_t> slot;
@@ -394,9 +410,13 @@ namespace shark::parser{
     };
     class TestConstrain {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
     };
     class Ptr {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @2
         std::unique_ptr<int32_t> ptr;
         bool has_ptr() const { return _presence.test(0); }
@@ -460,9 +480,153 @@ namespace shark {
 
     template <>
     struct IsSharkEnum<shark::parser::Color> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::parser::Point> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::parser::Point> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::parser::Point::Inner> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::parser::Point::Inner> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::parser::Point::Choice> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::parser::Point::Choice> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::parser::PointX> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::parser::PointX> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::parser::PointW> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::parser::PointW> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::parser::Payload> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::parser::Payload> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::parser::CppAttr> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::parser::CppAttr> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::parser::Holder> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::parser::Holder> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::parser::TestConstrain> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::parser::TestConstrain> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::parser::Ptr> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::parser::Ptr> : ::std::true_type {};
     namespace schema {
     class File;
     }
     const schema::File* data_all_shark_shark_parser();
 }  // namespace shark 
 
+namespace shark::parser{
+    //////////////////////////////////////////////////////////////////////////////
+    /// inline
+    inline const ::shark::TypeInfo* Point::schema() {
+        return ::shark::StructTrait<shark::parser::Point>::schema();
+    }
+    inline const ::shark::TypeInfo* Point::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Point::Inner::schema() {
+        return ::shark::StructTrait<shark::parser::Point::Inner>::schema();
+    }
+    inline const ::shark::TypeInfo* Point::Inner::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Point::Choice::schema() {
+        return ::shark::StructTrait<shark::parser::Point::Choice>::schema();
+    }
+    inline const ::shark::TypeInfo* Point::Choice::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* PointX::schema() {
+        return ::shark::StructTrait<shark::parser::PointX>::schema();
+    }
+    inline const ::shark::TypeInfo* PointX::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* PointW::schema() {
+        return ::shark::StructTrait<shark::parser::PointW>::schema();
+    }
+    inline const ::shark::TypeInfo* PointW::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Payload::schema() {
+        return ::shark::StructTrait<shark::parser::Payload>::schema();
+    }
+    inline const ::shark::TypeInfo* Payload::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* CppAttr::schema() {
+        return ::shark::StructTrait<shark::parser::CppAttr>::schema();
+    }
+    inline const ::shark::TypeInfo* CppAttr::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Holder::schema() {
+        return ::shark::StructTrait<shark::parser::Holder>::schema();
+    }
+    inline const ::shark::TypeInfo* Holder::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* TestConstrain::schema() {
+        return ::shark::StructTrait<shark::parser::TestConstrain>::schema();
+    }
+    inline const ::shark::TypeInfo* TestConstrain::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Ptr::schema() {
+        return ::shark::StructTrait<shark::parser::Ptr>::schema();
+    }
+    inline const ::shark::TypeInfo* Ptr::get_schema() const {
+        return schema();
+    }
+}  // namespace shark::parser

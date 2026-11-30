@@ -126,6 +126,8 @@ namespace shark::schema{
     /// structs define
     class ConstraintFunction {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -141,6 +143,8 @@ namespace shark::schema{
     };
     class TypeConstraint {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         ConstraintOp op;
         /// @2
@@ -161,6 +165,8 @@ namespace shark::schema{
     };
     class TypeName {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -191,6 +197,8 @@ namespace shark::schema{
     };
     class ConstIdent {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -211,6 +219,8 @@ namespace shark::schema{
     };
     class ConstValue {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         ConstKind kind;
         /// @2
@@ -261,6 +271,8 @@ namespace shark::schema{
     };
     class ConstMapEntry {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         ConstValue key;
         /// @2
@@ -276,6 +288,8 @@ namespace shark::schema{
     };
     class ConstStructField {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string field;
         /// @2
@@ -291,6 +305,8 @@ namespace shark::schema{
     };
     class Annotation {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string classify;
         /// @2
@@ -331,6 +347,8 @@ namespace shark::schema{
     };
     class Package {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string classify;
         /// @2
@@ -356,6 +374,8 @@ namespace shark::schema{
     };
     class Import {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string classify;
         /// @2
@@ -386,6 +406,8 @@ namespace shark::schema{
     };
     class EnumValue {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -431,6 +453,8 @@ namespace shark::schema{
     };
     class Enum {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -486,6 +510,8 @@ namespace shark::schema{
     };
     class Field {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -571,6 +597,8 @@ namespace shark::schema{
     };
     class Primitive {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -611,6 +639,8 @@ namespace shark::schema{
     };
     class TypeAlias {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -661,6 +691,8 @@ namespace shark::schema{
     };
     class Function {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -731,6 +763,8 @@ namespace shark::schema{
     };
     class FunctionAlias {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -791,6 +825,8 @@ namespace shark::schema{
     };
     class Servlet {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         TypeName name;
         /// @2
@@ -846,6 +882,8 @@ namespace shark::schema{
     };
     class ServletAlias {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         TypeName name;
         /// @2
@@ -896,6 +934,8 @@ namespace shark::schema{
     };
     class Struct {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         TypeName name;
         /// @2
@@ -976,6 +1016,8 @@ namespace shark::schema{
     };
     class File {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         /// @1
         std::string name;
         /// @2
@@ -1178,9 +1220,307 @@ namespace shark {
 
     template <>
     struct IsSharkEnum<shark::schema::ConstKind> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::ConstraintFunction> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::ConstraintFunction> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::TypeConstraint> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::TypeConstraint> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::TypeName> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::TypeName> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::ConstIdent> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::ConstIdent> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::ConstValue> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::ConstValue> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::ConstMapEntry> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::ConstMapEntry> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::ConstStructField> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::ConstStructField> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::Annotation> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::Annotation> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::Package> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::Package> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::Import> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::Import> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::EnumValue> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::EnumValue> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::Enum> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::Enum> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::Field> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::Field> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::Primitive> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::Primitive> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::TypeAlias> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::TypeAlias> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::Function> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::Function> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::FunctionAlias> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::FunctionAlias> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::Servlet> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::Servlet> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::ServletAlias> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::ServletAlias> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::Struct> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::Struct> : ::std::true_type {};
+    template <>
+    struct StructTraitImpl<shark::schema::File> {
+        static constexpr bool has_schema = true;
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::File> : ::std::true_type {};
     namespace schema {
     class File;
     }
     const schema::File* shark_schema_schema_shark_shark_schema();
 }  // namespace shark 
 
+namespace shark::schema{
+    //////////////////////////////////////////////////////////////////////////////
+    /// inline
+    inline const ::shark::TypeInfo* ConstraintFunction::schema() {
+        return ::shark::StructTrait<shark::schema::ConstraintFunction>::schema();
+    }
+    inline const ::shark::TypeInfo* ConstraintFunction::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* TypeConstraint::schema() {
+        return ::shark::StructTrait<shark::schema::TypeConstraint>::schema();
+    }
+    inline const ::shark::TypeInfo* TypeConstraint::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* TypeName::schema() {
+        return ::shark::StructTrait<shark::schema::TypeName>::schema();
+    }
+    inline const ::shark::TypeInfo* TypeName::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* ConstIdent::schema() {
+        return ::shark::StructTrait<shark::schema::ConstIdent>::schema();
+    }
+    inline const ::shark::TypeInfo* ConstIdent::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* ConstValue::schema() {
+        return ::shark::StructTrait<shark::schema::ConstValue>::schema();
+    }
+    inline const ::shark::TypeInfo* ConstValue::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* ConstMapEntry::schema() {
+        return ::shark::StructTrait<shark::schema::ConstMapEntry>::schema();
+    }
+    inline const ::shark::TypeInfo* ConstMapEntry::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* ConstStructField::schema() {
+        return ::shark::StructTrait<shark::schema::ConstStructField>::schema();
+    }
+    inline const ::shark::TypeInfo* ConstStructField::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Annotation::schema() {
+        return ::shark::StructTrait<shark::schema::Annotation>::schema();
+    }
+    inline const ::shark::TypeInfo* Annotation::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Package::schema() {
+        return ::shark::StructTrait<shark::schema::Package>::schema();
+    }
+    inline const ::shark::TypeInfo* Package::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Import::schema() {
+        return ::shark::StructTrait<shark::schema::Import>::schema();
+    }
+    inline const ::shark::TypeInfo* Import::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* EnumValue::schema() {
+        return ::shark::StructTrait<shark::schema::EnumValue>::schema();
+    }
+    inline const ::shark::TypeInfo* EnumValue::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Enum::schema() {
+        return ::shark::StructTrait<shark::schema::Enum>::schema();
+    }
+    inline const ::shark::TypeInfo* Enum::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Field::schema() {
+        return ::shark::StructTrait<shark::schema::Field>::schema();
+    }
+    inline const ::shark::TypeInfo* Field::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Primitive::schema() {
+        return ::shark::StructTrait<shark::schema::Primitive>::schema();
+    }
+    inline const ::shark::TypeInfo* Primitive::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* TypeAlias::schema() {
+        return ::shark::StructTrait<shark::schema::TypeAlias>::schema();
+    }
+    inline const ::shark::TypeInfo* TypeAlias::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Function::schema() {
+        return ::shark::StructTrait<shark::schema::Function>::schema();
+    }
+    inline const ::shark::TypeInfo* Function::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* FunctionAlias::schema() {
+        return ::shark::StructTrait<shark::schema::FunctionAlias>::schema();
+    }
+    inline const ::shark::TypeInfo* FunctionAlias::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Servlet::schema() {
+        return ::shark::StructTrait<shark::schema::Servlet>::schema();
+    }
+    inline const ::shark::TypeInfo* Servlet::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* ServletAlias::schema() {
+        return ::shark::StructTrait<shark::schema::ServletAlias>::schema();
+    }
+    inline const ::shark::TypeInfo* ServletAlias::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Struct::schema() {
+        return ::shark::StructTrait<shark::schema::Struct>::schema();
+    }
+    inline const ::shark::TypeInfo* Struct::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* File::schema() {
+        return ::shark::StructTrait<shark::schema::File>::schema();
+    }
+    inline const ::shark::TypeInfo* File::get_schema() const {
+        return schema();
+    }
+}  // namespace shark::schema

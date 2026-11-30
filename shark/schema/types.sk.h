@@ -92,3 +92,7 @@ namespace shark {
     const schema::File* shark_schema_types_shark_shark___builtin();
 }  // namespace shark 
 
+namespace shark::__builtin{
+    //////////////////////////////////////////////////////////////////////////////
+    /// inline
+}  // namespace shark::__builtin

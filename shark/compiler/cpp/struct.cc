@@ -20,6 +20,7 @@
 #include <shark/compiler/cpp/struct.h>
 #include <shark/schema/constrain.h>
 #include <shark/schema/uri.h>
+#include <turbo/strings/str_replace.h>
 #include <shark/schema/schema_defines.h>
 
 #include <algorithm>
@@ -30,6 +31,15 @@
 
 namespace shark::compiler::cpp {
 namespace {
+
+bool generic_chain(const SchemaStruct* item) {
+    for (const SchemaStruct* current = item; current != nullptr; current = current->container()) {
+        if (current->generic()) {
+            return true;
+        }
+    }
+    return false;
+}
 
 std::string alias_type_name(const SchemaType* type) {
     if (type == nullptr) {
@@ -392,6 +402,10 @@ std::string place_new(const SchemaField* field, const std::string& source) {
         printer.print(vars, "class $name$ final {\n");
         printer.print("public:\n");
         printer.indent();
+        if (params.empty() && !generic_chain(_struct)) {
+            printer.print("static const ::shark::TypeInfo* schema();\n");
+            printer.print("const ::shark::TypeInfo* get_schema() const;\n");
+        }
         printer.print(vars, "$name$() = default;\n");
         printer.print(vars, "$name$(const $name$& other) { copy_from(other); }\n");
         printer.print(vars, "$name$& operator=(const $name$& other) {\n");
@@ -539,6 +553,10 @@ std::string place_new(const SchemaField* field, const std::string& source) {
             printer.print("public:\n");
         }
         printer.indent();
+        if (!generic_chain(_struct)) {
+            printer.print("static const ::shark::TypeInfo* schema();\n");
+            printer.print("const ::shark::TypeInfo* get_schema() const;\n");
+        }
         for (uint32_t i = 0; i < _struct->field_size(); ++i) {
             const SchemaField* field = _struct->field(i);
             if (field == nullptr || field->label() != FieldLabel::CONSTEXPR || field->type() == nullptr) {
@@ -694,15 +712,6 @@ std::string place_new(const SchemaField* field, const std::string& source) {
         printer.outdent();
     }
 
-    bool generic_chain(const SchemaStruct* item) {
-        for (const SchemaStruct* current = item; current != nullptr; current = current->container()) {
-            if (current->generic()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     std::vector<const SchemaStruct*> scope_chain(const SchemaStruct* item) {
         std::vector<const SchemaStruct*> chain;
         for (const SchemaStruct* current = item; current != nullptr; current = current->container()) {
@@ -810,6 +819,96 @@ std::string place_new(const SchemaField* field, const std::string& source) {
             }
             StructGenerator generator(nested);
             generator.generate_constexpr_define(printer, header);
+        }
+    }
+
+    void StructGenerator::generate_schema_inline(io::Printer& printer) {
+        if (_struct != nullptr && !generic_chain(_struct) && !_struct->full_name().empty()) {
+            std::string scope;
+            for (const SchemaStruct* item : scope_chain(_struct)) {
+                const std::string name = class_name(item);
+                if (name.empty()) {
+                    scope.clear();
+                    break;
+                }
+                if (!scope.empty()) {
+                    scope.append("::");
+                }
+                scope.append(name);
+            }
+            if (!scope.empty()) {
+                std::map<std::string, std::string> vars;
+                vars["scope"] = scope;
+                vars["type"] = turbo::StrReplaceAll(_struct->full_name(), {{".", "::"}});
+                printer.print(vars,
+                    "inline const ::shark::TypeInfo* $scope$::schema() {\n"
+                    "    return ::shark::StructTrait<$type$>::schema();\n"
+                    "}\n"
+                    "inline const ::shark::TypeInfo* $scope$::get_schema() const {\n"
+                    "    return schema();\n"
+                    "}\n");
+            }
+        }
+        if (_struct == nullptr) {
+            return;
+        }
+        for (uint32_t i = 0; i < _struct->nested_type_size(); ++i) {
+            const SchemaStruct* nested = _struct->nested_type(i);
+            if (nested == nullptr) {
+                continue;
+            }
+            StructGenerator generator(nested);
+            generator.generate_schema_inline(printer);
+        }
+    }
+
+    void StructGenerator::generate_traits_declare(io::Printer& printer) {
+        if (_struct != nullptr && !_struct->generic() && !_struct->full_name().empty()) {
+            std::map<std::string, std::string> vars;
+            vars["type"] = turbo::StrReplaceAll(_struct->full_name(), {{".", "::"}});
+            printer.print(vars,
+                "template <>\n"
+                "struct StructTraitImpl<$type$> {\n"
+                "    static constexpr bool has_schema = true;\n"
+                "    static const TypeInfo* schema();\n"
+                "};\n"
+                "\n"
+                "template <>\n"
+                "struct IsSharkStruct<$type$> : ::std::true_type {};\n");
+        }
+        if (_struct == nullptr) {
+            return;
+        }
+        for (uint32_t i = 0; i < _struct->nested_type_size(); ++i) {
+            const SchemaStruct* nested = _struct->nested_type(i);
+            if (nested == nullptr) {
+                continue;
+            }
+            StructGenerator generator(nested);
+            generator.generate_traits_declare(printer);
+        }
+    }
+
+    void StructGenerator::generate_traits_define(io::Printer& printer) {
+        if (_struct != nullptr && !_struct->generic() && !_struct->full_name().empty()) {
+            std::map<std::string, std::string> vars;
+            vars["type"] = turbo::StrReplaceAll(_struct->full_name(), {{".", "::"}});
+            vars["full_name"] = escape_printer_text(_struct->full_name());
+            printer.print(vars,
+                "const TypeInfo* StructTraitImpl<$type$>::schema() {\n"
+                "    return generated_type_info(\"$full_name$\");\n"
+                "}\n");
+        }
+        if (_struct == nullptr) {
+            return;
+        }
+        for (uint32_t i = 0; i < _struct->nested_type_size(); ++i) {
+            const SchemaStruct* nested = _struct->nested_type(i);
+            if (nested == nullptr) {
+                continue;
+            }
+            StructGenerator generator(nested);
+            generator.generate_traits_define(printer);
         }
     }
 

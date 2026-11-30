@@ -453,6 +453,69 @@ namespace shark {
         *value = it->second;
         return true;
     }
+    const TypeInfo* StructTraitImpl<shark::schema::ConstraintFunction>::schema() {
+        return generated_type_info("shark.schema.ConstraintFunction");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::TypeConstraint>::schema() {
+        return generated_type_info("shark.schema.TypeConstraint");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::TypeName>::schema() {
+        return generated_type_info("shark.schema.TypeName");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::ConstIdent>::schema() {
+        return generated_type_info("shark.schema.ConstIdent");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::ConstValue>::schema() {
+        return generated_type_info("shark.schema.ConstValue");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::ConstMapEntry>::schema() {
+        return generated_type_info("shark.schema.ConstMapEntry");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::ConstStructField>::schema() {
+        return generated_type_info("shark.schema.ConstStructField");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::Annotation>::schema() {
+        return generated_type_info("shark.schema.Annotation");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::Package>::schema() {
+        return generated_type_info("shark.schema.Package");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::Import>::schema() {
+        return generated_type_info("shark.schema.Import");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::EnumValue>::schema() {
+        return generated_type_info("shark.schema.EnumValue");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::Enum>::schema() {
+        return generated_type_info("shark.schema.Enum");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::Field>::schema() {
+        return generated_type_info("shark.schema.Field");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::Primitive>::schema() {
+        return generated_type_info("shark.schema.Primitive");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::TypeAlias>::schema() {
+        return generated_type_info("shark.schema.TypeAlias");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::Function>::schema() {
+        return generated_type_info("shark.schema.Function");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::FunctionAlias>::schema() {
+        return generated_type_info("shark.schema.FunctionAlias");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::Servlet>::schema() {
+        return generated_type_info("shark.schema.Servlet");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::ServletAlias>::schema() {
+        return generated_type_info("shark.schema.ServletAlias");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::Struct>::schema() {
+        return generated_type_info("shark.schema.Struct");
+    }
+    const TypeInfo* StructTraitImpl<shark::schema::File>::schema() {
+        return generated_type_info("shark.schema.File");
+    }
 }  // namespace shark 
 
 namespace shark {

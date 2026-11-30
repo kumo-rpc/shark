@@ -442,11 +442,23 @@ void FileGenerator::generate_header(io::Printer& printer) {
         for (auto &it : _enum_generators) {
             it.generate_traits_declare(printer);
         }
+        for (auto &it : _struct_generators) {
+            it.generate_traits_declare(printer);
+        }
         generate_file_metadata_declare(printer, _file);
 
     }
     printer.outdent();
     printer.print("}  // namespace shark \n\n");
+    generate_namespace_start(printer);
+    printer.indent();
+    printer.print("//////////////////////////////////////////////////////////////////////////////\n");
+    printer.print("/// inline\n");
+    for (auto &it : _struct_generators) {
+        it.generate_schema_inline(printer);
+    }
+    printer.outdent();
+    generate_namespace_end(printer);
 
 }
 
@@ -487,6 +499,9 @@ void FileGenerator::generate_source(io::Printer& printer) {
         printer.print("//////////////////////////////////////////////////////////////////////////////\n");
         printer.print("/// enum scope\n");
         for (auto &it : _enum_generators) {
+            it.generate_traits_define(printer);
+        }
+        for (auto &it : _struct_generators) {
             it.generate_traits_define(printer);
         }
 

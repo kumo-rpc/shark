@@ -14,6 +14,7 @@
 //
 
 #include <shark/schema/schema_pool_api.h>
+#include <shark/struct.h>
 #include <shark/schema/constrain.h>
 #include <shark/common/clog.h>
 #include <cstddef>
@@ -858,6 +859,14 @@ namespace shark {
         }
 
     }  // namespace
+
+    const TypeInfo* generated_type_info(std::string_view full_name) {
+        const SymbolBase* symbol = generated_pool().get_symbol(full_name);
+        if (symbol == nullptr || symbol->symbol_type_ != SymbolType::STRUCT) {
+            return nullptr;
+        }
+        return static_cast<const StructBase*>(symbol);
+    }
 
     FileBase* load_generated_file(const ::shark::schema::File* file) {
         if (file == nullptr) {

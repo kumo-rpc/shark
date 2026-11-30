@@ -69,3 +69,7 @@ namespace shark {
     const schema::File* shark_schema_std_shark_shark();
 }  // namespace shark 
 
+namespace shark{
+    //////////////////////////////////////////////////////////////////////////////
+    /// inline
+}  // namespace shark
