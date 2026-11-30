@@ -1,8 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/Users/cyclone/github/kumo-rpc/shark/build-upgrade/cmake_install.cmake",
-		"/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
