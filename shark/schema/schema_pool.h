@@ -194,6 +194,7 @@ namespace shark {
         std::vector<AnnotationBase*>     annotations_;
         const StructBase                 *container_{nullptr};
         PhysicalType                      phy_type_{PhysicalType::VOID};
+        bool                              is_type_{false};
 
     protected:
         TypeInfo() = default;

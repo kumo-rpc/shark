@@ -326,6 +326,7 @@ namespace shark::parser {
                 return false;
             }
             copy_symbol_name(out->name_, out->full_name_, out->full_name_without_package_, *node);
+            out->is_type_ = true;
             return register_symbol(out, node);
         }
 

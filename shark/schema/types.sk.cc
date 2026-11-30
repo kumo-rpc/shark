@@ -35,6 +35,51 @@ namespace shark {
 
     //////////////////////////////////////////////////////////////////////////////
     /// enum scope
+    const TypeInfo* TypeInfoTraitImpl<void>::schema() {
+        return generated_type_info("shark.__builtin.void");
+    }
+    const TypeInfo* TypeInfoTraitImpl<bool>::schema() {
+        return generated_type_info("shark.__builtin.bool");
+    }
+    const TypeInfo* TypeInfoTraitImpl<int8_t>::schema() {
+        return generated_type_info("shark.__builtin.int8");
+    }
+    const TypeInfo* TypeInfoTraitImpl<uint8_t>::schema() {
+        return generated_type_info("shark.__builtin.uint8");
+    }
+    const TypeInfo* TypeInfoTraitImpl<int16_t>::schema() {
+        return generated_type_info("shark.__builtin.int16");
+    }
+    const TypeInfo* TypeInfoTraitImpl<uint16_t>::schema() {
+        return generated_type_info("shark.__builtin.uint16");
+    }
+    const TypeInfo* TypeInfoTraitImpl<int32_t>::schema() {
+        return generated_type_info("shark.__builtin.int32");
+    }
+    const TypeInfo* TypeInfoTraitImpl<uint32_t>::schema() {
+        return generated_type_info("shark.__builtin.uint32");
+    }
+    const TypeInfo* TypeInfoTraitImpl<int64_t>::schema() {
+        return generated_type_info("shark.__builtin.int64");
+    }
+    const TypeInfo* TypeInfoTraitImpl<uint64_t>::schema() {
+        return generated_type_info("shark.__builtin.uint64");
+    }
+    const TypeInfo* TypeInfoTraitImpl<__int128>::schema() {
+        return generated_type_info("shark.__builtin.int128");
+    }
+    const TypeInfo* TypeInfoTraitImpl<unsigned __int128>::schema() {
+        return generated_type_info("shark.__builtin.uint128");
+    }
+    const TypeInfo* TypeInfoTraitImpl<float>::schema() {
+        return generated_type_info("shark.__builtin.float32");
+    }
+    const TypeInfo* TypeInfoTraitImpl<double>::schema() {
+        return generated_type_info("shark.__builtin.float64");
+    }
+    const TypeInfo* TypeInfoTraitImpl<std::string>::schema() {
+        return generated_type_info("shark.__builtin.string");
+    }
 }  // namespace shark 
 
 namespace shark {

@@ -86,6 +86,66 @@ namespace shark {
 
     //////////////////////////////////////////////////////////////////////////////
     /// enum scope
+    template <>
+    struct TypeInfoTraitImpl<void> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<bool> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<int8_t> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<uint8_t> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<int16_t> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<uint16_t> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<int32_t> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<uint32_t> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<int64_t> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<uint64_t> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<__int128> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<unsigned __int128> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<float> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<double> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<std::string> {
+        static const TypeInfo* schema();
+    };
     namespace schema {
     class File;
     }

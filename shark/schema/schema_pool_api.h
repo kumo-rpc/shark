@@ -248,6 +248,7 @@ namespace shark {
         }
         [[nodiscard]] const SchemaStruct* container() const;
         [[nodiscard]] PhysicalType phy_type() const { return phy_type_; }
+        [[nodiscard]] bool is_type() const { return is_type_; }
         [[nodiscard]] const SchemaEnum* as_enum() const;
         [[nodiscard]] const SchemaStruct* as_struct() const;
         [[nodiscard]] const SchemaPrimitive* as_primitive() const;
@@ -421,6 +422,7 @@ namespace shark {
         }
         [[nodiscard]] const SchemaStruct* container() const { return SchemaStruct::from(container_); }
         [[nodiscard]] PhysicalType phy_type() const { return phy_type_; }
+        [[nodiscard]] bool is_type() const { return is_type_; }
     };
 
     inline const SchemaEnum* SchemaType::as_enum() const {

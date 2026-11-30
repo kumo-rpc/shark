@@ -421,6 +421,7 @@ namespace shark {
         PrimitiveBase* load_primitive(SchemaPoolBase& pool, const ::shark::schema::Primitive& in) {
             PrimitiveBase* out = pool.create<PrimitiveBase>();
             out->symbol_type_ = SymbolType::PRIMITIVE;
+            out->is_type_ = true;
             if (in.has_name()) {
                 out->name_ = in.name;
             }
@@ -870,6 +871,9 @@ namespace shark {
         }
         if (symbol->symbol_type_ == SymbolType::ENUM) {
             return static_cast<const EnumBase*>(symbol);
+        }
+        if (symbol->symbol_type_ == SymbolType::PRIMITIVE) {
+            return static_cast<const PrimitiveBase*>(symbol);
         }
         return nullptr;
     }
