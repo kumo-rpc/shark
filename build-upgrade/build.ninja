@@ -873,6 +873,16 @@ build shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o: CXX_COMPI
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/io
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
+build shark/CMakeFiles/shark_OBJECT.dir/persist/json/json_serializer.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/persist/json/json_serializer.cc || cmake_object_order_depends_target_shark_OBJECT
+  CONFIG = Release
+  DEFINES = -D_GLIBCXX_USE_CXX11_ABI=1
+  DEP_FILE = shark/CMakeFiles/shark_OBJECT.dir/persist/json/json_serializer.cc.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC -Wall -Wextra -Wno-cast-qual -Wno-conversion -Wno-sign-compare -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wno-shadow -Wstring-conversion -Wtautological-overlap-compare -Wno-undef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wno-vla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-implicit-int-conversion -Wno-shorten-64-to-32 -Wno-sign-conversion -Wno-unused-parameter -Wno-unused-function -DNOMINMAX -march=armv8.1-a -march=armv8-a+crypto
+  INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
+  OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
+  OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/persist/json
+  TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
+
 build shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/runtime.cc || cmake_object_order_depends_target_shark_OBJECT
   CONFIG = Release
   DEFINES = -D_GLIBCXX_USE_CXX11_ABI=1
@@ -888,7 +898,7 @@ build shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o: CXX_COMPILER__shark_OBJECT
 #############################################
 # Object library shark_OBJECT
 
-build shark/shark_OBJECT: phony shark/CMakeFiles/shark_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/generated_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/types.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o
+build shark/shark_OBJECT: phony shark/CMakeFiles/shark_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/generated_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/types.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/persist/json/json_serializer.cc.o shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o
 
 # =============================================================================
 # Object build statements for STATIC_LIBRARY target shark_static
@@ -907,7 +917,7 @@ build cmake_object_order_depends_target_shark_static: phony || cmake_object_orde
 #############################################
 # Link the static library shark/libshark.a
 
-build shark/libshark.a: CXX_STATIC_LIBRARY_LINKER__shark_static_Release shark/CMakeFiles/shark_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/generated_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/types.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o || shark/shark_OBJECT
+build shark/libshark.a: CXX_STATIC_LIBRARY_LINKER__shark_static_Release shark/CMakeFiles/shark_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/generated_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/types.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/persist/json/json_serializer.cc.o shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o || shark/shark_OBJECT
   ARCH_FLAGS = -arch arm64
   CONFIG = Release
   LANGUAGE_COMPILE_FLAGS = -O3 -DNDEBUG

@@ -48,3 +48,12 @@ Abi: 7fba40ba107562fc2fc5fd5441c59d80992580559428936470ae31375286091d
 Description: Markdown-driven C++ test framework on GTest.
 Status: install ok installed
 
+Package: rapidjson
+Version: 2025-02-26
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: arm64-osx
+Multi-Arch: same
+Abi: 102dff9932c12326358fddc530b3207af91dc97b4c47bad3560a2202696adda0
+Description: A fast JSON parser/generator for C++ with both SAX/DOM style API <http://rapidjson.org/>
+Status: install ok installed
+

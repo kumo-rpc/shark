@@ -16,6 +16,8 @@
 #pragma once
 
 #include <shark/enum.h>
+#include <shark/message.h>
+#include <shark/persist.h>
 #include <shark/struct.h>
 #include <fermat/hashmaps/flat_hash_map.h>
 

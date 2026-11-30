@@ -15,6 +15,7 @@
 //
 
 #include <shark/runtime.h>
+#include <shark/persist/container_message.h>
 #include <optional>
 #include <bitset>
 #include <new>
@@ -100,7 +101,7 @@ namespace shark {
     static const FileTable* const shark_schema_deps_shark_schema_std_shark_shark[] = {
         &shark_schema_table_shark_schema_types_shark_shark___builtin
     };
-    const FileTable shark_schema_table_shark_schema_std_shark_shark = {shark_schema_deps_shark_schema_std_shark_shark, 1, shark_schema_load_shark_schema_std_shark_shark};
+    extern const FileTable shark_schema_table_shark_schema_std_shark_shark = {shark_schema_deps_shark_schema_std_shark_shark, 1, shark_schema_load_shark_schema_std_shark_shark};
     FileBase* shark_schema_load_shark_schema_std_shark_shark() {
         static FileBase* loaded = nullptr;
         static bool once = false;

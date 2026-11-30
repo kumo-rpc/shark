@@ -228,7 +228,7 @@ namespace shark::compiler::cpp {
                 line("FileBase* load_generated_file(const ::shark::schema::File* file);");
                 line("FileBase* shark_schema_load_" + symbol + "();");
                 if (dependencies.empty()) {
-                    line("const FileTable shark_schema_table_" + symbol + " = {nullptr, 0, shark_schema_load_" + symbol + "};");
+                    line("extern const FileTable shark_schema_table_" + symbol + " = {nullptr, 0, shark_schema_load_" + symbol + "};");
                 } else {
                     for (const std::string& dependency : dependencies) {
                         line("extern const FileTable shark_schema_table_" + dependency + ";");
@@ -241,7 +241,7 @@ namespace shark::compiler::cpp {
                     }
                     outdent();
                     line("};");
-                    line("const FileTable shark_schema_table_" + symbol + " = {shark_schema_deps_" + symbol + ", " + std::to_string(dependencies.size()) + ", shark_schema_load_" + symbol + "};");
+                    line("extern const FileTable shark_schema_table_" + symbol + " = {shark_schema_deps_" + symbol + ", " + std::to_string(dependencies.size()) + ", shark_schema_load_" + symbol + "};");
                 }
                 line("FileBase* shark_schema_load_" + symbol + "() {");
                 indent();

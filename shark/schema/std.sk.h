@@ -17,6 +17,7 @@
 #pragma once
 
 #include <shark/runtime.h>
+#include <shark/persist/container_message.h>
 #include <optional>
 #include <bitset>
 #include <new>

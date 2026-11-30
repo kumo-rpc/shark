@@ -127,6 +127,7 @@ kmcmake_cc_library(
         io/zero_copy_stream.cc
         io/memory_zero_copy_stream.cc
         io/file_zero_copy_stream.cc
+        persist/json/json_serializer.cc
         runtime.cc
         CXXOPTS
         ${KMCMAKE_CXX_OPTIONS}

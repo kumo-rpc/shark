@@ -27,6 +27,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 namespace shark::compiler::cpp {
@@ -54,6 +55,109 @@ std::string alias_type_name(const SchemaType* type) {
 
 std::string field_type_name(const SchemaField* field) {
     return spell_type(field->type_name(), field->type(), field);
+}
+
+std::string escape_printer_text(const std::string& text) {
+    std::string out;
+    out.reserve(text.size());
+    for (char c : text) {
+        if (c == '$') {
+            out.append("$$");
+        } else {
+            out.push_back(c);
+        }
+    }
+    return out;
+}
+
+const SchemaType* unwrap_field_type(const SchemaType* type) {
+    while (type != nullptr) {
+        const SchemaTypeAlias* alias = type->as_alias();
+        if (alias == nullptr) {
+            return type;
+        }
+        type = alias->target();
+    }
+    return nullptr;
+}
+
+void emit_write_field(io::Printer& printer, const SchemaField* field, const std::string& access) {
+    const SchemaType* type = unwrap_field_type(field == nullptr ? nullptr : field->type());
+    std::map<std::string, std::string> vars;
+    vars["access"] = escape_printer_text(access);
+    if (type != nullptr && (type_is_list(type) || type_is_set(type) || type_is_map(type))) {
+        vars["full_name"] = escape_printer_text(type->full_name());
+        if (type_is_list(type)) {
+            vars["proxy"] = "ListMessage";
+        } else if (type_is_set(type)) {
+            vars["proxy"] = "SetMessage";
+        } else {
+            vars["proxy"] = "MapMessage";
+        }
+        printer.print(vars,
+            "{\n"
+            "    const ::shark::TypeInfo* container_type = ::shark::generated_type_info(\"$full_name$\");\n"
+            "    ::shark::$proxy$<std::decay_t<decltype($access$)>> container_proxy(container_type, &$access$);\n"
+            "    status = serializer->write_field(container_proxy);\n"
+            "}\n");
+        return;
+    }
+    if (type != nullptr) {
+        if (const SchemaStruct* structured = type->as_struct()) {
+            if (!structured->is_type()) {
+                printer.print(vars, "status = serializer->write_field($access$);\n");
+                return;
+            }
+        }
+        if (const SchemaEnum* enumeration = type->as_enum()) {
+            const char* cast = "int32_t";
+            switch (enumeration->underlying()) {
+                case EnumBase::UnderlyingType::INT8:
+                    cast = "int8_t";
+                    break;
+                case EnumBase::UnderlyingType::UINT8:
+                    cast = "uint8_t";
+                    break;
+                case EnumBase::UnderlyingType::INT16:
+                    cast = "int16_t";
+                    break;
+                case EnumBase::UnderlyingType::UINT16:
+                    cast = "uint16_t";
+                    break;
+                case EnumBase::UnderlyingType::UINT32:
+                    cast = "uint32_t";
+                    break;
+                case EnumBase::UnderlyingType::INT32:
+                case EnumBase::UnderlyingType::NONE:
+                    cast = "int32_t";
+                    break;
+            }
+            vars["cast"] = cast;
+            printer.print(vars, "status = serializer->write_field(static_cast<$cast$>($access$));\n");
+            return;
+        }
+        switch (type->phy_type()) {
+            case PhysicalType::BOOL:
+            case PhysicalType::INT8:
+            case PhysicalType::UINT8:
+            case PhysicalType::INT16:
+            case PhysicalType::UINT16:
+            case PhysicalType::INT32:
+            case PhysicalType::UINT32:
+            case PhysicalType::INT64:
+            case PhysicalType::UINT64:
+            case PhysicalType::INT128:
+            case PhysicalType::UINT128:
+            case PhysicalType::FLOAT32:
+            case PhysicalType::FLOAT64:
+            case PhysicalType::STRING:
+                printer.print(vars, "status = serializer->write_field($access$);\n");
+                return;
+            default:
+                break;
+        }
+    }
+    printer.print(vars, "status = serializer->write_field(&$access$);\n");
 }
 
 std::string field_default(const SchemaField* field, const std::string& type) {
@@ -93,19 +197,6 @@ std::string field_default(const SchemaField* field, const std::string& type) {
             shark::common::report_error(field->full_name() + " field default is not supported");
             return {};
     }
-}
-
-std::string escape_printer_text(const std::string& text) {
-    std::string out;
-    out.reserve(text.size());
-    for (char c : text) {
-        if (c == '$') {
-            out.append("$$");
-        } else {
-            out.push_back(c);
-        }
-    }
-    return out;
 }
 
 void print_leading_comments(io::Printer& printer, const SchemaField* field) {
@@ -342,6 +433,150 @@ std::string place_new(const SchemaField* field, const std::string& source) {
     return "::new (static_cast<void*>(&_data." + name + ")) " + type + "(" + source + ")";
 }
 
+void emit_message_field_access(io::Printer& printer, const SchemaStruct* item, bool as_union) {
+    const std::vector<const SchemaField*> fields = presence_fields(item);
+    printer.print("void* value_ptr(uint16_t id) override {\n");
+    printer.indent();
+    printer.print("switch (id) {\n");
+    for (const SchemaField* field : fields) {
+        std::map<std::string, std::string> vars;
+        vars["id"] = std::to_string(field->id());
+        vars["name"] = escape_printer_text(field->name());
+        if (as_union) {
+            printer.print(vars, "case $id$: return is_$name$() ? static_cast<void*>(&_data.$name$) : nullptr;\n");
+        } else {
+            printer.print(vars, "case $id$: return &$name$;\n");
+        }
+    }
+    printer.print("default: return nullptr;\n");
+    printer.print("}\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("void* value_ptr(std::string_view name) override {\n");
+    printer.indent();
+    for (const SchemaField* field : fields) {
+        std::map<std::string, std::string> vars;
+        vars["id"] = std::to_string(field->id());
+        vars["name"] = escape_printer_text(field->name());
+        printer.print(vars, "if (name == \"$name$\") return value_ptr(static_cast<uint16_t>($id$));\n");
+    }
+    printer.print("return nullptr;\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("void* mark(uint16_t id, bool flag) override {\n");
+    printer.indent();
+    printer.print("switch (id) {\n");
+    for (const SchemaField* field : fields) {
+        std::map<std::string, std::string> vars;
+        vars["id"] = std::to_string(field->id());
+        vars["name"] = escape_printer_text(field->name());
+        if (as_union) {
+            printer.print(vars, "case $id$: return is_$name$() ? static_cast<void*>(&_data.$name$) : nullptr;\n");
+        } else {
+            printer.print(vars, "case $id$: if (flag) mark_$name$(); else unmark_$name$(); return &$name$;\n");
+        }
+    }
+    printer.print("default: return nullptr;\n");
+    printer.print("}\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("void* mark(std::string_view name, bool flag) override {\n");
+    printer.indent();
+    for (const SchemaField* field : fields) {
+        std::map<std::string, std::string> vars;
+        vars["id"] = std::to_string(field->id());
+        vars["name"] = escape_printer_text(field->name());
+        printer.print(vars, "if (name == \"$name$\") return mark(static_cast<uint16_t>($id$), flag);\n");
+    }
+    printer.print("return nullptr;\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("turbo::Status serialize(::shark::Serializer* serializer) override {\n");
+    printer.indent();
+    printer.print("if (serializer == nullptr) {\n");
+    printer.indent();
+    printer.print("return turbo::ok_status();\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("turbo::Status status = serializer->begin_message(get_schema());\n");
+    printer.print("if (!status.ok()) {\n");
+    printer.indent();
+    printer.print("return status;\n");
+    printer.outdent();
+    printer.print("}\n");
+    for (const SchemaField* field : fields) {
+        std::map<std::string, std::string> vars;
+        vars["id"] = std::to_string(field->id());
+        vars["name"] = escape_printer_text(field->name());
+        if (as_union) {
+            printer.print(vars, "if (is_$name$()) {\n");
+            printer.indent();
+            printer.print(vars, "status = serializer->begin_field($id$);\n");
+            printer.print("if (!status.ok()) {\n");
+            printer.indent();
+            printer.print("return status;\n");
+            printer.outdent();
+            printer.print("}\n");
+            emit_write_field(printer, field, "_data." + field->name());
+            printer.print("if (!status.ok()) {\n");
+            printer.indent();
+            printer.print("return status;\n");
+            printer.outdent();
+            printer.print("}\n");
+            printer.print("status = serializer->end_field();\n");
+            printer.print("if (!status.ok()) {\n");
+            printer.indent();
+            printer.print("return status;\n");
+            printer.outdent();
+            printer.print("}\n");
+            printer.outdent();
+            printer.print("}\n");
+        } else {
+            printer.print(vars, "if (has_$name$()) {\n");
+            printer.indent();
+            printer.print(vars, "status = serializer->begin_field($id$);\n");
+            printer.print("if (!status.ok()) {\n");
+            printer.indent();
+            printer.print("return status;\n");
+            printer.outdent();
+            printer.print("}\n");
+            emit_write_field(printer, field, field->name());
+            printer.print("if (!status.ok()) {\n");
+            printer.indent();
+            printer.print("return status;\n");
+            printer.outdent();
+            printer.print("}\n");
+            printer.print("status = serializer->end_field();\n");
+            printer.print("if (!status.ok()) {\n");
+            printer.indent();
+            printer.print("return status;\n");
+            printer.outdent();
+            printer.print("}\n");
+            printer.outdent();
+            printer.print("}\n");
+        }
+    }
+    printer.print("status = serializer->write_unknown_fields(unknown_field);\n");
+    printer.print("if (!status.ok()) {\n");
+    printer.indent();
+    printer.print("return status;\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("return serializer->end_message();\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {\n");
+    printer.indent();
+    printer.print("if (deserializer == nullptr) {\n");
+    printer.indent();
+    printer.print("return turbo::ok_status();\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("return const_cast<::shark::Deserializer*>(deserializer)->read(this);\n");
+    printer.outdent();
+    printer.print("}\n");
+}
+
     void StructGenerator::generate_union(io::Printer& printer) {
         const SchemaTypeName* type_name = _struct->type_name();
         if (type_name == nullptr || type_name->name().empty()) {
@@ -372,12 +607,17 @@ std::string place_new(const SchemaField* field, const std::string& source) {
             vars["params"] = params;
             printer.print(vars, "template <$params$>\n");
         }
-        printer.print(vars, "class $name$ final {\n");
+        if (params.empty() && !generic_chain(_struct)) {
+            printer.print(vars, "class $name$ final : public ::shark::Message {\n");
+        } else {
+            printer.print(vars, "class $name$ final {\n");
+        }
         printer.print("public:\n");
         printer.indent();
         if (params.empty() && !generic_chain(_struct)) {
             printer.print("static const ::shark::TypeInfo* schema();\n");
-            printer.print("const ::shark::TypeInfo* get_schema() const;\n");
+            printer.print("const ::shark::TypeInfo* get_schema() const override;\n");
+            emit_message_field_access(printer, _struct, true);
         }
         printer.print(vars, "$name$() = default;\n");
         printer.print(vars, "$name$(const $name$& other) { copy_from(other); }\n");
@@ -513,14 +753,19 @@ std::string place_new(const SchemaField* field, const std::string& source) {
             vars["params"] = params;
             printer.print(vars, "template <$params$>\n");
         }
-        printer.print(vars, "class $name$ {\n");
+        if (!generic_chain(_struct)) {
+            printer.print(vars, "class $name$ : public ::shark::Message {\n");
+        } else {
+            printer.print(vars, "class $name$ {\n");
+        }
         if (!_struct->is_union()) {
             printer.print("public:\n");
         }
         printer.indent();
         if (!generic_chain(_struct)) {
             printer.print("static const ::shark::TypeInfo* schema();\n");
-            printer.print("const ::shark::TypeInfo* get_schema() const;\n");
+            printer.print("const ::shark::TypeInfo* get_schema() const override;\n");
+            emit_message_field_access(printer, _struct, false);
         }
         for (uint32_t i = 0; i < _struct->field_size(); ++i) {
             const SchemaField* field = _struct->field(i);

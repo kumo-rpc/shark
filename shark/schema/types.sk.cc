@@ -15,6 +15,7 @@
 //
 
 #include <shark/runtime.h>
+#include <shark/persist/container_message.h>
 #include <optional>
 #include <bitset>
 #include <new>
@@ -3140,7 +3141,7 @@ namespace shark {
     class FileBase;
     FileBase* load_generated_file(const ::shark::schema::File* file);
     FileBase* shark_schema_load_shark_schema_types_shark_shark___builtin();
-    const FileTable shark_schema_table_shark_schema_types_shark_shark___builtin = {nullptr, 0, shark_schema_load_shark_schema_types_shark_shark___builtin};
+    extern const FileTable shark_schema_table_shark_schema_types_shark_shark___builtin = {nullptr, 0, shark_schema_load_shark_schema_types_shark_shark___builtin};
     FileBase* shark_schema_load_shark_schema_types_shark_shark___builtin() {
         static FileBase* loaded = nullptr;
         static bool once = false;

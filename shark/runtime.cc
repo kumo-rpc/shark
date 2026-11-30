@@ -15,6 +15,7 @@
 
 #include <shark/runtime.h>
 #include <shark/value.h>
+#include <shark/persist.h>
 
 namespace shark {
 

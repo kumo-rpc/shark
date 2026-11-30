@@ -17,6 +17,7 @@
 #pragma once
 
 #include <shark/runtime.h>
+#include <shark/persist/container_message.h>
 #include <optional>
 #include <bitset>
 #include <new>
@@ -94,10 +95,96 @@ namespace shark::parser{
 
     //////////////////////////////////////////////////////////////////////////////
     /// structs define
-    class Point {
+    class Point : public ::shark::Message {
     public:
         static const ::shark::TypeInfo* schema();
-        const ::shark::TypeInfo* get_schema() const;
+        const ::shark::TypeInfo* get_schema() const override;
+        void* value_ptr(uint16_t id) override {
+            switch (id) {
+            case 1: return &x;
+            case 2: return &y;
+            case 3: return &z;
+            default: return nullptr;
+            }
+        }
+        void* value_ptr(std::string_view name) override {
+            if (name == "x") return value_ptr(static_cast<uint16_t>(1));
+            if (name == "y") return value_ptr(static_cast<uint16_t>(2));
+            if (name == "z") return value_ptr(static_cast<uint16_t>(3));
+            return nullptr;
+        }
+        void* mark(uint16_t id, bool flag) override {
+            switch (id) {
+            case 1: if (flag) mark_x(); else unmark_x(); return &x;
+            case 2: if (flag) mark_y(); else unmark_y(); return &y;
+            case 3: if (flag) mark_z(); else unmark_z(); return &z;
+            default: return nullptr;
+            }
+        }
+        void* mark(std::string_view name, bool flag) override {
+            if (name == "x") return mark(static_cast<uint16_t>(1), flag);
+            if (name == "y") return mark(static_cast<uint16_t>(2), flag);
+            if (name == "z") return mark(static_cast<uint16_t>(3), flag);
+            return nullptr;
+        }
+        turbo::Status serialize(::shark::Serializer* serializer) override {
+            if (serializer == nullptr) {
+                return turbo::ok_status();
+            }
+            turbo::Status status = serializer->begin_message(get_schema());
+            if (!status.ok()) {
+                return status;
+            }
+            if (has_x()) {
+                status = serializer->begin_field(1);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(x);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            if (has_y()) {
+                status = serializer->begin_field(2);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(y);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            if (has_z()) {
+                status = serializer->begin_field(3);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(z);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            return serializer->end_message();
+        }
+        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+            if (deserializer == nullptr) {
+                return turbo::ok_status();
+            }
+            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+        }
         static constexpr int32_t zero = 0;
         enum class Kind : int32_t {
             NONE = 0,
@@ -105,10 +192,60 @@ namespace shark::parser{
         };
         class Inner;
         class Choice;
-        class Inner {
+        class Inner : public ::shark::Message {
         public:
             static const ::shark::TypeInfo* schema();
-            const ::shark::TypeInfo* get_schema() const;
+            const ::shark::TypeInfo* get_schema() const override;
+            void* value_ptr(uint16_t id) override {
+                switch (id) {
+                case 1: return &name;
+                default: return nullptr;
+                }
+            }
+            void* value_ptr(std::string_view name) override {
+                if (name == "name") return value_ptr(static_cast<uint16_t>(1));
+                return nullptr;
+            }
+            void* mark(uint16_t id, bool flag) override {
+                switch (id) {
+                case 1: if (flag) mark_name(); else unmark_name(); return &name;
+                default: return nullptr;
+                }
+            }
+            void* mark(std::string_view name, bool flag) override {
+                if (name == "name") return mark(static_cast<uint16_t>(1), flag);
+                return nullptr;
+            }
+            turbo::Status serialize(::shark::Serializer* serializer) override {
+                if (serializer == nullptr) {
+                    return turbo::ok_status();
+                }
+                turbo::Status status = serializer->begin_message(get_schema());
+                if (!status.ok()) {
+                    return status;
+                }
+                if (has_name()) {
+                    status = serializer->begin_field(1);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    status = serializer->write_field(name);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    status = serializer->end_field();
+                    if (!status.ok()) {
+                        return status;
+                    }
+                }
+                return serializer->end_message();
+            }
+            turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+                if (deserializer == nullptr) {
+                    return turbo::ok_status();
+                }
+                return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            }
             /// @1
             std::string name{"inner"};
             bool has_name() const { return _presence.test(0); }
@@ -122,10 +259,78 @@ namespace shark::parser{
             I = 1,
             S = 2,
         };
-        class Choice final {
+        class Choice final : public ::shark::Message {
         public:
             static const ::shark::TypeInfo* schema();
-            const ::shark::TypeInfo* get_schema() const;
+            const ::shark::TypeInfo* get_schema() const override;
+            void* value_ptr(uint16_t id) override {
+                switch (id) {
+                case 1: return is_i() ? static_cast<void*>(&_data.i) : nullptr;
+                case 2: return is_s() ? static_cast<void*>(&_data.s) : nullptr;
+                default: return nullptr;
+                }
+            }
+            void* value_ptr(std::string_view name) override {
+                if (name == "i") return value_ptr(static_cast<uint16_t>(1));
+                if (name == "s") return value_ptr(static_cast<uint16_t>(2));
+                return nullptr;
+            }
+            void* mark(uint16_t id, bool flag) override {
+                switch (id) {
+                case 1: return is_i() ? static_cast<void*>(&_data.i) : nullptr;
+                case 2: return is_s() ? static_cast<void*>(&_data.s) : nullptr;
+                default: return nullptr;
+                }
+            }
+            void* mark(std::string_view name, bool flag) override {
+                if (name == "i") return mark(static_cast<uint16_t>(1), flag);
+                if (name == "s") return mark(static_cast<uint16_t>(2), flag);
+                return nullptr;
+            }
+            turbo::Status serialize(::shark::Serializer* serializer) override {
+                if (serializer == nullptr) {
+                    return turbo::ok_status();
+                }
+                turbo::Status status = serializer->begin_message(get_schema());
+                if (!status.ok()) {
+                    return status;
+                }
+                if (is_i()) {
+                    status = serializer->begin_field(1);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    status = serializer->write_field(_data.i);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    status = serializer->end_field();
+                    if (!status.ok()) {
+                        return status;
+                    }
+                }
+                if (is_s()) {
+                    status = serializer->begin_field(2);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    status = serializer->write_field(_data.s);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    status = serializer->end_field();
+                    if (!status.ok()) {
+                        return status;
+                    }
+                }
+                return serializer->end_message();
+            }
+            turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+                if (deserializer == nullptr) {
+                    return turbo::ok_status();
+                }
+                return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            }
             Choice() = default;
             Choice(const Choice& other) { copy_from(other); }
             Choice& operator=(const Choice& other) {
@@ -221,10 +426,60 @@ namespace shark::parser{
     private:
         std::bitset<3> _presence = std::bitset<3>().set(0).set(2);
     };
-    class PointX {
+    class PointX : public ::shark::Message {
     public:
         static const ::shark::TypeInfo* schema();
-        const ::shark::TypeInfo* get_schema() const;
+        const ::shark::TypeInfo* get_schema() const override;
+        void* value_ptr(uint16_t id) override {
+            switch (id) {
+            case 1: return &i;
+            default: return nullptr;
+            }
+        }
+        void* value_ptr(std::string_view name) override {
+            if (name == "i") return value_ptr(static_cast<uint16_t>(1));
+            return nullptr;
+        }
+        void* mark(uint16_t id, bool flag) override {
+            switch (id) {
+            case 1: if (flag) mark_i(); else unmark_i(); return &i;
+            default: return nullptr;
+            }
+        }
+        void* mark(std::string_view name, bool flag) override {
+            if (name == "i") return mark(static_cast<uint16_t>(1), flag);
+            return nullptr;
+        }
+        turbo::Status serialize(::shark::Serializer* serializer) override {
+            if (serializer == nullptr) {
+                return turbo::ok_status();
+            }
+            turbo::Status status = serializer->begin_message(get_schema());
+            if (!status.ok()) {
+                return status;
+            }
+            if (has_i()) {
+                status = serializer->begin_field(1);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(i);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            return serializer->end_message();
+        }
+        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+            if (deserializer == nullptr) {
+                return turbo::ok_status();
+            }
+            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+        }
         /// @1
         int64_t i;
         bool has_i() const { return _presence.test(0); }
@@ -233,10 +488,60 @@ namespace shark::parser{
     private:
         std::bitset<1> _presence;
     };
-    class PointW {
+    class PointW : public ::shark::Message {
     public:
         static const ::shark::TypeInfo* schema();
-        const ::shark::TypeInfo* get_schema() const;
+        const ::shark::TypeInfo* get_schema() const override;
+        void* value_ptr(uint16_t id) override {
+            switch (id) {
+            case 1: return &i;
+            default: return nullptr;
+            }
+        }
+        void* value_ptr(std::string_view name) override {
+            if (name == "i") return value_ptr(static_cast<uint16_t>(1));
+            return nullptr;
+        }
+        void* mark(uint16_t id, bool flag) override {
+            switch (id) {
+            case 1: if (flag) mark_i(); else unmark_i(); return &i;
+            default: return nullptr;
+            }
+        }
+        void* mark(std::string_view name, bool flag) override {
+            if (name == "i") return mark(static_cast<uint16_t>(1), flag);
+            return nullptr;
+        }
+        turbo::Status serialize(::shark::Serializer* serializer) override {
+            if (serializer == nullptr) {
+                return turbo::ok_status();
+            }
+            turbo::Status status = serializer->begin_message(get_schema());
+            if (!status.ok()) {
+                return status;
+            }
+            if (has_i()) {
+                status = serializer->begin_field(1);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(i);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            return serializer->end_message();
+        }
+        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+            if (deserializer == nullptr) {
+                return turbo::ok_status();
+            }
+            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+        }
         /// @1
         PointX i;
         bool has_i() const { return _presence.test(0); }
@@ -250,10 +555,78 @@ namespace shark::parser{
         NUMBER = 1,
         TEXT = 2,
     };
-    class Payload final {
+    class Payload final : public ::shark::Message {
     public:
         static const ::shark::TypeInfo* schema();
-        const ::shark::TypeInfo* get_schema() const;
+        const ::shark::TypeInfo* get_schema() const override;
+        void* value_ptr(uint16_t id) override {
+            switch (id) {
+            case 1: return is_number() ? static_cast<void*>(&_data.number) : nullptr;
+            case 2: return is_text() ? static_cast<void*>(&_data.text) : nullptr;
+            default: return nullptr;
+            }
+        }
+        void* value_ptr(std::string_view name) override {
+            if (name == "number") return value_ptr(static_cast<uint16_t>(1));
+            if (name == "text") return value_ptr(static_cast<uint16_t>(2));
+            return nullptr;
+        }
+        void* mark(uint16_t id, bool flag) override {
+            switch (id) {
+            case 1: return is_number() ? static_cast<void*>(&_data.number) : nullptr;
+            case 2: return is_text() ? static_cast<void*>(&_data.text) : nullptr;
+            default: return nullptr;
+            }
+        }
+        void* mark(std::string_view name, bool flag) override {
+            if (name == "number") return mark(static_cast<uint16_t>(1), flag);
+            if (name == "text") return mark(static_cast<uint16_t>(2), flag);
+            return nullptr;
+        }
+        turbo::Status serialize(::shark::Serializer* serializer) override {
+            if (serializer == nullptr) {
+                return turbo::ok_status();
+            }
+            turbo::Status status = serializer->begin_message(get_schema());
+            if (!status.ok()) {
+                return status;
+            }
+            if (is_number()) {
+                status = serializer->begin_field(1);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(_data.number);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            if (is_text()) {
+                status = serializer->begin_field(2);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(_data.text);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            return serializer->end_message();
+        }
+        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+            if (deserializer == nullptr) {
+                return turbo::ok_status();
+            }
+            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+        }
         Payload() = default;
         Payload(const Payload& other) { copy_from(other); }
         Payload& operator=(const Payload& other) {
@@ -331,10 +704,78 @@ namespace shark::parser{
         Data _data;
         PayloadType _type = PayloadType::NONE;
     };
-    class CppAttr {
+    class CppAttr : public ::shark::Message {
     public:
         static const ::shark::TypeInfo* schema();
-        const ::shark::TypeInfo* get_schema() const;
+        const ::shark::TypeInfo* get_schema() const override;
+        void* value_ptr(uint16_t id) override {
+            switch (id) {
+            case 1: return &level;
+            case 2: return &emit;
+            default: return nullptr;
+            }
+        }
+        void* value_ptr(std::string_view name) override {
+            if (name == "level") return value_ptr(static_cast<uint16_t>(1));
+            if (name == "emit") return value_ptr(static_cast<uint16_t>(2));
+            return nullptr;
+        }
+        void* mark(uint16_t id, bool flag) override {
+            switch (id) {
+            case 1: if (flag) mark_level(); else unmark_level(); return &level;
+            case 2: if (flag) mark_emit(); else unmark_emit(); return &emit;
+            default: return nullptr;
+            }
+        }
+        void* mark(std::string_view name, bool flag) override {
+            if (name == "level") return mark(static_cast<uint16_t>(1), flag);
+            if (name == "emit") return mark(static_cast<uint16_t>(2), flag);
+            return nullptr;
+        }
+        turbo::Status serialize(::shark::Serializer* serializer) override {
+            if (serializer == nullptr) {
+                return turbo::ok_status();
+            }
+            turbo::Status status = serializer->begin_message(get_schema());
+            if (!status.ok()) {
+                return status;
+            }
+            if (has_level()) {
+                status = serializer->begin_field(1);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(level);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            if (has_emit()) {
+                status = serializer->begin_field(2);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(emit);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            return serializer->end_message();
+        }
+        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+            if (deserializer == nullptr) {
+                return turbo::ok_status();
+            }
+            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+        }
         /// @1
         int32_t level;
         /// @2
@@ -380,10 +821,122 @@ namespace shark::parser{
     private:
         std::bitset<3> _presence;
     };
-    class Holder {
+    class Holder : public ::shark::Message {
     public:
         static const ::shark::TypeInfo* schema();
-        const ::shark::TypeInfo* get_schema() const;
+        const ::shark::TypeInfo* get_schema() const override;
+        void* value_ptr(uint16_t id) override {
+            switch (id) {
+            case 1: return &slot;
+            case 2: return &items;
+            case 3: return &index;
+            case 4: return &pair;
+            default: return nullptr;
+            }
+        }
+        void* value_ptr(std::string_view name) override {
+            if (name == "slot") return value_ptr(static_cast<uint16_t>(1));
+            if (name == "items") return value_ptr(static_cast<uint16_t>(2));
+            if (name == "index") return value_ptr(static_cast<uint16_t>(3));
+            if (name == "pair") return value_ptr(static_cast<uint16_t>(4));
+            return nullptr;
+        }
+        void* mark(uint16_t id, bool flag) override {
+            switch (id) {
+            case 1: if (flag) mark_slot(); else unmark_slot(); return &slot;
+            case 2: if (flag) mark_items(); else unmark_items(); return &items;
+            case 3: if (flag) mark_index(); else unmark_index(); return &index;
+            case 4: if (flag) mark_pair(); else unmark_pair(); return &pair;
+            default: return nullptr;
+            }
+        }
+        void* mark(std::string_view name, bool flag) override {
+            if (name == "slot") return mark(static_cast<uint16_t>(1), flag);
+            if (name == "items") return mark(static_cast<uint16_t>(2), flag);
+            if (name == "index") return mark(static_cast<uint16_t>(3), flag);
+            if (name == "pair") return mark(static_cast<uint16_t>(4), flag);
+            return nullptr;
+        }
+        turbo::Status serialize(::shark::Serializer* serializer) override {
+            if (serializer == nullptr) {
+                return turbo::ok_status();
+            }
+            turbo::Status status = serializer->begin_message(get_schema());
+            if (!status.ok()) {
+                return status;
+            }
+            if (has_slot()) {
+                status = serializer->begin_field(1);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(slot);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            if (has_items()) {
+                status = serializer->begin_field(2);
+                if (!status.ok()) {
+                    return status;
+                }
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.parser.Point>");
+                    ::shark::ListMessage<std::decay_t<decltype(items)>> container_proxy(container_type, &items);
+                    status = serializer->write_field(container_proxy);
+                }
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            if (has_index()) {
+                status = serializer->begin_field(3);
+                if (!status.ok()) {
+                    return status;
+                }
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.map<shark.__builtin.string,shark.parser.Point>");
+                    ::shark::MapMessage<std::decay_t<decltype(index)>> container_proxy(container_type, &index);
+                    status = serializer->write_field(container_proxy);
+                }
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            if (has_pair()) {
+                status = serializer->begin_field(4);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(pair);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            return serializer->end_message();
+        }
+        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+            if (deserializer == nullptr) {
+                return turbo::ok_status();
+            }
+            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+        }
         static const std::vector<int8_t> kMyList;
         /// @1
         Slot<int32_t> slot;
@@ -408,15 +961,97 @@ namespace shark::parser{
     private:
         std::bitset<4> _presence;
     };
-    class TestConstrain {
+    class TestConstrain : public ::shark::Message {
     public:
         static const ::shark::TypeInfo* schema();
-        const ::shark::TypeInfo* get_schema() const;
+        const ::shark::TypeInfo* get_schema() const override;
+        void* value_ptr(uint16_t id) override {
+            switch (id) {
+            default: return nullptr;
+            }
+        }
+        void* value_ptr(std::string_view name) override {
+            return nullptr;
+        }
+        void* mark(uint16_t id, bool flag) override {
+            switch (id) {
+            default: return nullptr;
+            }
+        }
+        void* mark(std::string_view name, bool flag) override {
+            return nullptr;
+        }
+        turbo::Status serialize(::shark::Serializer* serializer) override {
+            if (serializer == nullptr) {
+                return turbo::ok_status();
+            }
+            turbo::Status status = serializer->begin_message(get_schema());
+            if (!status.ok()) {
+                return status;
+            }
+            return serializer->end_message();
+        }
+        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+            if (deserializer == nullptr) {
+                return turbo::ok_status();
+            }
+            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+        }
     };
-    class Ptr {
+    class Ptr : public ::shark::Message {
     public:
         static const ::shark::TypeInfo* schema();
-        const ::shark::TypeInfo* get_schema() const;
+        const ::shark::TypeInfo* get_schema() const override;
+        void* value_ptr(uint16_t id) override {
+            switch (id) {
+            case 2: return &ptr;
+            default: return nullptr;
+            }
+        }
+        void* value_ptr(std::string_view name) override {
+            if (name == "ptr") return value_ptr(static_cast<uint16_t>(2));
+            return nullptr;
+        }
+        void* mark(uint16_t id, bool flag) override {
+            switch (id) {
+            case 2: if (flag) mark_ptr(); else unmark_ptr(); return &ptr;
+            default: return nullptr;
+            }
+        }
+        void* mark(std::string_view name, bool flag) override {
+            if (name == "ptr") return mark(static_cast<uint16_t>(2), flag);
+            return nullptr;
+        }
+        turbo::Status serialize(::shark::Serializer* serializer) override {
+            if (serializer == nullptr) {
+                return turbo::ok_status();
+            }
+            turbo::Status status = serializer->begin_message(get_schema());
+            if (!status.ok()) {
+                return status;
+            }
+            if (has_ptr()) {
+                status = serializer->begin_field(2);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->write_field(ptr);
+                if (!status.ok()) {
+                    return status;
+                }
+                status = serializer->end_field();
+                if (!status.ok()) {
+                    return status;
+                }
+            }
+            return serializer->end_message();
+        }
+        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+            if (deserializer == nullptr) {
+                return turbo::ok_status();
+            }
+            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+        }
         /// @2
         std::unique_ptr<int32_t> ptr;
         bool has_ptr() const { return _presence.test(0); }
@@ -436,10 +1071,14 @@ namespace shark::parser{
     /// servlets define
     class Read {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         int64_t get(std::string key);
     };
     class Query {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         void ping();
         int64_t add(int64_t a, int64_t b);
     };
@@ -453,6 +1092,8 @@ namespace shark::parser{
     };
     class IntStore : Store<int32_t> {
     public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
         void ping(int32_t key);
     };
 
@@ -557,6 +1198,27 @@ namespace shark {
     class File;
     }
     const schema::File* data_all_shark_shark_parser();
+    class FileBase;
+    FileBase* shark_schema_load_data_all_shark_shark_parser();
+    template <>
+    struct TypeInfoTraitImpl<shark::parser::Read> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<shark::parser::Query> {
+        static const TypeInfo* schema();
+    };
+    template <typename T>
+    struct TypeInfoTraitImpl<shark::parser::Store<T>> {
+        static const TypeInfo* schema() {
+            shark_schema_load_data_all_shark_shark_parser();
+            return generated_type_info("shark.parser.Store");
+        }
+    };
+    template <>
+    struct TypeInfoTraitImpl<shark::parser::IntStore> {
+        static const TypeInfo* schema();
+    };
 }  // namespace shark 
 
 namespace shark::parser{
@@ -620,6 +1282,24 @@ namespace shark::parser{
         return ::shark::StructTrait<shark::parser::Ptr>::schema();
     }
     inline const ::shark::TypeInfo* Ptr::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Read::schema() {
+        return ::shark::TypeInfoTrait<shark::parser::Read>::schema();
+    }
+    inline const ::shark::TypeInfo* Read::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* Query::schema() {
+        return ::shark::TypeInfoTrait<shark::parser::Query>::schema();
+    }
+    inline const ::shark::TypeInfo* Query::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* IntStore::schema() {
+        return ::shark::TypeInfoTrait<shark::parser::IntStore>::schema();
+    }
+    inline const ::shark::TypeInfo* IntStore::get_schema() const {
         return schema();
     }
 }  // namespace shark::parser
