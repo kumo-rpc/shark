@@ -116,6 +116,7 @@ namespace shark::parser {
         bool                          is_union{false};
         bool                          builtin{false};
         bool                          generic{false};
+        bool                          is_type{false};
         PhysicalType                  phy_type{PhysicalType::VOID};
         /// Declaration name, including generic arguments. `name` stays the bare symbol name.
         TypeName                      declared_name;

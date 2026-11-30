@@ -29,18 +29,6 @@ namespace shark::parser {
             report_error(ErrorType::SYNTAX, "%s", get_error_token_description(t.type));
             return false;
         }
-        if (t.type != TokenType::BareWord || t != kTypeKey) {
-            report_error(ErrorType::SYNTAX, "expected `type`, but got `%s`", t.view());
-            return false;
-        }
-        start_location = {t.line, t.column};
-        lexer.consume();
-        lexer.consume_white_space(true);
-        t = lexer.look_at();
-        if (t.is_error()) {
-            report_error(ErrorType::SYNTAX, "%s", get_error_token_description(t.type));
-            return false;
-        }
         if (t.type != TokenType::BareWord) {
             report_error(ErrorType::SYNTAX, "expected a type name, but got `%s`", t.view());
             return false;

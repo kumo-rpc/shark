@@ -425,6 +425,7 @@ namespace shark::parser {
             copy_parameters(out->parameters_, node->declared_name.arguments, node->full_name);
             out->name_.arguments_.clear();
             out->generic_ = node->generic;
+            out->is_type_ = node->is_type;
             return register_symbol(out, node);
         }
 

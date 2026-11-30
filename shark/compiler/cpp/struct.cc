@@ -231,7 +231,7 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
 std::string template_params(const SchemaStruct* item);
 
     void StructGenerator::generate_fwd_declare(io::Printer& printer) {
-        if (_struct->container() != nullptr || _struct->generic()) {
+        if (_struct->is_type() || _struct->container() != nullptr || _struct->generic()) {
             return;
         }
         const SchemaTypeName* type_name = _struct->type_name();
@@ -244,6 +244,9 @@ std::string template_params(const SchemaStruct* item);
     }
 
     void StructGenerator::generate_contained_fwd(io::Printer& printer) {
+        if (_struct->is_type()) {
+            return;
+        }
         const SchemaTypeName* type_name = _struct->type_name();
         if (type_name == nullptr || type_name->name().empty()) {
             return;
@@ -262,7 +265,7 @@ std::string template_params(const SchemaStruct* item);
     }
 
     void StructGenerator::generate_generic_fwd_declare(io::Printer& printer) {
-        if (_struct->container() != nullptr || !_struct->generic()) {
+        if (_struct->is_type() || _struct->container() != nullptr || !_struct->generic()) {
             return;
         }
         const SchemaTypeName* type_name = _struct->type_name();
@@ -489,6 +492,9 @@ std::string place_new(const SchemaField* field, const std::string& source) {
     }
 
     void StructGenerator::generate_define(io::Printer& printer) {
+        if (_struct->is_type()) {
+            return;
+        }
         const SchemaTypeName* type_name = _struct->type_name();
         if (type_name == nullptr || type_name->name().empty()) {
             return;
@@ -788,6 +794,9 @@ std::string place_new(const SchemaField* field, const std::string& source) {
     }
 
     void StructGenerator::generate_schema_inline(io::Printer& printer) {
+        if (_struct != nullptr && _struct->is_type()) {
+            return;
+        }
         if (_struct != nullptr && !generic_chain(_struct) && !_struct->full_name().empty()) {
             std::string scope;
             for (const SchemaStruct* item : scope_chain(_struct)) {
@@ -828,7 +837,7 @@ std::string place_new(const SchemaField* field, const std::string& source) {
     }
 
     void StructGenerator::generate_traits_declare(io::Printer& printer) {
-        if (_struct != nullptr && !_struct->generic() && !_struct->full_name().empty()) {
+        if (_struct != nullptr && !_struct->is_type() && !_struct->generic() && !_struct->full_name().empty()) {
             std::map<std::string, std::string> vars;
             vars["type"] = turbo::StrReplaceAll(_struct->full_name(), {{".", "::"}});
             printer.print(vars,
@@ -854,7 +863,7 @@ std::string place_new(const SchemaField* field, const std::string& source) {
     }
 
     void StructGenerator::generate_traits_define(io::Printer& printer) {
-        if (_struct != nullptr && !_struct->generic() && !_struct->full_name().empty()) {
+        if (_struct != nullptr && !_struct->is_type() && !_struct->generic() && !_struct->full_name().empty()) {
             std::map<std::string, std::string> vars;
             vars["type"] = turbo::StrReplaceAll(_struct->full_name(), {{".", "::"}});
             vars["full_name"] = escape_printer_text(_struct->full_name());

@@ -22,6 +22,9 @@
 #include <new>
 #include <memory>
 #include <utility>
+#include <vector>
+#include <set>
+#include <map>
 
 namespace shark::__builtin{
 
@@ -36,14 +39,6 @@ namespace shark::__builtin{
 
     //////////////////////////////////////////////////////////////////////////////
     /// structs declare
-    template <typename T>
-    class list;
-    template <typename K>
-    class set;
-    template <typename K, typename V>
-    class map;
-    template <typename K>
-    class unique_ptr;
 
     //////////////////////////////////////////////////////////////////////////////
     /// servlet declare
@@ -56,22 +51,6 @@ namespace shark::__builtin{
 
     //////////////////////////////////////////////////////////////////////////////
     /// structs define
-    template <typename T>
-    class list {
-    public:
-    };
-    template <typename K>
-    class set {
-    public:
-    };
-    template <typename K, typename V>
-    class map {
-    public:
-    };
-    template <typename K>
-    class unique_ptr {
-    public:
-    };
 
     //////////////////////////////////////////////////////////////////////////////
     /// struct constexprs
@@ -145,6 +124,30 @@ namespace shark {
     template <>
     struct TypeInfoTraitImpl<std::string> {
         static const TypeInfo* schema();
+    };
+    template <typename T>
+    struct TypeInfoTraitImpl<std::vector<T>> {
+        static const TypeInfo* schema() {
+            return generated_type_info("shark.__builtin.list");
+        }
+    };
+    template <typename K>
+    struct TypeInfoTraitImpl<std::set<K>> {
+        static const TypeInfo* schema() {
+            return generated_type_info("shark.__builtin.set");
+        }
+    };
+    template <typename K, typename V>
+    struct TypeInfoTraitImpl<std::map<K, V>> {
+        static const TypeInfo* schema() {
+            return generated_type_info("shark.__builtin.map");
+        }
+    };
+    template <typename K>
+    struct TypeInfoTraitImpl<std::unique_ptr<K>> {
+        static const TypeInfo* schema() {
+            return generated_type_info("shark.__builtin.unique_ptr");
+        }
     };
     namespace schema {
     class File;

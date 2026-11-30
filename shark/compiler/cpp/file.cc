@@ -246,6 +246,125 @@ void generate_type_trait_define(io::Printer& printer, const SchemaFile* file) {
     }
 }
 
+std::string struct_cpp_type(const SchemaStruct* item) {
+    if (item == nullptr) {
+        return {};
+    }
+    for (uint32_t i = 0; i < item->annotation_size(); ++i) {
+        const SchemaAnnotation* annotation = item->annotation(i);
+        if (annotation == nullptr || annotation->classify() != kCppClassify || annotation->key() != kTypeKey) {
+            continue;
+        }
+        const SchemaConstValue* value = annotation->value();
+        if (value != nullptr && value->kind() == SchemaConstValue::Kind::STRING && !value->string_value().empty()) {
+            return value->string_value();
+        }
+    }
+    return {};
+}
+
+std::string struct_cpp_include(const SchemaStruct* item) {
+    if (item == nullptr) {
+        return {};
+    }
+    for (uint32_t i = 0; i < item->annotation_size(); ++i) {
+        const SchemaAnnotation* annotation = item->annotation(i);
+        if (annotation == nullptr || annotation->classify() != kCppClassify || annotation->key() != kIncludeKey) {
+            continue;
+        }
+        const SchemaConstValue* value = annotation->value();
+        if (value == nullptr || value->kind() != SchemaConstValue::Kind::STRING) {
+            continue;
+        }
+        return Annotations::normalize_include(value->string_value());
+    }
+    return {};
+}
+
+std::string struct_template_args(const SchemaStruct* item, bool with_typename) {
+    std::string args;
+    for (uint32_t i = 0; i < item->parameter_size(); ++i) {
+        const std::string& name = item->parameter_name(i);
+        if (name.empty()) {
+            return {};
+        }
+        if (!args.empty()) {
+            args.append(", ");
+        }
+        if (with_typename) {
+            args.append("typename ");
+        }
+        args.append(name);
+    }
+    return args;
+}
+
+void generate_type_struct_trait_declare(io::Printer& printer, const SchemaFile* file) {
+    if (file == nullptr) {
+        return;
+    }
+    for (uint32_t i = 0; i < file->struct_size(); ++i) {
+        const SchemaStruct* item = file->struct_at(i);
+        if (item == nullptr || !item->is_type() || item->full_name().empty()) {
+            continue;
+        }
+        const std::string cpp_type = struct_cpp_type(item);
+        if (cpp_type.empty()) {
+            shark::common::report_error(item->full_name() + " cpp type is missing");
+            continue;
+        }
+        std::map<std::string, std::string> vars;
+        vars["cpp_type"] = escape_printer_text(cpp_type);
+        vars["full_name"] = escape_printer_text(item->full_name());
+        if (item->parameter_size() == 0) {
+            printer.print(vars,
+                "template <>\n"
+                "struct TypeInfoTraitImpl<$cpp_type$> {\n"
+                "    static const TypeInfo* schema();\n"
+                "};\n");
+            continue;
+        }
+        const std::string params = struct_template_args(item, true);
+        const std::string args = struct_template_args(item, false);
+        if (params.empty() || args.empty()) {
+            shark::common::report_error(item->full_name() + " type parameter name is missing");
+            continue;
+        }
+        vars["params"] = params;
+        vars["args"] = args;
+        printer.print(vars,
+            "template <$params$>\n"
+            "struct TypeInfoTraitImpl<$cpp_type$<$args$>> {\n"
+            "    static const TypeInfo* schema() {\n"
+            "        return generated_type_info(\"$full_name$\");\n"
+            "    }\n"
+            "};\n");
+    }
+}
+
+void generate_type_struct_trait_define(io::Printer& printer, const SchemaFile* file) {
+    if (file == nullptr) {
+        return;
+    }
+    for (uint32_t i = 0; i < file->struct_size(); ++i) {
+        const SchemaStruct* item = file->struct_at(i);
+        if (item == nullptr || !item->is_type() || item->full_name().empty() || item->parameter_size() != 0) {
+            continue;
+        }
+        const std::string cpp_type = struct_cpp_type(item);
+        if (cpp_type.empty()) {
+            continue;
+        }
+        std::map<std::string, std::string> vars;
+        vars["cpp_type"] = escape_printer_text(cpp_type);
+        vars["full_name"] = escape_printer_text(item->full_name());
+        printer.print(vars,
+            "const TypeInfo* TypeInfoTraitImpl<$cpp_type$>::schema() {\n"
+            "    return generated_type_info(\"$full_name$\");\n"
+            "}\n");
+    }
+}
+
 }  // namespace
 
 void print_comment(io::Printer& printer, const SchemaComment* comment, bool last) {
@@ -286,6 +405,16 @@ bool collect_header_includes(const SchemaFile* file, std::vector<std::string>& h
     }
     for (const std::string& header : Annotations::cpp_includes(file)) {
         add_include(headers, seen, header);
+    }
+    for (uint32_t i = 0; i < file->struct_size(); ++i) {
+        const SchemaStruct* item = file->struct_at(i);
+        if (item == nullptr || !item->is_type()) {
+            continue;
+        }
+        const std::string header = struct_cpp_include(item);
+        if (!header.empty()) {
+            add_include(headers, seen, header);
+        }
     }
     for (uint32_t i = 0; i < file->import_size(); ++i) {
         const SchemaImport* import = file->import(i);
@@ -518,6 +647,7 @@ void FileGenerator::generate_header(io::Printer& printer) {
             it.generate_traits_declare(printer);
         }
         generate_type_trait_declare(printer, _file);
+        generate_type_struct_trait_declare(printer, _file);
         generate_file_metadata_declare(printer, _file);
 
     }
@@ -578,6 +708,7 @@ void FileGenerator::generate_source(io::Printer& printer) {
             it.generate_traits_define(printer);
         }
         generate_type_trait_define(printer, _file);
+        generate_type_struct_trait_define(printer, _file);
 
 
     }

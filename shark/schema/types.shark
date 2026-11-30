@@ -137,19 +137,21 @@ annotation.builtin phy_type = "LIST";
 annotation.builtin traits = ["is_container"];
 annotation.cpp type = "std::vector";
 annotation.cpp include = "vector";
-struct list<T> {};
+type struct list<T> {};
 
 /// Unique keys. One type parameter.
 annotation.builtin phy_type = "SET";
 annotation.builtin traits = ["is_container"];
 annotation.cpp type = "std::set";
-struct set<K> {};
+annotation.cpp include = "set";
+type struct set<K> {};
 
 /// Key to value mapping. Two type parameters.
 annotation.builtin phy_type = "MAP";
 annotation.builtin traits = ["is_container"];
 annotation.cpp type = "std::map";
-struct map<K[is_integer or is_string], V> {};
+annotation.cpp include = "map";
+type struct map<K[is_integer or is_string], V> {};
 
 /////////////////////////////////////////////////////////////////
 /// memory types
@@ -157,4 +159,4 @@ annotation.builtin phy_type = "UINT64";
 annotation.builtin traits = ["is_pointer"];
 annotation.cpp type = "std::unique_ptr";
 annotation.cpp include = "memory";
-struct unique_ptr<K> {};
+type struct unique_ptr<K> {};

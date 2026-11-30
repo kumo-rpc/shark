@@ -1014,9 +1014,35 @@ namespace shark::parser {
                 continue;
             }
             if (t.type == TokenType::BareWord && t == kTypeKey) {
+                const SourceLocation type_location = {t.line, t.column};
+                lexer->consume();
+                lexer->consume_white_space(true);
+                const Token& next = lexer->look_at();
+                if (next.is_error()) {
+                    report_error(ErrorType::SYNTAX, "%s", get_error_token_description(next.type));
+                    return false;
+                }
+                if (next.type == TokenType::BareWord && next == kStructKey) {
+                    auto* struct_node = pool->create_symbol<StructParser>(this);
+                    struct_node->leading_comment = std::move(comments);
+                    struct_node->annotations = std::move(annotations);
+                    struct_node->is_type = true;
+                    struct_node->start_location = type_location;
+                    if (!struct_node->parse(*lexer)) {
+                        return false;
+                    }
+                    struct_node->start_location = type_location;
+                    structs.push_back(struct_node);
+                    continue;
+                }
+                if (next.type == TokenType::BareWord && next == kUnionKey) {
+                    report_error(ErrorType::SYNTAX, "expected a type name, but got `%s`", next.view());
+                    return false;
+                }
                 auto* primitive = pool->create_symbol<PrimitiveParser>(this);
                 primitive->leading_comment = std::move(comments);
                 primitive->annotations = std::move(annotations);
+                primitive->start_location = type_location;
                 if (!primitive->parse(*lexer)) {
                     return false;
                 }

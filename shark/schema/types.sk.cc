@@ -20,6 +20,9 @@
 #include <new>
 #include <memory>
 #include <utility>
+#include <vector>
+#include <set>
+#include <map>
 #include <shark/schema/types.sk.h>
 #include <shark/schema/schema.sk.h>
 
@@ -399,6 +402,30 @@ namespace shark {
                 shark_schema_value_1.mark_tailing_comment();
                 shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
             }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "set";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
             shark_schema_value_0.mark_annotations();
             shark_schema_value_0.leading_comments.push_back("/// Unique keys. One type parameter.");
             shark_schema_value_0.mark_leading_comments();
@@ -500,6 +527,30 @@ namespace shark {
                 shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
                 shark_schema_value_1.value.mark_kind();
                 shark_schema_value_1.value.string_value = "std::map";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "map";
                 shark_schema_value_1.value.mark_string_value();
                 shark_schema_value_1.mark_value();
                 shark_schema_value_1.file_level = false;

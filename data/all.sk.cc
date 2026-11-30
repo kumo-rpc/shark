@@ -1256,23 +1256,6 @@ namespace shark {
             shark_schema_value_0.name.mark_name();
             shark_schema_value_0.name.is_parameter = false;
             shark_schema_value_0.name.mark_is_parameter();
-            {
-                ::shark::schema::TypeName shark_schema_value_1;
-                shark_schema_value_1.name = "T";
-                shark_schema_value_1.mark_name();
-                shark_schema_value_1.is_parameter = false;
-                shark_schema_value_1.mark_is_parameter();
-                shark_schema_value_1.mark_arguments();
-                shark_schema_value_1.constraint.op = ::shark::schema::ConstraintOp::CALL;
-                shark_schema_value_1.constraint.mark_op();
-                shark_schema_value_1.constraint.function.name = "is_integer";
-                shark_schema_value_1.constraint.function.mark_name();
-                shark_schema_value_1.constraint.function.mark_arguments();
-                shark_schema_value_1.constraint.mark_function();
-                shark_schema_value_1.constraint.mark_operands();
-                shark_schema_value_1.mark_constraint();
-                shark_schema_value_0.name.arguments.push_back(std::move(shark_schema_value_1));
-            }
             shark_schema_value_0.name.mark_arguments();
             shark_schema_value_0.mark_name();
             shark_schema_value_0.full_name = "shark.parser.Slot";
@@ -1306,7 +1289,13 @@ namespace shark {
                 shark_schema_value_1.type_ref.is_parameter = true;
                 shark_schema_value_1.type_ref.mark_is_parameter();
                 shark_schema_value_1.type_ref.mark_arguments();
+                shark_schema_value_1.type_ref.resolved_type = "shark.parser.Slot.T";
+                shark_schema_value_1.type_ref.mark_resolved_type();
                 shark_schema_value_1.mark_type_ref();
+                shark_schema_value_1.resolved_type = "shark.parser.Slot.T";
+                shark_schema_value_1.mark_resolved_type();
+                shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::VOID;
+                shark_schema_value_1.mark_phy_type();
                 shark_schema_value_1.mark_leading_comments();
                 shark_schema_value_1.tailing_comment = "";
                 shark_schema_value_1.mark_tailing_comment();
@@ -1335,83 +1324,6 @@ namespace shark {
             shark_schema_value_0.name.mark_name();
             shark_schema_value_0.name.is_parameter = false;
             shark_schema_value_0.name.mark_is_parameter();
-            {
-                ::shark::schema::TypeName shark_schema_value_1;
-                shark_schema_value_1.name = "K";
-                shark_schema_value_1.mark_name();
-                shark_schema_value_1.is_parameter = false;
-                shark_schema_value_1.mark_is_parameter();
-                shark_schema_value_1.mark_arguments();
-                shark_schema_value_1.constraint.op = ::shark::schema::ConstraintOp::OR;
-                shark_schema_value_1.constraint.mark_op();
-                {
-                    ::shark::schema::TypeConstraint shark_schema_value_2;
-                    shark_schema_value_2.op = ::shark::schema::ConstraintOp::OR;
-                    shark_schema_value_2.mark_op();
-                    {
-                        ::shark::schema::TypeConstraint shark_schema_value_3;
-                        shark_schema_value_3.op = ::shark::schema::ConstraintOp::CALL;
-                        shark_schema_value_3.mark_op();
-                        shark_schema_value_3.function.name = "is_integer";
-                        shark_schema_value_3.function.mark_name();
-                        shark_schema_value_3.function.mark_arguments();
-                        shark_schema_value_3.mark_function();
-                        shark_schema_value_3.mark_operands();
-                        shark_schema_value_2.operands.push_back(std::move(shark_schema_value_3));
-                    }
-                    {
-                        ::shark::schema::TypeConstraint shark_schema_value_3;
-                        shark_schema_value_3.op = ::shark::schema::ConstraintOp::CALL;
-                        shark_schema_value_3.mark_op();
-                        shark_schema_value_3.function.name = "is_string";
-                        shark_schema_value_3.function.mark_name();
-                        shark_schema_value_3.function.mark_arguments();
-                        shark_schema_value_3.mark_function();
-                        shark_schema_value_3.mark_operands();
-                        shark_schema_value_2.operands.push_back(std::move(shark_schema_value_3));
-                    }
-                    shark_schema_value_2.mark_operands();
-                    shark_schema_value_1.constraint.operands.push_back(std::move(shark_schema_value_2));
-                }
-                {
-                    ::shark::schema::TypeConstraint shark_schema_value_2;
-                    shark_schema_value_2.op = ::shark::schema::ConstraintOp::CALL;
-                    shark_schema_value_2.mark_op();
-                    shark_schema_value_2.function.name = "has_hash";
-                    shark_schema_value_2.function.mark_name();
-                    shark_schema_value_2.function.mark_arguments();
-                    shark_schema_value_2.mark_function();
-                    shark_schema_value_2.mark_operands();
-                    shark_schema_value_1.constraint.operands.push_back(std::move(shark_schema_value_2));
-                }
-                shark_schema_value_1.constraint.mark_operands();
-                shark_schema_value_1.mark_constraint();
-                shark_schema_value_0.name.arguments.push_back(std::move(shark_schema_value_1));
-            }
-            {
-                ::shark::schema::TypeName shark_schema_value_1;
-                shark_schema_value_1.name = "V";
-                shark_schema_value_1.mark_name();
-                shark_schema_value_1.is_parameter = false;
-                shark_schema_value_1.mark_is_parameter();
-                shark_schema_value_1.mark_arguments();
-                shark_schema_value_1.constraint.op = ::shark::schema::ConstraintOp::NOT;
-                shark_schema_value_1.constraint.mark_op();
-                {
-                    ::shark::schema::TypeConstraint shark_schema_value_2;
-                    shark_schema_value_2.op = ::shark::schema::ConstraintOp::CALL;
-                    shark_schema_value_2.mark_op();
-                    shark_schema_value_2.function.name = "is_void";
-                    shark_schema_value_2.function.mark_name();
-                    shark_schema_value_2.function.mark_arguments();
-                    shark_schema_value_2.mark_function();
-                    shark_schema_value_2.mark_operands();
-                    shark_schema_value_1.constraint.operands.push_back(std::move(shark_schema_value_2));
-                }
-                shark_schema_value_1.constraint.mark_operands();
-                shark_schema_value_1.mark_constraint();
-                shark_schema_value_0.name.arguments.push_back(std::move(shark_schema_value_1));
-            }
             shark_schema_value_0.name.mark_arguments();
             shark_schema_value_0.mark_name();
             shark_schema_value_0.full_name = "shark.parser.Pair";
@@ -1451,13 +1363,15 @@ namespace shark {
                     shark_schema_value_2.is_parameter = true;
                     shark_schema_value_2.mark_is_parameter();
                     shark_schema_value_2.mark_arguments();
+                    shark_schema_value_2.resolved_type = "shark.parser.Pair.K";
+                    shark_schema_value_2.mark_resolved_type();
                     shark_schema_value_1.type_ref.arguments.push_back(std::move(shark_schema_value_2));
                 }
                 shark_schema_value_1.type_ref.mark_arguments();
-                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.list<K>";
+                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.list<shark.parser.Pair.K>";
                 shark_schema_value_1.type_ref.mark_resolved_type();
                 shark_schema_value_1.mark_type_ref();
-                shark_schema_value_1.resolved_type = "shark.__builtin.list<K>";
+                shark_schema_value_1.resolved_type = "shark.__builtin.list<shark.parser.Pair.K>";
                 shark_schema_value_1.mark_resolved_type();
                 shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::LIST;
                 shark_schema_value_1.mark_phy_type();
