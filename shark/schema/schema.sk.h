@@ -130,28 +130,28 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &arguments;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->arguments;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "arguments") return value_ptr(static_cast<uint16_t>(2));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "arguments") return value_ptr(static_cast<uint16_t>(2));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_arguments(); else unmark_arguments(); return &arguments;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_arguments(); else unmark_arguments(); return &this->arguments;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "arguments") return mark(static_cast<uint16_t>(2), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "arguments") return mark(static_cast<uint16_t>(2), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -206,11 +206,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -240,32 +240,32 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &op;
-            case 2: return &function;
-            case 3: return &operands;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->op;
+            case 2: return &this->function;
+            case 3: return &this->operands;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "op") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "function") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "operands") return value_ptr(static_cast<uint16_t>(3));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "op") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "function") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "operands") return value_ptr(static_cast<uint16_t>(3));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_op(); else unmark_op(); return &op;
-            case 2: if (flag) mark_function(); else unmark_function(); return &function;
-            case 3: if (flag) mark_operands(); else unmark_operands(); return &operands;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_op(); else unmark_op(); return &this->op;
+            case 2: if (flag) mark_function(); else unmark_function(); return &this->function;
+            case 3: if (flag) mark_operands(); else unmark_operands(); return &this->operands;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "op") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "function") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "operands") return mark(static_cast<uint16_t>(3), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "op") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "function") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "operands") return mark(static_cast<uint16_t>(3), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -334,11 +334,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 {
                     uint8_t raw{};
@@ -383,40 +383,40 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &is_parameter;
-            case 3: return &arguments;
-            case 4: return &constraint;
-            case 5: return &resolved_type;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->is_parameter;
+            case 3: return &this->arguments;
+            case 4: return &this->constraint;
+            case 5: return &this->resolved_type;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "is_parameter") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "arguments") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "constraint") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "resolved_type") return value_ptr(static_cast<uint16_t>(5));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "is_parameter") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "arguments") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "constraint") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "resolved_type") return value_ptr(static_cast<uint16_t>(5));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_is_parameter(); else unmark_is_parameter(); return &is_parameter;
-            case 3: if (flag) mark_arguments(); else unmark_arguments(); return &arguments;
-            case 4: if (flag) mark_constraint(); else unmark_constraint(); return &constraint;
-            case 5: if (flag) mark_resolved_type(); else unmark_resolved_type(); return &resolved_type;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_is_parameter(); else unmark_is_parameter(); return &this->is_parameter;
+            case 3: if (flag) mark_arguments(); else unmark_arguments(); return &this->arguments;
+            case 4: if (flag) mark_constraint(); else unmark_constraint(); return &this->constraint;
+            case 5: if (flag) mark_resolved_type(); else unmark_resolved_type(); return &this->resolved_type;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "is_parameter") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "arguments") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "constraint") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "resolved_type") return mark(static_cast<uint16_t>(5), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "is_parameter") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "arguments") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "constraint") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "resolved_type") return mark(static_cast<uint16_t>(5), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -513,11 +513,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -568,32 +568,32 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &enum_type;
-            case 3: return &enumerator;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->enum_type;
+            case 3: return &this->enumerator;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "enum_type") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "enumerator") return value_ptr(static_cast<uint16_t>(3));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "enum_type") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "enumerator") return value_ptr(static_cast<uint16_t>(3));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_enum_type(); else unmark_enum_type(); return &enum_type;
-            case 3: if (flag) mark_enumerator(); else unmark_enumerator(); return &enumerator;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_enum_type(); else unmark_enum_type(); return &this->enum_type;
+            case 3: if (flag) mark_enumerator(); else unmark_enumerator(); return &this->enumerator;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "enum_type") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "enumerator") return mark(static_cast<uint16_t>(3), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "enum_type") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "enumerator") return mark(static_cast<uint16_t>(3), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -658,11 +658,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -695,56 +695,56 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &kind;
-            case 2: return &bool_value;
-            case 3: return &int_value;
-            case 4: return &float_value;
-            case 5: return &string_value;
-            case 6: return &ident;
-            case 7: return &elements;
-            case 8: return &entries;
-            case 9: return &fields;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->kind;
+            case 2: return &this->bool_value;
+            case 3: return &this->int_value;
+            case 4: return &this->float_value;
+            case 5: return &this->string_value;
+            case 6: return &this->ident;
+            case 7: return &this->elements;
+            case 8: return &this->entries;
+            case 9: return &this->fields;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "kind") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "bool_value") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "int_value") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "float_value") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "string_value") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "ident") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "elements") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "entries") return value_ptr(static_cast<uint16_t>(8));
-            if (name == "fields") return value_ptr(static_cast<uint16_t>(9));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "kind") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "bool_value") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "int_value") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "float_value") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "string_value") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "ident") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "elements") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "entries") return value_ptr(static_cast<uint16_t>(8));
+            if (field_name == "fields") return value_ptr(static_cast<uint16_t>(9));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_kind(); else unmark_kind(); return &kind;
-            case 2: if (flag) mark_bool_value(); else unmark_bool_value(); return &bool_value;
-            case 3: if (flag) mark_int_value(); else unmark_int_value(); return &int_value;
-            case 4: if (flag) mark_float_value(); else unmark_float_value(); return &float_value;
-            case 5: if (flag) mark_string_value(); else unmark_string_value(); return &string_value;
-            case 6: if (flag) mark_ident(); else unmark_ident(); return &ident;
-            case 7: if (flag) mark_elements(); else unmark_elements(); return &elements;
-            case 8: if (flag) mark_entries(); else unmark_entries(); return &entries;
-            case 9: if (flag) mark_fields(); else unmark_fields(); return &fields;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_kind(); else unmark_kind(); return &this->kind;
+            case 2: if (flag) mark_bool_value(); else unmark_bool_value(); return &this->bool_value;
+            case 3: if (flag) mark_int_value(); else unmark_int_value(); return &this->int_value;
+            case 4: if (flag) mark_float_value(); else unmark_float_value(); return &this->float_value;
+            case 5: if (flag) mark_string_value(); else unmark_string_value(); return &this->string_value;
+            case 6: if (flag) mark_ident(); else unmark_ident(); return &this->ident;
+            case 7: if (flag) mark_elements(); else unmark_elements(); return &this->elements;
+            case 8: if (flag) mark_entries(); else unmark_entries(); return &this->entries;
+            case 9: if (flag) mark_fields(); else unmark_fields(); return &this->fields;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "kind") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "bool_value") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "int_value") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "float_value") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "string_value") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "ident") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "elements") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "entries") return mark(static_cast<uint16_t>(8), flag);
-            if (name == "fields") return mark(static_cast<uint16_t>(9), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "kind") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "bool_value") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "int_value") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "float_value") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "string_value") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "ident") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "elements") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "entries") return mark(static_cast<uint16_t>(8), flag);
+            if (field_name == "fields") return mark(static_cast<uint16_t>(9), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -905,11 +905,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 {
                     uint8_t raw{};
@@ -1004,28 +1004,28 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &key;
-            case 2: return &value;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->key;
+            case 2: return &this->value;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "key") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "value") return value_ptr(static_cast<uint16_t>(2));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "key") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "value") return value_ptr(static_cast<uint16_t>(2));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_key(); else unmark_key(); return &key;
-            case 2: if (flag) mark_value(); else unmark_value(); return &value;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_key(); else unmark_key(); return &this->key;
+            case 2: if (flag) mark_value(); else unmark_value(); return &this->value;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "key") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "value") return mark(static_cast<uint16_t>(2), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "key") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "value") return mark(static_cast<uint16_t>(2), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -1076,11 +1076,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(static_cast<::shark::Message*>(&key));
             case 2:
@@ -1106,28 +1106,28 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &field;
-            case 2: return &value;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->field;
+            case 2: return &this->value;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "field") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "value") return value_ptr(static_cast<uint16_t>(2));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "field") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "value") return value_ptr(static_cast<uint16_t>(2));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_field(); else unmark_field(); return &field;
-            case 2: if (flag) mark_value(); else unmark_value(); return &value;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_field(); else unmark_field(); return &this->field;
+            case 2: if (flag) mark_value(); else unmark_value(); return &this->value;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "field") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "value") return mark(static_cast<uint16_t>(2), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "field") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "value") return mark(static_cast<uint16_t>(2), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -1178,11 +1178,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&field);
             case 2:
@@ -1208,48 +1208,48 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &classify;
-            case 2: return &key;
-            case 3: return &type_name;
-            case 4: return &value;
-            case 5: return &file_level;
-            case 6: return &leading_comments;
-            case 7: return &tailing_comment;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->classify;
+            case 2: return &this->key;
+            case 3: return &this->type_name;
+            case 4: return &this->value;
+            case 5: return &this->file_level;
+            case 6: return &this->leading_comments;
+            case 7: return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "classify") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "key") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "type_name") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "value") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "file_level") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(7));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "classify") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "key") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "type_name") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "value") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "file_level") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(7));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_classify(); else unmark_classify(); return &classify;
-            case 2: if (flag) mark_key(); else unmark_key(); return &key;
-            case 3: if (flag) mark_type_name(); else unmark_type_name(); return &type_name;
-            case 4: if (flag) mark_value(); else unmark_value(); return &value;
-            case 5: if (flag) mark_file_level(); else unmark_file_level(); return &file_level;
-            case 6: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 7: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_classify(); else unmark_classify(); return &this->classify;
+            case 2: if (flag) mark_key(); else unmark_key(); return &this->key;
+            case 3: if (flag) mark_type_name(); else unmark_type_name(); return &this->type_name;
+            case 4: if (flag) mark_value(); else unmark_value(); return &this->value;
+            case 5: if (flag) mark_file_level(); else unmark_file_level(); return &this->file_level;
+            case 6: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 7: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "classify") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "key") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "type_name") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "value") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "file_level") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(7), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "classify") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "key") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "type_name") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "value") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "file_level") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(7), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -1374,11 +1374,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&classify);
             case 2:
@@ -1443,36 +1443,36 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &classify;
-            case 2: return &package;
-            case 3: return &leading_comments;
-            case 4: return &tailing_comment;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->classify;
+            case 2: return &this->package;
+            case 3: return &this->leading_comments;
+            case 4: return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "classify") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "package") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(4));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "classify") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "package") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(4));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_classify(); else unmark_classify(); return &classify;
-            case 2: if (flag) mark_package(); else unmark_package(); return &package;
-            case 3: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 4: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_classify(); else unmark_classify(); return &this->classify;
+            case 2: if (flag) mark_package(); else unmark_package(); return &this->package;
+            case 3: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 4: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "classify") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "package") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(4), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "classify") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "package") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(4), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -1555,11 +1555,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&classify);
             case 2:
@@ -1603,40 +1603,40 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &classify;
-            case 2: return &path;
-            case 3: return &annotations;
-            case 4: return &leading_comments;
-            case 5: return &tailing_comment;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->classify;
+            case 2: return &this->path;
+            case 3: return &this->annotations;
+            case 4: return &this->leading_comments;
+            case 5: return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "classify") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "path") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(5));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "classify") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "path") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(5));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_classify(); else unmark_classify(); return &classify;
-            case 2: if (flag) mark_path(); else unmark_path(); return &path;
-            case 3: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 4: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 5: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_classify(); else unmark_classify(); return &this->classify;
+            case 2: if (flag) mark_path(); else unmark_path(); return &this->path;
+            case 3: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 4: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 5: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "classify") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "path") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(5), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "classify") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "path") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(5), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -1737,11 +1737,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&classify);
             case 2:
@@ -1796,52 +1796,52 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &value;
-            case 5: return &constexpr_field;
-            case 6: return &annotations;
-            case 7: return &leading_comments;
-            case 8: return &tailing_comment;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->value;
+            case 5: return &this->constexpr_field;
+            case 6: return &this->annotations;
+            case 7: return &this->leading_comments;
+            case 8: return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "value") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "constexpr_field") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(8));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "value") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "constexpr_field") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(8));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_value(); else unmark_value(); return &value;
-            case 5: if (flag) mark_constexpr_field(); else unmark_constexpr_field(); return &constexpr_field;
-            case 6: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 7: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 8: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_value(); else unmark_value(); return &this->value;
+            case 5: if (flag) mark_constexpr_field(); else unmark_constexpr_field(); return &this->constexpr_field;
+            case 6: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 7: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 8: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "value") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "constexpr_field") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(8), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "value") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "constexpr_field") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(8), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -1984,11 +1984,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -2064,60 +2064,60 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &is_class;
-            case 5: return &underlying;
-            case 6: return &phy_type;
-            case 7: return &values;
-            case 8: return &annotations;
-            case 9: return &leading_comments;
-            case 10: return &tailing_comment;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->is_class;
+            case 5: return &this->underlying;
+            case 6: return &this->phy_type;
+            case 7: return &this->values;
+            case 8: return &this->annotations;
+            case 9: return &this->leading_comments;
+            case 10: return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "is_class") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "underlying") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "phy_type") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "values") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(8));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(9));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(10));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "is_class") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "underlying") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "phy_type") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "values") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(8));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(9));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(10));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_is_class(); else unmark_is_class(); return &is_class;
-            case 5: if (flag) mark_underlying(); else unmark_underlying(); return &underlying;
-            case 6: if (flag) mark_phy_type(); else unmark_phy_type(); return &phy_type;
-            case 7: if (flag) mark_values(); else unmark_values(); return &values;
-            case 8: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 9: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 10: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_is_class(); else unmark_is_class(); return &this->is_class;
+            case 5: if (flag) mark_underlying(); else unmark_underlying(); return &this->underlying;
+            case 6: if (flag) mark_phy_type(); else unmark_phy_type(); return &this->phy_type;
+            case 7: if (flag) mark_values(); else unmark_values(); return &this->values;
+            case 8: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 9: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 10: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "is_class") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "underlying") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "phy_type") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "values") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(8), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(9), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(10), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "is_class") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "underlying") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "phy_type") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "values") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(8), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(9), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(10), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -2292,11 +2292,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -2406,84 +2406,84 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &label;
-            case 5: return &id;
-            case 6: return &generic;
-            case 7: return &static_const;
-            case 8: return &type_ref;
-            case 9: return &resolved_type;
-            case 10: return &phy_type;
-            case 11: return &default_value;
-            case 12: return &leading_comments;
-            case 13: return &tailing_comment;
-            case 14: return &annotations;
-            case 15: return &container;
-            case 16: return &file;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->label;
+            case 5: return &this->id;
+            case 6: return &this->generic;
+            case 7: return &this->static_const;
+            case 8: return &this->type_ref;
+            case 9: return &this->resolved_type;
+            case 10: return &this->phy_type;
+            case 11: return &this->default_value;
+            case 12: return &this->leading_comments;
+            case 13: return &this->tailing_comment;
+            case 14: return &this->annotations;
+            case 15: return &this->container;
+            case 16: return &this->file;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "label") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "id") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "generic") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "static_const") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "type_ref") return value_ptr(static_cast<uint16_t>(8));
-            if (name == "resolved_type") return value_ptr(static_cast<uint16_t>(9));
-            if (name == "phy_type") return value_ptr(static_cast<uint16_t>(10));
-            if (name == "default_value") return value_ptr(static_cast<uint16_t>(11));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(12));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(13));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(14));
-            if (name == "container") return value_ptr(static_cast<uint16_t>(15));
-            if (name == "file") return value_ptr(static_cast<uint16_t>(16));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "label") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "id") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "generic") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "static_const") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "type_ref") return value_ptr(static_cast<uint16_t>(8));
+            if (field_name == "resolved_type") return value_ptr(static_cast<uint16_t>(9));
+            if (field_name == "phy_type") return value_ptr(static_cast<uint16_t>(10));
+            if (field_name == "default_value") return value_ptr(static_cast<uint16_t>(11));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(12));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(13));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(14));
+            if (field_name == "container") return value_ptr(static_cast<uint16_t>(15));
+            if (field_name == "file") return value_ptr(static_cast<uint16_t>(16));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_label(); else unmark_label(); return &label;
-            case 5: if (flag) mark_id(); else unmark_id(); return &id;
-            case 6: if (flag) mark_generic(); else unmark_generic(); return &generic;
-            case 7: if (flag) mark_static_const(); else unmark_static_const(); return &static_const;
-            case 8: if (flag) mark_type_ref(); else unmark_type_ref(); return &type_ref;
-            case 9: if (flag) mark_resolved_type(); else unmark_resolved_type(); return &resolved_type;
-            case 10: if (flag) mark_phy_type(); else unmark_phy_type(); return &phy_type;
-            case 11: if (flag) mark_default_value(); else unmark_default_value(); return &default_value;
-            case 12: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 13: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
-            case 14: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 15: if (flag) mark_container(); else unmark_container(); return &container;
-            case 16: if (flag) mark_file(); else unmark_file(); return &file;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_label(); else unmark_label(); return &this->label;
+            case 5: if (flag) mark_id(); else unmark_id(); return &this->id;
+            case 6: if (flag) mark_generic(); else unmark_generic(); return &this->generic;
+            case 7: if (flag) mark_static_const(); else unmark_static_const(); return &this->static_const;
+            case 8: if (flag) mark_type_ref(); else unmark_type_ref(); return &this->type_ref;
+            case 9: if (flag) mark_resolved_type(); else unmark_resolved_type(); return &this->resolved_type;
+            case 10: if (flag) mark_phy_type(); else unmark_phy_type(); return &this->phy_type;
+            case 11: if (flag) mark_default_value(); else unmark_default_value(); return &this->default_value;
+            case 12: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 13: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
+            case 14: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 15: if (flag) mark_container(); else unmark_container(); return &this->container;
+            case 16: if (flag) mark_file(); else unmark_file(); return &this->file;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "label") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "id") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "generic") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "static_const") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "type_ref") return mark(static_cast<uint16_t>(8), flag);
-            if (name == "resolved_type") return mark(static_cast<uint16_t>(9), flag);
-            if (name == "phy_type") return mark(static_cast<uint16_t>(10), flag);
-            if (name == "default_value") return mark(static_cast<uint16_t>(11), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(12), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(13), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(14), flag);
-            if (name == "container") return mark(static_cast<uint16_t>(15), flag);
-            if (name == "file") return mark(static_cast<uint16_t>(16), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "label") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "id") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "generic") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "static_const") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "type_ref") return mark(static_cast<uint16_t>(8), flag);
+            if (field_name == "resolved_type") return mark(static_cast<uint16_t>(9), flag);
+            if (field_name == "phy_type") return mark(static_cast<uint16_t>(10), flag);
+            if (field_name == "default_value") return mark(static_cast<uint16_t>(11), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(12), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(13), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(14), flag);
+            if (field_name == "container") return mark(static_cast<uint16_t>(15), flag);
+            if (field_name == "file") return mark(static_cast<uint16_t>(16), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -2738,11 +2738,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -2890,48 +2890,48 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &phy_type;
-            case 5: return &annotations;
-            case 6: return &leading_comments;
-            case 7: return &tailing_comment;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->phy_type;
+            case 5: return &this->annotations;
+            case 6: return &this->leading_comments;
+            case 7: return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "phy_type") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(7));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "phy_type") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(7));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_phy_type(); else unmark_phy_type(); return &phy_type;
-            case 5: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 6: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 7: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_phy_type(); else unmark_phy_type(); return &this->phy_type;
+            case 5: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 6: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 7: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "phy_type") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(7), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "phy_type") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(7), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -3060,11 +3060,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -3141,56 +3141,56 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &target;
-            case 5: return &is_using;
-            case 6: return &phy_type;
-            case 7: return &annotations;
-            case 8: return &leading_comments;
-            case 9: return &tailing_comment;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->target;
+            case 5: return &this->is_using;
+            case 6: return &this->phy_type;
+            case 7: return &this->annotations;
+            case 8: return &this->leading_comments;
+            case 9: return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "target") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "is_using") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "phy_type") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(8));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(9));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "target") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "is_using") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "phy_type") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(8));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(9));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_target(); else unmark_target(); return &target;
-            case 5: if (flag) mark_is_using(); else unmark_is_using(); return &is_using;
-            case 6: if (flag) mark_phy_type(); else unmark_phy_type(); return &phy_type;
-            case 7: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 8: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 9: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_target(); else unmark_target(); return &this->target;
+            case 5: if (flag) mark_is_using(); else unmark_is_using(); return &this->is_using;
+            case 6: if (flag) mark_phy_type(); else unmark_phy_type(); return &this->phy_type;
+            case 7: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 8: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 9: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "target") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "is_using") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "phy_type") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(8), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(9), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "target") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "is_using") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "phy_type") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(8), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(9), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -3347,11 +3347,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -3442,72 +3442,72 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &parameters;
-            case 5: return &return_type;
-            case 6: return &params;
-            case 7: return &args;
-            case 8: return &ret_type;
-            case 9: return &container;
-            case 10: return &servlet;
-            case 11: return &annotations;
-            case 12: return &leading_comments;
-            case 13: return &tailing_comment;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->parameters;
+            case 5: return &this->return_type;
+            case 6: return &this->params;
+            case 7: return &this->args;
+            case 8: return &this->ret_type;
+            case 9: return &this->container;
+            case 10: return &this->servlet;
+            case 11: return &this->annotations;
+            case 12: return &this->leading_comments;
+            case 13: return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "parameters") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "return_type") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "params") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "args") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "ret_type") return value_ptr(static_cast<uint16_t>(8));
-            if (name == "container") return value_ptr(static_cast<uint16_t>(9));
-            if (name == "servlet") return value_ptr(static_cast<uint16_t>(10));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(11));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(12));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(13));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "parameters") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "return_type") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "params") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "args") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "ret_type") return value_ptr(static_cast<uint16_t>(8));
+            if (field_name == "container") return value_ptr(static_cast<uint16_t>(9));
+            if (field_name == "servlet") return value_ptr(static_cast<uint16_t>(10));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(11));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(12));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(13));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_parameters(); else unmark_parameters(); return &parameters;
-            case 5: if (flag) mark_return_type(); else unmark_return_type(); return &return_type;
-            case 6: if (flag) mark_params(); else unmark_params(); return &params;
-            case 7: if (flag) mark_args(); else unmark_args(); return &args;
-            case 8: if (flag) mark_ret_type(); else unmark_ret_type(); return &ret_type;
-            case 9: if (flag) mark_container(); else unmark_container(); return &container;
-            case 10: if (flag) mark_servlet(); else unmark_servlet(); return &servlet;
-            case 11: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 12: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 13: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_parameters(); else unmark_parameters(); return &this->parameters;
+            case 5: if (flag) mark_return_type(); else unmark_return_type(); return &this->return_type;
+            case 6: if (flag) mark_params(); else unmark_params(); return &this->params;
+            case 7: if (flag) mark_args(); else unmark_args(); return &this->args;
+            case 8: if (flag) mark_ret_type(); else unmark_ret_type(); return &this->ret_type;
+            case 9: if (flag) mark_container(); else unmark_container(); return &this->container;
+            case 10: if (flag) mark_servlet(); else unmark_servlet(); return &this->servlet;
+            case 11: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 12: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 13: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "parameters") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "return_type") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "params") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "args") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "ret_type") return mark(static_cast<uint16_t>(8), flag);
-            if (name == "container") return mark(static_cast<uint16_t>(9), flag);
-            if (name == "servlet") return mark(static_cast<uint16_t>(10), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(11), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(12), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(13), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "parameters") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "return_type") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "params") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "args") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "ret_type") return mark(static_cast<uint16_t>(8), flag);
+            if (field_name == "container") return mark(static_cast<uint16_t>(9), flag);
+            if (field_name == "servlet") return mark(static_cast<uint16_t>(10), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(11), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(12), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(13), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -3732,11 +3732,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -3859,64 +3859,64 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &target;
-            case 5: return &is_using;
-            case 6: return &parameters;
-            case 7: return &return_type;
-            case 8: return &container;
-            case 9: return &annotations;
-            case 10: return &leading_comments;
-            case 11: return &tailing_comment;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->target;
+            case 5: return &this->is_using;
+            case 6: return &this->parameters;
+            case 7: return &this->return_type;
+            case 8: return &this->container;
+            case 9: return &this->annotations;
+            case 10: return &this->leading_comments;
+            case 11: return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "target") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "is_using") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "parameters") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "return_type") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "container") return value_ptr(static_cast<uint16_t>(8));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(9));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(10));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(11));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "target") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "is_using") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "parameters") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "return_type") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "container") return value_ptr(static_cast<uint16_t>(8));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(9));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(10));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(11));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_target(); else unmark_target(); return &target;
-            case 5: if (flag) mark_is_using(); else unmark_is_using(); return &is_using;
-            case 6: if (flag) mark_parameters(); else unmark_parameters(); return &parameters;
-            case 7: if (flag) mark_return_type(); else unmark_return_type(); return &return_type;
-            case 8: if (flag) mark_container(); else unmark_container(); return &container;
-            case 9: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 10: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 11: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_target(); else unmark_target(); return &this->target;
+            case 5: if (flag) mark_is_using(); else unmark_is_using(); return &this->is_using;
+            case 6: if (flag) mark_parameters(); else unmark_parameters(); return &this->parameters;
+            case 7: if (flag) mark_return_type(); else unmark_return_type(); return &this->return_type;
+            case 8: if (flag) mark_container(); else unmark_container(); return &this->container;
+            case 9: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 10: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 11: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "target") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "is_using") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "parameters") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "return_type") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "container") return mark(static_cast<uint16_t>(8), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(9), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(10), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(11), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "target") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "is_using") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "parameters") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "return_type") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "container") return mark(static_cast<uint16_t>(8), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(9), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(10), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(11), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -4105,11 +4105,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -4210,64 +4210,64 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &base_names;
-            case 5: return &bases;
-            case 6: return &method;
-            case 7: return &container;
-            case 8: return &annotations;
-            case 9: return &leading_comments;
-            case 10: return &tailing_comment;
-            case 11: return &parameters;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->base_names;
+            case 5: return &this->bases;
+            case 6: return &this->method;
+            case 7: return &this->container;
+            case 8: return &this->annotations;
+            case 9: return &this->leading_comments;
+            case 10: return &this->tailing_comment;
+            case 11: return &this->parameters;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "base_names") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "bases") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "method") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "container") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(8));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(9));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(10));
-            if (name == "parameters") return value_ptr(static_cast<uint16_t>(11));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "base_names") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "bases") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "method") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "container") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(8));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(9));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(10));
+            if (field_name == "parameters") return value_ptr(static_cast<uint16_t>(11));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_base_names(); else unmark_base_names(); return &base_names;
-            case 5: if (flag) mark_bases(); else unmark_bases(); return &bases;
-            case 6: if (flag) mark_method(); else unmark_method(); return &method;
-            case 7: if (flag) mark_container(); else unmark_container(); return &container;
-            case 8: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 9: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 10: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
-            case 11: if (flag) mark_parameters(); else unmark_parameters(); return &parameters;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_base_names(); else unmark_base_names(); return &this->base_names;
+            case 5: if (flag) mark_bases(); else unmark_bases(); return &this->bases;
+            case 6: if (flag) mark_method(); else unmark_method(); return &this->method;
+            case 7: if (flag) mark_container(); else unmark_container(); return &this->container;
+            case 8: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 9: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 10: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
+            case 11: if (flag) mark_parameters(); else unmark_parameters(); return &this->parameters;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "base_names") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "bases") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "method") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "container") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(8), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(9), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(10), flag);
-            if (name == "parameters") return mark(static_cast<uint16_t>(11), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "base_names") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "bases") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "method") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "container") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(8), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(9), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(10), flag);
+            if (field_name == "parameters") return mark(static_cast<uint16_t>(11), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -4468,11 +4468,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(static_cast<::shark::Message*>(&name));
             case 2:
@@ -4585,56 +4585,56 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &target;
-            case 5: return &is_using;
-            case 6: return &container;
-            case 7: return &annotations;
-            case 8: return &leading_comments;
-            case 9: return &tailing_comment;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->target;
+            case 5: return &this->is_using;
+            case 6: return &this->container;
+            case 7: return &this->annotations;
+            case 8: return &this->leading_comments;
+            case 9: return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "target") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "is_using") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "container") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(8));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(9));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "target") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "is_using") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "container") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(8));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(9));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_target(); else unmark_target(); return &target;
-            case 5: if (flag) mark_is_using(); else unmark_is_using(); return &is_using;
-            case 6: if (flag) mark_container(); else unmark_container(); return &container;
-            case 7: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 8: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 9: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_target(); else unmark_target(); return &this->target;
+            case 5: if (flag) mark_is_using(); else unmark_is_using(); return &this->is_using;
+            case 6: if (flag) mark_container(); else unmark_container(); return &this->container;
+            case 7: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 8: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 9: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "target") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "is_using") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "container") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(8), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(9), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "target") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "is_using") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "container") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(8), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(9), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -4791,11 +4791,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(static_cast<::shark::Message*>(&name));
             case 2:
@@ -4878,36 +4878,36 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &type;
-            case 3: return &constraint;
-            case 4: return &subs;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->type;
+            case 3: return &this->constraint;
+            case 4: return &this->subs;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "type") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "constraint") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "subs") return value_ptr(static_cast<uint16_t>(4));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "type") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "constraint") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "subs") return value_ptr(static_cast<uint16_t>(4));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_type(); else unmark_type(); return &type;
-            case 3: if (flag) mark_constraint(); else unmark_constraint(); return &constraint;
-            case 4: if (flag) mark_subs(); else unmark_subs(); return &subs;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_type(); else unmark_type(); return &this->type;
+            case 3: if (flag) mark_constraint(); else unmark_constraint(); return &this->constraint;
+            case 4: if (flag) mark_subs(); else unmark_subs(); return &this->subs;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "type") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "constraint") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "subs") return mark(static_cast<uint16_t>(4), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "type") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "constraint") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "subs") return mark(static_cast<uint16_t>(4), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -4990,11 +4990,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:
@@ -5038,88 +5038,88 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &is_union;
-            case 5: return &generic;
-            case 6: return &phy_type;
-            case 7: return &fields;
-            case 8: return &nested_types;
-            case 9: return &nested_enums;
-            case 10: return &aliases;
-            case 11: return &function_aliases;
-            case 12: return &servlet_aliases;
-            case 13: return &annotations;
-            case 14: return &leading_comments;
-            case 15: return &tailing_comment;
-            case 16: return &parameters;
-            case 17: return &is_type;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->is_union;
+            case 5: return &this->generic;
+            case 6: return &this->phy_type;
+            case 7: return &this->fields;
+            case 8: return &this->nested_types;
+            case 9: return &this->nested_enums;
+            case 10: return &this->aliases;
+            case 11: return &this->function_aliases;
+            case 12: return &this->servlet_aliases;
+            case 13: return &this->annotations;
+            case 14: return &this->leading_comments;
+            case 15: return &this->tailing_comment;
+            case 16: return &this->parameters;
+            case 17: return &this->is_type;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "is_union") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "generic") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "phy_type") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "fields") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "nested_types") return value_ptr(static_cast<uint16_t>(8));
-            if (name == "nested_enums") return value_ptr(static_cast<uint16_t>(9));
-            if (name == "aliases") return value_ptr(static_cast<uint16_t>(10));
-            if (name == "function_aliases") return value_ptr(static_cast<uint16_t>(11));
-            if (name == "servlet_aliases") return value_ptr(static_cast<uint16_t>(12));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(13));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(14));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(15));
-            if (name == "parameters") return value_ptr(static_cast<uint16_t>(16));
-            if (name == "is_type") return value_ptr(static_cast<uint16_t>(17));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "is_union") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "generic") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "phy_type") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "fields") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "nested_types") return value_ptr(static_cast<uint16_t>(8));
+            if (field_name == "nested_enums") return value_ptr(static_cast<uint16_t>(9));
+            if (field_name == "aliases") return value_ptr(static_cast<uint16_t>(10));
+            if (field_name == "function_aliases") return value_ptr(static_cast<uint16_t>(11));
+            if (field_name == "servlet_aliases") return value_ptr(static_cast<uint16_t>(12));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(13));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(14));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(15));
+            if (field_name == "parameters") return value_ptr(static_cast<uint16_t>(16));
+            if (field_name == "is_type") return value_ptr(static_cast<uint16_t>(17));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_is_union(); else unmark_is_union(); return &is_union;
-            case 5: if (flag) mark_generic(); else unmark_generic(); return &generic;
-            case 6: if (flag) mark_phy_type(); else unmark_phy_type(); return &phy_type;
-            case 7: if (flag) mark_fields(); else unmark_fields(); return &fields;
-            case 8: if (flag) mark_nested_types(); else unmark_nested_types(); return &nested_types;
-            case 9: if (flag) mark_nested_enums(); else unmark_nested_enums(); return &nested_enums;
-            case 10: if (flag) mark_aliases(); else unmark_aliases(); return &aliases;
-            case 11: if (flag) mark_function_aliases(); else unmark_function_aliases(); return &function_aliases;
-            case 12: if (flag) mark_servlet_aliases(); else unmark_servlet_aliases(); return &servlet_aliases;
-            case 13: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 14: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 15: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
-            case 16: if (flag) mark_parameters(); else unmark_parameters(); return &parameters;
-            case 17: if (flag) mark_is_type(); else unmark_is_type(); return &is_type;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_is_union(); else unmark_is_union(); return &this->is_union;
+            case 5: if (flag) mark_generic(); else unmark_generic(); return &this->generic;
+            case 6: if (flag) mark_phy_type(); else unmark_phy_type(); return &this->phy_type;
+            case 7: if (flag) mark_fields(); else unmark_fields(); return &this->fields;
+            case 8: if (flag) mark_nested_types(); else unmark_nested_types(); return &this->nested_types;
+            case 9: if (flag) mark_nested_enums(); else unmark_nested_enums(); return &this->nested_enums;
+            case 10: if (flag) mark_aliases(); else unmark_aliases(); return &this->aliases;
+            case 11: if (flag) mark_function_aliases(); else unmark_function_aliases(); return &this->function_aliases;
+            case 12: if (flag) mark_servlet_aliases(); else unmark_servlet_aliases(); return &this->servlet_aliases;
+            case 13: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 14: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 15: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
+            case 16: if (flag) mark_parameters(); else unmark_parameters(); return &this->parameters;
+            case 17: if (flag) mark_is_type(); else unmark_is_type(); return &this->is_type;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "is_union") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "generic") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "phy_type") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "fields") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "nested_types") return mark(static_cast<uint16_t>(8), flag);
-            if (name == "nested_enums") return mark(static_cast<uint16_t>(9), flag);
-            if (name == "aliases") return mark(static_cast<uint16_t>(10), flag);
-            if (name == "function_aliases") return mark(static_cast<uint16_t>(11), flag);
-            if (name == "servlet_aliases") return mark(static_cast<uint16_t>(12), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(13), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(14), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(15), flag);
-            if (name == "parameters") return mark(static_cast<uint16_t>(16), flag);
-            if (name == "is_type") return mark(static_cast<uint16_t>(17), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "is_union") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "generic") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "phy_type") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "fields") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "nested_types") return mark(static_cast<uint16_t>(8), flag);
+            if (field_name == "nested_enums") return mark(static_cast<uint16_t>(9), flag);
+            if (field_name == "aliases") return mark(static_cast<uint16_t>(10), flag);
+            if (field_name == "function_aliases") return mark(static_cast<uint16_t>(11), flag);
+            if (field_name == "servlet_aliases") return mark(static_cast<uint16_t>(12), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(13), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(14), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(15), flag);
+            if (field_name == "parameters") return mark(static_cast<uint16_t>(16), flag);
+            if (field_name == "is_type") return mark(static_cast<uint16_t>(17), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -5416,11 +5416,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(static_cast<::shark::Message*>(&name));
             case 2:
@@ -5595,100 +5595,100 @@ namespace shark::schema{
     public:
         static const ::shark::TypeInfo* schema();
         const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t id) override {
-            switch (id) {
-            case 1: return &name;
-            case 2: return &full_name;
-            case 3: return &full_name_without_package;
-            case 4: return &path;
-            case 5: return &absolute_path;
-            case 6: return &package;
-            case 7: return &edition;
-            case 8: return &packages;
-            case 9: return &imports;
-            case 10: return &leading_comments;
-            case 11: return &tailing_comment;
-            case 12: return &annotations;
-            case 13: return &enums;
-            case 14: return &structs;
-            case 15: return &primitives;
-            case 16: return &servlets;
-            case 17: return &functions;
-            case 18: return &constexprs;
-            case 19: return &aliases;
-            case 20: return &dependencies;
+        void* value_ptr(uint16_t field_id) override {
+            switch (field_id) {
+            case 1: return &this->name;
+            case 2: return &this->full_name;
+            case 3: return &this->full_name_without_package;
+            case 4: return &this->path;
+            case 5: return &this->absolute_path;
+            case 6: return &this->package;
+            case 7: return &this->edition;
+            case 8: return &this->packages;
+            case 9: return &this->imports;
+            case 10: return &this->leading_comments;
+            case 11: return &this->tailing_comment;
+            case 12: return &this->annotations;
+            case 13: return &this->enums;
+            case 14: return &this->structs;
+            case 15: return &this->primitives;
+            case 16: return &this->servlets;
+            case 17: return &this->functions;
+            case 18: return &this->constexprs;
+            case 19: return &this->aliases;
+            case 20: return &this->dependencies;
             default: return nullptr;
             }
         }
-        void* value_ptr(std::string_view name) override {
-            if (name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (name == "path") return value_ptr(static_cast<uint16_t>(4));
-            if (name == "absolute_path") return value_ptr(static_cast<uint16_t>(5));
-            if (name == "package") return value_ptr(static_cast<uint16_t>(6));
-            if (name == "edition") return value_ptr(static_cast<uint16_t>(7));
-            if (name == "packages") return value_ptr(static_cast<uint16_t>(8));
-            if (name == "imports") return value_ptr(static_cast<uint16_t>(9));
-            if (name == "leading_comments") return value_ptr(static_cast<uint16_t>(10));
-            if (name == "tailing_comment") return value_ptr(static_cast<uint16_t>(11));
-            if (name == "annotations") return value_ptr(static_cast<uint16_t>(12));
-            if (name == "enums") return value_ptr(static_cast<uint16_t>(13));
-            if (name == "structs") return value_ptr(static_cast<uint16_t>(14));
-            if (name == "primitives") return value_ptr(static_cast<uint16_t>(15));
-            if (name == "servlets") return value_ptr(static_cast<uint16_t>(16));
-            if (name == "functions") return value_ptr(static_cast<uint16_t>(17));
-            if (name == "constexprs") return value_ptr(static_cast<uint16_t>(18));
-            if (name == "aliases") return value_ptr(static_cast<uint16_t>(19));
-            if (name == "dependencies") return value_ptr(static_cast<uint16_t>(20));
+        void* value_ptr(std::string_view field_name) override {
+            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
+            if (field_name == "path") return value_ptr(static_cast<uint16_t>(4));
+            if (field_name == "absolute_path") return value_ptr(static_cast<uint16_t>(5));
+            if (field_name == "package") return value_ptr(static_cast<uint16_t>(6));
+            if (field_name == "edition") return value_ptr(static_cast<uint16_t>(7));
+            if (field_name == "packages") return value_ptr(static_cast<uint16_t>(8));
+            if (field_name == "imports") return value_ptr(static_cast<uint16_t>(9));
+            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(10));
+            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(11));
+            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(12));
+            if (field_name == "enums") return value_ptr(static_cast<uint16_t>(13));
+            if (field_name == "structs") return value_ptr(static_cast<uint16_t>(14));
+            if (field_name == "primitives") return value_ptr(static_cast<uint16_t>(15));
+            if (field_name == "servlets") return value_ptr(static_cast<uint16_t>(16));
+            if (field_name == "functions") return value_ptr(static_cast<uint16_t>(17));
+            if (field_name == "constexprs") return value_ptr(static_cast<uint16_t>(18));
+            if (field_name == "aliases") return value_ptr(static_cast<uint16_t>(19));
+            if (field_name == "dependencies") return value_ptr(static_cast<uint16_t>(20));
             return nullptr;
         }
-        void* mark(uint16_t id, bool flag) override {
-            switch (id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &full_name_without_package;
-            case 4: if (flag) mark_path(); else unmark_path(); return &path;
-            case 5: if (flag) mark_absolute_path(); else unmark_absolute_path(); return &absolute_path;
-            case 6: if (flag) mark_package(); else unmark_package(); return &package;
-            case 7: if (flag) mark_edition(); else unmark_edition(); return &edition;
-            case 8: if (flag) mark_packages(); else unmark_packages(); return &packages;
-            case 9: if (flag) mark_imports(); else unmark_imports(); return &imports;
-            case 10: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &leading_comments;
-            case 11: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &tailing_comment;
-            case 12: if (flag) mark_annotations(); else unmark_annotations(); return &annotations;
-            case 13: if (flag) mark_enums(); else unmark_enums(); return &enums;
-            case 14: if (flag) mark_structs(); else unmark_structs(); return &structs;
-            case 15: if (flag) mark_primitives(); else unmark_primitives(); return &primitives;
-            case 16: if (flag) mark_servlets(); else unmark_servlets(); return &servlets;
-            case 17: if (flag) mark_functions(); else unmark_functions(); return &functions;
-            case 18: if (flag) mark_constexprs(); else unmark_constexprs(); return &constexprs;
-            case 19: if (flag) mark_aliases(); else unmark_aliases(); return &aliases;
-            case 20: if (flag) mark_dependencies(); else unmark_dependencies(); return &dependencies;
+        void* mark(uint16_t field_id, bool flag) override {
+            switch (field_id) {
+            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
+            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
+            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
+            case 4: if (flag) mark_path(); else unmark_path(); return &this->path;
+            case 5: if (flag) mark_absolute_path(); else unmark_absolute_path(); return &this->absolute_path;
+            case 6: if (flag) mark_package(); else unmark_package(); return &this->package;
+            case 7: if (flag) mark_edition(); else unmark_edition(); return &this->edition;
+            case 8: if (flag) mark_packages(); else unmark_packages(); return &this->packages;
+            case 9: if (flag) mark_imports(); else unmark_imports(); return &this->imports;
+            case 10: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
+            case 11: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
+            case 12: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
+            case 13: if (flag) mark_enums(); else unmark_enums(); return &this->enums;
+            case 14: if (flag) mark_structs(); else unmark_structs(); return &this->structs;
+            case 15: if (flag) mark_primitives(); else unmark_primitives(); return &this->primitives;
+            case 16: if (flag) mark_servlets(); else unmark_servlets(); return &this->servlets;
+            case 17: if (flag) mark_functions(); else unmark_functions(); return &this->functions;
+            case 18: if (flag) mark_constexprs(); else unmark_constexprs(); return &this->constexprs;
+            case 19: if (flag) mark_aliases(); else unmark_aliases(); return &this->aliases;
+            case 20: if (flag) mark_dependencies(); else unmark_dependencies(); return &this->dependencies;
             default: return nullptr;
             }
         }
-        void* mark(std::string_view name, bool flag) override {
-            if (name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (name == "path") return mark(static_cast<uint16_t>(4), flag);
-            if (name == "absolute_path") return mark(static_cast<uint16_t>(5), flag);
-            if (name == "package") return mark(static_cast<uint16_t>(6), flag);
-            if (name == "edition") return mark(static_cast<uint16_t>(7), flag);
-            if (name == "packages") return mark(static_cast<uint16_t>(8), flag);
-            if (name == "imports") return mark(static_cast<uint16_t>(9), flag);
-            if (name == "leading_comments") return mark(static_cast<uint16_t>(10), flag);
-            if (name == "tailing_comment") return mark(static_cast<uint16_t>(11), flag);
-            if (name == "annotations") return mark(static_cast<uint16_t>(12), flag);
-            if (name == "enums") return mark(static_cast<uint16_t>(13), flag);
-            if (name == "structs") return mark(static_cast<uint16_t>(14), flag);
-            if (name == "primitives") return mark(static_cast<uint16_t>(15), flag);
-            if (name == "servlets") return mark(static_cast<uint16_t>(16), flag);
-            if (name == "functions") return mark(static_cast<uint16_t>(17), flag);
-            if (name == "constexprs") return mark(static_cast<uint16_t>(18), flag);
-            if (name == "aliases") return mark(static_cast<uint16_t>(19), flag);
-            if (name == "dependencies") return mark(static_cast<uint16_t>(20), flag);
+        void* mark(std::string_view field_name, bool flag) override {
+            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
+            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
+            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
+            if (field_name == "path") return mark(static_cast<uint16_t>(4), flag);
+            if (field_name == "absolute_path") return mark(static_cast<uint16_t>(5), flag);
+            if (field_name == "package") return mark(static_cast<uint16_t>(6), flag);
+            if (field_name == "edition") return mark(static_cast<uint16_t>(7), flag);
+            if (field_name == "packages") return mark(static_cast<uint16_t>(8), flag);
+            if (field_name == "imports") return mark(static_cast<uint16_t>(9), flag);
+            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(10), flag);
+            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(11), flag);
+            if (field_name == "annotations") return mark(static_cast<uint16_t>(12), flag);
+            if (field_name == "enums") return mark(static_cast<uint16_t>(13), flag);
+            if (field_name == "structs") return mark(static_cast<uint16_t>(14), flag);
+            if (field_name == "primitives") return mark(static_cast<uint16_t>(15), flag);
+            if (field_name == "servlets") return mark(static_cast<uint16_t>(16), flag);
+            if (field_name == "functions") return mark(static_cast<uint16_t>(17), flag);
+            if (field_name == "constexprs") return mark(static_cast<uint16_t>(18), flag);
+            if (field_name == "aliases") return mark(static_cast<uint16_t>(19), flag);
+            if (field_name == "dependencies") return mark(static_cast<uint16_t>(20), flag);
             return nullptr;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
@@ -6039,11 +6039,11 @@ namespace shark::schema{
             }
             return deserializer->read(this);
         }
-        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
             if (in == nullptr) {
                 return turbo::ok_status();
             }
-            switch (id) {
+            switch (field_id) {
             case 1:
                 return in->read_field(&name);
             case 2:

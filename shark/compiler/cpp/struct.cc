@@ -524,58 +524,58 @@ std::string place_new(const SchemaField* field, const std::string& source) {
 
 void emit_message_field_access(io::Printer& printer, const SchemaStruct* item, bool as_union) {
     const std::vector<const SchemaField*> fields = presence_fields(item);
-    printer.print("void* value_ptr(uint16_t id) override {\n");
+    printer.print("void* value_ptr(uint16_t field_id) override {\n");
     printer.indent();
-    printer.print("switch (id) {\n");
+    printer.print("switch (field_id) {\n");
     for (const SchemaField* field : fields) {
         std::map<std::string, std::string> vars;
         vars["id"] = std::to_string(field->id());
         vars["name"] = escape_printer_text(field->name());
         if (as_union) {
-            printer.print(vars, "case $id$: return is_$name$() ? static_cast<void*>(&_data.$name$) : nullptr;\n");
+            printer.print(vars, "case $id$: return is_$name$() ? static_cast<void*>(&this->_data.$name$) : nullptr;\n");
         } else {
-            printer.print(vars, "case $id$: return &$name$;\n");
+            printer.print(vars, "case $id$: return &this->$name$;\n");
         }
     }
     printer.print("default: return nullptr;\n");
     printer.print("}\n");
     printer.outdent();
     printer.print("}\n");
-    printer.print("void* value_ptr(std::string_view name) override {\n");
+    printer.print("void* value_ptr(std::string_view field_name) override {\n");
     printer.indent();
     for (const SchemaField* field : fields) {
         std::map<std::string, std::string> vars;
         vars["id"] = std::to_string(field->id());
         vars["name"] = escape_printer_text(field->name());
-        printer.print(vars, "if (name == \"$name$\") return value_ptr(static_cast<uint16_t>($id$));\n");
+        printer.print(vars, "if (field_name == \"$name$\") return value_ptr(static_cast<uint16_t>($id$));\n");
     }
     printer.print("return nullptr;\n");
     printer.outdent();
     printer.print("}\n");
-    printer.print("void* mark(uint16_t id, bool flag) override {\n");
+    printer.print("void* mark(uint16_t field_id, bool flag) override {\n");
     printer.indent();
-    printer.print("switch (id) {\n");
+    printer.print("switch (field_id) {\n");
     for (const SchemaField* field : fields) {
         std::map<std::string, std::string> vars;
         vars["id"] = std::to_string(field->id());
         vars["name"] = escape_printer_text(field->name());
         if (as_union) {
-            printer.print(vars, "case $id$: return is_$name$() ? static_cast<void*>(&_data.$name$) : nullptr;\n");
+            printer.print(vars, "case $id$: return is_$name$() ? static_cast<void*>(&this->_data.$name$) : nullptr;\n");
         } else {
-            printer.print(vars, "case $id$: if (flag) mark_$name$(); else unmark_$name$(); return &$name$;\n");
+            printer.print(vars, "case $id$: if (flag) mark_$name$(); else unmark_$name$(); return &this->$name$;\n");
         }
     }
     printer.print("default: return nullptr;\n");
     printer.print("}\n");
     printer.outdent();
     printer.print("}\n");
-    printer.print("void* mark(std::string_view name, bool flag) override {\n");
+    printer.print("void* mark(std::string_view field_name, bool flag) override {\n");
     printer.indent();
     for (const SchemaField* field : fields) {
         std::map<std::string, std::string> vars;
         vars["id"] = std::to_string(field->id());
         vars["name"] = escape_printer_text(field->name());
-        printer.print(vars, "if (name == \"$name$\") return mark(static_cast<uint16_t>($id$), flag);\n");
+        printer.print(vars, "if (field_name == \"$name$\") return mark(static_cast<uint16_t>($id$), flag);\n");
     }
     printer.print("return nullptr;\n");
     printer.outdent();
@@ -664,14 +664,14 @@ void emit_message_field_access(io::Printer& printer, const SchemaStruct* item, b
     printer.print("return deserializer->read(this);\n");
     printer.outdent();
     printer.print("}\n");
-    printer.print("turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {\n");
+    printer.print("turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {\n");
     printer.indent();
     printer.print("if (in == nullptr) {\n");
     printer.indent();
     printer.print("return turbo::ok_status();\n");
     printer.outdent();
     printer.print("}\n");
-    printer.print("switch (id) {\n");
+    printer.print("switch (field_id) {\n");
     for (const SchemaField* field : fields) {
         std::map<std::string, std::string> vars;
         vars["id"] = std::to_string(field->id());

@@ -69,6 +69,7 @@ kmcmake_cc_library(
         io/zero_copy_stream.cc
         io/memory_zero_copy_stream.cc
         io/file_zero_copy_stream.cc
+        io/coded_stream.cc
         compiler/generator.cc
         compiler/cpp/generator.cc
         compiler/cpp/enum.cc
@@ -127,6 +128,7 @@ kmcmake_cc_library(
         io/zero_copy_stream.cc
         io/memory_zero_copy_stream.cc
         io/file_zero_copy_stream.cc
+        io/coded_stream.cc
         persist/json/json_serializer.cc
         persist/json/json_deserializer.cc
         runtime.cc

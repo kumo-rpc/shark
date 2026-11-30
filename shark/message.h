@@ -40,23 +40,23 @@ namespace shark {
         virtual turbo::Status deserialize(Deserializer* deserializer) = 0;
 
         // Typed field fill used by input-driven deserializers (containers need generated proxies).
-        virtual turbo::Status deserialize_field(uint16_t id, Deserializer* deserializer) {
-            (void)id;
+        virtual turbo::Status deserialize_field(uint16_t field_id, Deserializer* deserializer) {
+            (void)field_id;
             (void)deserializer;
             return turbo::unimplemented_error("deserialize_field");
         }
 
-        virtual void* mark(uint16_t id, bool flag) = 0;
-        virtual void* mark(std::string_view name, bool flag) = 0;
+        virtual void* mark(uint16_t field_id, bool flag) = 0;
+        virtual void* mark(std::string_view field_name, bool flag) = 0;
 
-        virtual void* value_ptr(uint16_t id) = 0;
-        virtual void* value_ptr(std::string_view name) = 0;
+        virtual void* value_ptr(uint16_t field_id) = 0;
+        virtual void* value_ptr(std::string_view field_name) = 0;
 
-        [[nodiscard]] const void* value_ptr(uint16_t id) const {
-            return const_cast<Message*>(this)->value_ptr(id);
+        [[nodiscard]] const void* value_ptr(uint16_t field_id) const {
+            return const_cast<Message*>(this)->value_ptr(field_id);
         }
-        [[nodiscard]] const void* value_ptr(std::string_view name) const {
-            return const_cast<Message*>(this)->value_ptr(name);
+        [[nodiscard]] const void* value_ptr(std::string_view field_name) const {
+            return const_cast<Message*>(this)->value_ptr(field_name);
         }
 
         struct Entity {
