@@ -510,6 +510,9 @@ namespace shark {
     const TypeInfo* TypeInfoTraitImpl<shark::schema::ServletAlias>::schema() {
         return generated_type_info("shark.schema.ServletAlias");
     }
+    const TypeInfo* TypeInfoTraitImpl<shark::schema::GenericParam>::schema() {
+        return generated_type_info("shark.schema.GenericParam");
+    }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::Struct>::schema() {
         return generated_type_info("shark.schema.Struct");
     }
@@ -7451,6 +7454,199 @@ namespace shark {
         }
         {
             ::shark::schema::Struct shark_schema_value_0;
+            shark_schema_value_0.name.name = "GenericParam";
+            shark_schema_value_0.name.mark_name();
+            shark_schema_value_0.name.is_parameter = false;
+            shark_schema_value_0.name.mark_is_parameter();
+            shark_schema_value_0.name.mark_arguments();
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.schema.GenericParam";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "GenericParam";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.is_union = false;
+            shark_schema_value_0.mark_is_union();
+            shark_schema_value_0.generic = false;
+            shark_schema_value_0.mark_generic();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::VOID;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Field shark_schema_value_1;
+                shark_schema_value_1.name = "name";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.full_name = "shark.schema.GenericParam.name";
+                shark_schema_value_1.mark_full_name();
+                shark_schema_value_1.full_name_without_package = "GenericParam.name";
+                shark_schema_value_1.mark_full_name_without_package();
+                shark_schema_value_1.label = ::shark::schema::FieldLabel::REQUIRED;
+                shark_schema_value_1.mark_label();
+                shark_schema_value_1.id = 1;
+                shark_schema_value_1.mark_id();
+                shark_schema_value_1.generic = false;
+                shark_schema_value_1.mark_generic();
+                shark_schema_value_1.static_const = false;
+                shark_schema_value_1.mark_static_const();
+                shark_schema_value_1.type_ref.name = "string";
+                shark_schema_value_1.type_ref.mark_name();
+                shark_schema_value_1.type_ref.is_parameter = false;
+                shark_schema_value_1.type_ref.mark_is_parameter();
+                shark_schema_value_1.type_ref.mark_arguments();
+                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.string";
+                shark_schema_value_1.type_ref.mark_resolved_type();
+                shark_schema_value_1.mark_type_ref();
+                shark_schema_value_1.resolved_type = "shark.__builtin.string";
+                shark_schema_value_1.mark_resolved_type();
+                shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::STRING;
+                shark_schema_value_1.mark_phy_type();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_1.mark_annotations();
+                shark_schema_value_1.container = "shark.schema.GenericParam";
+                shark_schema_value_1.mark_container();
+                shark_schema_value_1.file = "shark/schema/schema.shark";
+                shark_schema_value_1.mark_file();
+                shark_schema_value_0.fields.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Field shark_schema_value_1;
+                shark_schema_value_1.name = "type";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.full_name = "shark.schema.GenericParam.type";
+                shark_schema_value_1.mark_full_name();
+                shark_schema_value_1.full_name_without_package = "GenericParam.type";
+                shark_schema_value_1.mark_full_name_without_package();
+                shark_schema_value_1.label = ::shark::schema::FieldLabel::OPTIONAL;
+                shark_schema_value_1.mark_label();
+                shark_schema_value_1.id = 2;
+                shark_schema_value_1.mark_id();
+                shark_schema_value_1.generic = false;
+                shark_schema_value_1.mark_generic();
+                shark_schema_value_1.static_const = false;
+                shark_schema_value_1.mark_static_const();
+                shark_schema_value_1.type_ref.name = "string";
+                shark_schema_value_1.type_ref.mark_name();
+                shark_schema_value_1.type_ref.is_parameter = false;
+                shark_schema_value_1.type_ref.mark_is_parameter();
+                shark_schema_value_1.type_ref.mark_arguments();
+                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.string";
+                shark_schema_value_1.type_ref.mark_resolved_type();
+                shark_schema_value_1.mark_type_ref();
+                shark_schema_value_1.resolved_type = "shark.__builtin.string";
+                shark_schema_value_1.mark_resolved_type();
+                shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::STRING;
+                shark_schema_value_1.mark_phy_type();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_1.mark_annotations();
+                shark_schema_value_1.container = "shark.schema.GenericParam";
+                shark_schema_value_1.mark_container();
+                shark_schema_value_1.file = "shark/schema/schema.shark";
+                shark_schema_value_1.mark_file();
+                shark_schema_value_0.fields.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Field shark_schema_value_1;
+                shark_schema_value_1.name = "constraint";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.full_name = "shark.schema.GenericParam.constraint";
+                shark_schema_value_1.mark_full_name();
+                shark_schema_value_1.full_name_without_package = "GenericParam.constraint";
+                shark_schema_value_1.mark_full_name_without_package();
+                shark_schema_value_1.label = ::shark::schema::FieldLabel::OPTIONAL;
+                shark_schema_value_1.mark_label();
+                shark_schema_value_1.id = 3;
+                shark_schema_value_1.mark_id();
+                shark_schema_value_1.generic = false;
+                shark_schema_value_1.mark_generic();
+                shark_schema_value_1.static_const = false;
+                shark_schema_value_1.mark_static_const();
+                shark_schema_value_1.type_ref.name = "TypeConstraint";
+                shark_schema_value_1.type_ref.mark_name();
+                shark_schema_value_1.type_ref.is_parameter = false;
+                shark_schema_value_1.type_ref.mark_is_parameter();
+                shark_schema_value_1.type_ref.mark_arguments();
+                shark_schema_value_1.type_ref.resolved_type = "shark.schema.TypeConstraint";
+                shark_schema_value_1.type_ref.mark_resolved_type();
+                shark_schema_value_1.mark_type_ref();
+                shark_schema_value_1.resolved_type = "shark.schema.TypeConstraint";
+                shark_schema_value_1.mark_resolved_type();
+                shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::VOID;
+                shark_schema_value_1.mark_phy_type();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_1.mark_annotations();
+                shark_schema_value_1.container = "shark.schema.GenericParam";
+                shark_schema_value_1.mark_container();
+                shark_schema_value_1.file = "shark/schema/schema.shark";
+                shark_schema_value_1.mark_file();
+                shark_schema_value_0.fields.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Field shark_schema_value_1;
+                shark_schema_value_1.name = "subs";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.full_name = "shark.schema.GenericParam.subs";
+                shark_schema_value_1.mark_full_name();
+                shark_schema_value_1.full_name_without_package = "GenericParam.subs";
+                shark_schema_value_1.mark_full_name_without_package();
+                shark_schema_value_1.label = ::shark::schema::FieldLabel::OPTIONAL;
+                shark_schema_value_1.mark_label();
+                shark_schema_value_1.id = 4;
+                shark_schema_value_1.mark_id();
+                shark_schema_value_1.generic = true;
+                shark_schema_value_1.mark_generic();
+                shark_schema_value_1.static_const = false;
+                shark_schema_value_1.mark_static_const();
+                shark_schema_value_1.type_ref.name = "list";
+                shark_schema_value_1.type_ref.mark_name();
+                shark_schema_value_1.type_ref.is_parameter = false;
+                shark_schema_value_1.type_ref.mark_is_parameter();
+                {
+                    ::shark::schema::TypeName shark_schema_value_2;
+                    shark_schema_value_2.name = "GenericParam";
+                    shark_schema_value_2.mark_name();
+                    shark_schema_value_2.is_parameter = false;
+                    shark_schema_value_2.mark_is_parameter();
+                    shark_schema_value_2.mark_arguments();
+                    shark_schema_value_2.resolved_type = "shark.schema.GenericParam";
+                    shark_schema_value_2.mark_resolved_type();
+                    shark_schema_value_1.type_ref.arguments.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.type_ref.mark_arguments();
+                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.list<shark.schema.GenericParam>";
+                shark_schema_value_1.type_ref.mark_resolved_type();
+                shark_schema_value_1.mark_type_ref();
+                shark_schema_value_1.resolved_type = "shark.__builtin.list<shark.schema.GenericParam>";
+                shark_schema_value_1.mark_resolved_type();
+                shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::LIST;
+                shark_schema_value_1.mark_phy_type();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_1.mark_annotations();
+                shark_schema_value_1.container = "shark.schema.GenericParam";
+                shark_schema_value_1.mark_container();
+                shark_schema_value_1.file = "shark/schema/schema.shark";
+                shark_schema_value_1.mark_file();
+                shark_schema_value_0.fields.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_fields();
+            shark_schema_value_0.mark_nested_types();
+            shark_schema_value_0.mark_nested_enums();
+            shark_schema_value_0.mark_aliases();
+            shark_schema_value_0.mark_function_aliases();
+            shark_schema_value_0.mark_servlet_aliases();
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.mark_leading_comments();
+            shark_schema_value_0.tailing_comment = "";
+            shark_schema_value_0.mark_tailing_comment();
+            out.structs.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Struct shark_schema_value_0;
             shark_schema_value_0.name.name = "Struct";
             shark_schema_value_0.name.mark_name();
             shark_schema_value_0.name.is_parameter = false;
@@ -8114,6 +8310,55 @@ namespace shark {
                 shark_schema_value_1.resolved_type = "shark.__builtin.string";
                 shark_schema_value_1.mark_resolved_type();
                 shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::STRING;
+                shark_schema_value_1.mark_phy_type();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_1.mark_annotations();
+                shark_schema_value_1.container = "shark.schema.Struct";
+                shark_schema_value_1.mark_container();
+                shark_schema_value_1.file = "shark/schema/schema.shark";
+                shark_schema_value_1.mark_file();
+                shark_schema_value_0.fields.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Field shark_schema_value_1;
+                shark_schema_value_1.name = "parameters";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.full_name = "shark.schema.Struct.parameters";
+                shark_schema_value_1.mark_full_name();
+                shark_schema_value_1.full_name_without_package = "Struct.parameters";
+                shark_schema_value_1.mark_full_name_without_package();
+                shark_schema_value_1.label = ::shark::schema::FieldLabel::OPTIONAL;
+                shark_schema_value_1.mark_label();
+                shark_schema_value_1.id = 16;
+                shark_schema_value_1.mark_id();
+                shark_schema_value_1.generic = true;
+                shark_schema_value_1.mark_generic();
+                shark_schema_value_1.static_const = false;
+                shark_schema_value_1.mark_static_const();
+                shark_schema_value_1.type_ref.name = "list";
+                shark_schema_value_1.type_ref.mark_name();
+                shark_schema_value_1.type_ref.is_parameter = false;
+                shark_schema_value_1.type_ref.mark_is_parameter();
+                {
+                    ::shark::schema::TypeName shark_schema_value_2;
+                    shark_schema_value_2.name = "GenericParam";
+                    shark_schema_value_2.mark_name();
+                    shark_schema_value_2.is_parameter = false;
+                    shark_schema_value_2.mark_is_parameter();
+                    shark_schema_value_2.mark_arguments();
+                    shark_schema_value_2.resolved_type = "shark.schema.GenericParam";
+                    shark_schema_value_2.mark_resolved_type();
+                    shark_schema_value_1.type_ref.arguments.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.type_ref.mark_arguments();
+                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.list<shark.schema.GenericParam>";
+                shark_schema_value_1.type_ref.mark_resolved_type();
+                shark_schema_value_1.mark_type_ref();
+                shark_schema_value_1.resolved_type = "shark.__builtin.list<shark.schema.GenericParam>";
+                shark_schema_value_1.mark_resolved_type();
+                shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::LIST;
                 shark_schema_value_1.mark_phy_type();
                 shark_schema_value_1.mark_leading_comments();
                 shark_schema_value_1.tailing_comment = "";

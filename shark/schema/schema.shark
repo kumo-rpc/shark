@@ -269,6 +269,13 @@ struct ServletAlias {
     optional string tailing_comment @ 9;
 }
 
+struct GenericParam {
+    required string name @ 1;
+    optional string type @ 2;
+    optional TypeConstraint constraint @ 3;
+    optional list<GenericParam> subs @ 4;
+}
+
 struct Struct {
     required TypeName name @ 1;
     required string full_name @ 2;
@@ -285,6 +292,7 @@ struct Struct {
     optional list<Annotation> annotations @ 13;
     optional list<string> leading_comments @ 14;
     optional string tailing_comment @ 15;
+    optional list<GenericParam> parameters @ 16;
 }
 
 struct File {

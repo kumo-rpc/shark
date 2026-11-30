@@ -216,6 +216,7 @@ namespace shark {
             instance->aliases_ = generic->aliases_;
             instance->phy_type_ = generic->phy_type_;
             instance->generic_ = generic->generic_;
+            instance->parameters_ = generic->parameters_;
             instance->is_union_ = generic->is_union_;
             instance->container_ = generic->container_;
             if (!pool->add_symbol(instance)) {
@@ -273,7 +274,27 @@ namespace shark {
                 structured = lookup_struct(pool, file, use);
             }
             if (structured != nullptr) {
-                parameters = &structured->name_.arguments_;
+                if (structured->parameters_.size() != use.arguments_.size()) {
+                    shark::common::report_error(located(file, location, "error", "constrain `" + use.name_ + "` argument count mismatch"));
+                    return false;
+                }
+                for (std::size_t i = 0; i < structured->parameters_.size(); ++i) {
+                    const GenericParam& parameter = structured->parameters_[i];
+                    const TypeName& argument = use.arguments_[i];
+                    if (argument.is_parameter_ || !parameter.constraint_.has_value()) {
+                        continue;
+                    }
+                    if (argument.type_ == nullptr) {
+                        shark::common::report_error(located(file, location, "error", "constrain `" + use.name_ + "` argument `" + argument.name_ + "` was not bound"));
+                        return false;
+                    }
+                    if (!eval_constrain(pool, file, location, *parameter.constraint_, argument.type_)) {
+                        std::string detail = "constrain failed `" + use.name_ + "` argument `" + argument.name_ + "`";
+                        shark::common::report_error(located(file, location, "error", detail));
+                        return false;
+                    }
+                }
+                return true;
             } else if (const ServletBase* servlet = lookup_servlet(pool, file, use)) {
                 parameters = &servlet->name_.arguments_;
             }
@@ -404,9 +425,28 @@ namespace shark {
             return true;
         }
 
+        void bind_parameter_refs(TypeName& type, const std::vector<GenericParam>& parameters) {
+            if (type.is_parameter_) {
+                for (const GenericParam& parameter : parameters) {
+                    if (parameter.name_ == type.name_) {
+                        type.type_ = parameter.type_;
+                        break;
+                    }
+                }
+            }
+            for (TypeName& argument : type.arguments_) {
+                bind_parameter_refs(argument, parameters);
+            }
+        }
+
         bool bind_struct(SchemaPoolBase* pool, const FileBase* file, StructBase* node) {
             if (node == nullptr) {
                 return true;
+            }
+            for (FieldBase* field : node->fields_) {
+                if (field != nullptr) {
+                    bind_parameter_refs(field->type_ref_, node->parameters_);
+                }
             }
             for (FieldBase* field : node->fields_) {
                 if (!bind_field(pool, file, field)) {

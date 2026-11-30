@@ -228,6 +228,8 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
 
 }  // namespace
 
+std::string template_params(const SchemaStruct* item);
+
     void StructGenerator::generate_fwd_declare(io::Printer& printer) {
         if (_struct->container() != nullptr || _struct->generic()) {
             return;
@@ -249,20 +251,9 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
         std::map<std::string, std::string> vars;
         vars["name"] = type_name->name();
         if (_struct->generic()) {
-            if (type_name->argument_size() == 0) {
+            const std::string params = template_params(_struct);
+            if (params.empty()) {
                 return;
-            }
-            std::string params;
-            for (uint32_t i = 0; i < type_name->argument_size(); ++i) {
-                const SchemaTypeName* argument = type_name->argument(i);
-                if (argument == nullptr || argument->name().empty()) {
-                    return;
-                }
-                if (!params.empty()) {
-                    params.append(", ");
-                }
-                params.append("typename ");
-                params.append(argument->name());
             }
             vars["params"] = params;
             printer.print(vars, "template <$params$>\n");
@@ -275,20 +266,9 @@ std::vector<const SchemaStruct*> order_nested(const SchemaStruct* item) {
             return;
         }
         const SchemaTypeName* type_name = _struct->type_name();
-        if (type_name == nullptr || type_name->name().empty() || type_name->argument_size() == 0) {
+        const std::string params = template_params(_struct);
+        if (type_name == nullptr || type_name->name().empty() || params.empty()) {
             return;
-        }
-        std::string params;
-        for (uint32_t i = 0; i < type_name->argument_size(); ++i) {
-            const SchemaTypeName* argument = type_name->argument(i);
-            if (argument == nullptr || argument->name().empty()) {
-                return;
-            }
-            if (!params.empty()) {
-                params.append(", ");
-            }
-            params.append("typename ");
-            params.append(argument->name());
         }
         std::map<std::string, std::string> vars;
         vars["params"] = params;
@@ -367,19 +347,9 @@ std::string place_new(const SchemaField* field, const std::string& source) {
         const std::vector<const SchemaField*> fields = union_fields(_struct);
         std::string params;
         if (_struct->generic()) {
-            if (type_name->argument_size() == 0) {
+            params = template_params(_struct);
+            if (params.empty()) {
                 return;
-            }
-            for (uint32_t i = 0; i < type_name->argument_size(); ++i) {
-                const SchemaTypeName* argument = type_name->argument(i);
-                if (argument == nullptr || argument->name().empty()) {
-                    return;
-                }
-                if (!params.empty()) {
-                    params.append(", ");
-                }
-                params.append("typename ");
-                params.append(argument->name());
             }
         }
         std::map<std::string, std::string> vars;
@@ -530,20 +500,9 @@ std::string place_new(const SchemaField* field, const std::string& source) {
         std::map<std::string, std::string> vars;
         vars["name"] = type_name->name();
         if (_struct->generic()) {
-            if (type_name->argument_size() == 0) {
+            const std::string params = template_params(_struct);
+            if (params.empty()) {
                 return;
-            }
-            std::string params;
-            for (uint32_t i = 0; i < type_name->argument_size(); ++i) {
-                const SchemaTypeName* argument = type_name->argument(i);
-                if (argument == nullptr || argument->name().empty()) {
-                    return;
-                }
-                if (!params.empty()) {
-                    params.append(", ");
-                }
-                params.append("typename ");
-                params.append(argument->name());
             }
             vars["params"] = params;
             printer.print(vars, "template <$params$>\n");
@@ -721,6 +680,25 @@ std::string place_new(const SchemaField* field, const std::string& source) {
         return chain;
     }
 
+    std::string template_params(const SchemaStruct* item) {
+        if (item == nullptr || item->parameter_size() == 0) {
+            return {};
+        }
+        std::string params;
+        for (uint32_t i = 0; i < item->parameter_size(); ++i) {
+            const std::string& name = item->parameter_name(i);
+            if (name.empty()) {
+                return {};
+            }
+            if (!params.empty()) {
+                params.append(", ");
+            }
+            params.append("typename ");
+            params.append(name);
+        }
+        return params;
+    }
+
     std::string class_name(const SchemaStruct* item) {
         const SchemaTypeName* type_name = item->type_name();
         if (type_name == nullptr || type_name->name().empty()) {
@@ -731,15 +709,15 @@ std::string place_new(const SchemaField* field, const std::string& source) {
             return name;
         }
         name.push_back('<');
-        for (uint32_t i = 0; i < type_name->argument_size(); ++i) {
-            const SchemaTypeName* argument = type_name->argument(i);
-            if (argument == nullptr || argument->name().empty()) {
+        for (uint32_t i = 0; i < item->parameter_size(); ++i) {
+            const std::string& parameter = item->parameter_name(i);
+            if (parameter.empty()) {
                 return {};
             }
             if (i != 0) {
                 name.append(", ");
             }
-            name.append(argument->name());
+            name.append(parameter);
         }
         name.push_back('>');
         return name;
@@ -768,20 +746,7 @@ std::string place_new(const SchemaField* field, const std::string& source) {
                     if (!item->generic()) {
                         continue;
                     }
-                    const SchemaTypeName* type_name = item->type_name();
-                    std::string params;
-                    for (uint32_t i = 0; type_name != nullptr && i < type_name->argument_size(); ++i) {
-                        const SchemaTypeName* argument = type_name->argument(i);
-                        if (argument == nullptr || argument->name().empty()) {
-                            params.clear();
-                            break;
-                        }
-                        if (!params.empty()) {
-                            params.append(", ");
-                        }
-                        params.append("typename ");
-                        params.append(argument->name());
-                    }
+                    const std::string params = template_params(item);
                     if (!params.empty()) {
                         std::map<std::string, std::string> vars;
                         vars["params"] = params;

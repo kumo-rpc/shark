@@ -398,6 +398,9 @@ namespace shark {
         [[nodiscard]] const SchemaStruct* container() const { return from(container_); }
         [[nodiscard]] bool is_union() const { return is_union_; }
         [[nodiscard]] bool generic() const { return generic_; }
+        [[nodiscard]] uint32_t parameter_size() const { return static_cast<uint32_t>(parameters_.size()); }
+        [[nodiscard]] const std::string& parameter_name(uint32_t index) const { return parameters_[index].name_; }
+        [[nodiscard]] const TypeInfo* parameter_type(uint32_t index) const { return parameters_[index].type_; }
         [[nodiscard]] PhysicalType phy_type() const { return phy_type_; }
     };
 

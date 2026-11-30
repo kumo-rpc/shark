@@ -292,6 +292,13 @@ namespace shark {
     inline TypeName::TypeName(TypeName&&) noexcept = default;
     inline TypeName& TypeName::operator=(TypeName&&) noexcept = default;
 
+    struct GenericParam {
+        std::string                      name_;
+        const TypeInfo                  *type_{nullptr};
+        std::optional<TypeConstraint>    constraint_;
+        std::vector<GenericParam>        subs_;
+    };
+
     class StructBase : public TypeInfo {
         friend class SchemaPoolBase;
     public:
@@ -304,6 +311,7 @@ namespace shark {
         std::vector<ServletAlias*>        servlet_aliases_;
         bool                              is_union_{false};
         bool                              generic_{false};
+        std::vector<GenericParam>         parameters_;
         ~StructBase() override;
 
     private:

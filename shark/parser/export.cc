@@ -62,6 +62,7 @@ namespace shark::parser {
 
             void copy_type(shark::TypeName& out, const TypeName& in);
             void copy_constraint(shark::TypeConstraint& out, const TypeConstraint& in);
+            void copy_parameters(std::vector<shark::GenericParam>& out, const std::vector<TypeName>& in, const std::string& owner);
             CommentBase* copy_comment(CommentParser* node);
             AnnotationBase* copy_annotation(AnnotationParser* node);
             ConstValue* copy_value(ConstValueParser* node);
@@ -122,6 +123,24 @@ namespace shark::parser {
             out.operands_.resize(in.operands.size());
             for (std::size_t i = 0; i < in.operands.size(); ++i) {
                 copy_constraint(out.operands_[i], in.operands[i]);
+            }
+        }
+
+        void Exporter::copy_parameters(std::vector<shark::GenericParam>& out, const std::vector<TypeName>& in, const std::string& owner) {
+            out.resize(in.size());
+            for (std::size_t i = 0; i < in.size(); ++i) {
+                shark::GenericParam& param = out[i];
+                param.name_.assign(in[i].name.data(), in[i].name.size());
+                shark::TypeInfo* placeholder = destination_.create<shark::TypeInfo>();
+                placeholder->symbol_type_ = SymbolType::PLACEHOLDER;
+                placeholder->full_name_ = owner.empty() ? param.name_ : owner + "." + param.name_;
+                placeholder->full_name_without_package_ = placeholder->full_name_;
+                param.type_ = placeholder;
+                if (in[i].constraint.has_value()) {
+                    param.constraint_ = shark::TypeConstraint();
+                    copy_constraint(*param.constraint_, *in[i].constraint);
+                }
+                copy_parameters(param.subs_, in[i].arguments, placeholder->full_name_);
             }
         }
 
@@ -402,6 +421,10 @@ namespace shark::parser {
                     return false;
                 }
             }
+            copy_type(out->name_, node->declared_name);
+            copy_parameters(out->parameters_, node->declared_name.arguments, node->full_name);
+            out->name_.arguments_.clear();
+            out->generic_ = node->generic;
             return register_symbol(out, node);
         }
 
@@ -496,7 +519,13 @@ namespace shark::parser {
             for (AnnotationParser* annotation : node->annotations) {
                 out->annotations_.push_back(copy_annotation(annotation));
             }
-            copy_type(out->name_, node->declared_name);
+            if (out->name_.name_.empty()) {
+                copy_type(out->name_, node->declared_name);
+                out->name_.arguments_.clear();
+            }
+            if (out->parameters_.empty()) {
+                copy_parameters(out->parameters_, node->declared_name.arguments, node->full_name);
+            }
             out->is_union_ = node->is_union;
             out->generic_ = node->generic;
             out->phy_type_ = node->phy_type;

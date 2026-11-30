@@ -88,9 +88,22 @@ std::string spell_type(const SchemaTypeName* written, const SchemaType* resolved
     }
     const SchemaStruct* defined = resolved->as_struct();
     if (defined != nullptr && defined->generic()) {
-        const SchemaTypeName* parameters = defined->type_name();
-        const uint32_t expect = parameters == nullptr ? 0 : parameters->argument_size();
+        const uint32_t expect = defined->parameter_size();
         const uint32_t actual = written == nullptr ? 0 : written->argument_size();
+        if (written == defined->type_name() && actual == 0 && expect > 0) {
+            const std::string head = container_head(defined, field);
+            if (head.empty()) {
+                return {};
+            }
+            std::string args;
+            for (uint32_t i = 0; i < expect; ++i) {
+                if (!args.empty()) {
+                    args.append(", ");
+                }
+                args.append(defined->parameter_name(i));
+            }
+            return head + "<" + args + ">";
+        }
         if (written == nullptr || actual != expect) {
             const std::string where = field != nullptr ? field->full_name() : written == nullptr ? std::string{} : written->name();
             shark::common::report_error(where + " field type argument count mismatch");

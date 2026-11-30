@@ -110,6 +110,7 @@ namespace shark::schema{
     class FunctionAlias;
     class Servlet;
     class ServletAlias;
+    class GenericParam;
     class Struct;
     class File;
 
@@ -932,6 +933,33 @@ namespace shark::schema{
     private:
         std::bitset<9> _presence;
     };
+    class GenericParam {
+    public:
+        static const ::shark::TypeInfo* schema();
+        const ::shark::TypeInfo* get_schema() const;
+        /// @1
+        std::string name;
+        /// @2
+        std::string type;
+        /// @3
+        TypeConstraint constraint;
+        /// @4
+        std::vector<GenericParam> subs;
+        bool has_name() const { return _presence.test(0); }
+        void mark_name() { _presence.set(0); }
+        void unmark_name() { _presence.reset(0); }
+        bool has_type() const { return _presence.test(1); }
+        void mark_type() { _presence.set(1); }
+        void unmark_type() { _presence.reset(1); }
+        bool has_constraint() const { return _presence.test(2); }
+        void mark_constraint() { _presence.set(2); }
+        void unmark_constraint() { _presence.reset(2); }
+        bool has_subs() const { return _presence.test(3); }
+        void mark_subs() { _presence.set(3); }
+        void unmark_subs() { _presence.reset(3); }
+    private:
+        std::bitset<4> _presence;
+    };
     class Struct {
     public:
         static const ::shark::TypeInfo* schema();
@@ -966,6 +994,8 @@ namespace shark::schema{
         std::vector<std::string> leading_comments;
         /// @15
         std::string tailing_comment;
+        /// @16
+        std::vector<GenericParam> parameters;
         bool has_name() const { return _presence.test(0); }
         void mark_name() { _presence.set(0); }
         void unmark_name() { _presence.reset(0); }
@@ -1011,8 +1041,11 @@ namespace shark::schema{
         bool has_tailing_comment() const { return _presence.test(14); }
         void mark_tailing_comment() { _presence.set(14); }
         void unmark_tailing_comment() { _presence.reset(14); }
+        bool has_parameters() const { return _presence.test(15); }
+        void mark_parameters() { _presence.set(15); }
+        void unmark_parameters() { _presence.reset(15); }
     private:
-        std::bitset<15> _presence;
+        std::bitset<16> _presence;
     };
     class File {
     public:
@@ -1369,6 +1402,13 @@ namespace shark {
     template <>
     struct IsSharkStruct<shark::schema::ServletAlias> : ::std::true_type {};
     template <>
+    struct TypeInfoTraitImpl<shark::schema::GenericParam> {
+        static const TypeInfo* schema();
+    };
+
+    template <>
+    struct IsSharkStruct<shark::schema::GenericParam> : ::std::true_type {};
+    template <>
     struct TypeInfoTraitImpl<shark::schema::Struct> {
         static const TypeInfo* schema();
     };
@@ -1503,6 +1543,12 @@ namespace shark::schema{
         return ::shark::StructTrait<shark::schema::ServletAlias>::schema();
     }
     inline const ::shark::TypeInfo* ServletAlias::get_schema() const {
+        return schema();
+    }
+    inline const ::shark::TypeInfo* GenericParam::schema() {
+        return ::shark::StructTrait<shark::schema::GenericParam>::schema();
+    }
+    inline const ::shark::TypeInfo* GenericParam::get_schema() const {
         return schema();
     }
     inline const ::shark::TypeInfo* Struct::schema() {
