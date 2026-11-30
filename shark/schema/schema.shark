@@ -218,7 +218,7 @@ struct Function {
     required string name @ 1;
     required string full_name @ 2;
     required string full_name_without_package @ 3;
-    optional list<TypeName> parameters @ 4;
+    optional list<GenericParam> parameters @ 4;
     required TypeName return_type @ 5;
     optional list<Field> params @ 6;
     optional list<string> args @ 7;
@@ -236,7 +236,7 @@ struct FunctionAlias {
     required string full_name_without_package @ 3;
     required string target @ 4;
     required bool is_using @ 5;
-    optional list<TypeName> parameters @ 6;
+    optional list<GenericParam> parameters @ 6;
     required TypeName return_type @ 7;
     optional string container @ 8;
     optional list<Annotation> annotations @ 9;

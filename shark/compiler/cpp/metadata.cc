@@ -707,8 +707,8 @@ namespace shark::compiler::cpp {
                 assign_string(expr, "full_name_without_package", value.full_name_without_package);
             }
             if (value.has_parameters()) {
-                emit_vec(expr, "parameters", "::shark::schema::TypeName", value.parameters, [this](const std::string& item, const TypeName& nested) {
-                    emit_type_name(item, nested);
+                emit_vec(expr, "parameters", "::shark::schema::GenericParam", value.parameters, [this](const std::string& item, const GenericParam& nested) {
+                    emit_generic_param(item, nested);
                 });
             }
             if (value.has_return_type()) {
@@ -762,8 +762,8 @@ namespace shark::compiler::cpp {
                 assign_bool(expr, "is_using", value.is_using);
             }
             if (value.has_parameters()) {
-                emit_vec(expr, "parameters", "::shark::schema::TypeName", value.parameters, [this](const std::string& item, const TypeName& nested) {
-                    emit_type_name(item, nested);
+                emit_vec(expr, "parameters", "::shark::schema::GenericParam", value.parameters, [this](const std::string& item, const GenericParam& nested) {
+                    emit_generic_param(item, nested);
                 });
             }
             if (value.has_return_type()) {

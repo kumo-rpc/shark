@@ -477,9 +477,7 @@ namespace shark {
             return SchemaAnnotation::from(annotations_[index]);
         }
         [[nodiscard]] uint32_t parameter_size() const { return static_cast<uint32_t>(parameters_.size()); }
-        [[nodiscard]] const SchemaTypeName* parameter(uint32_t index) const {
-            return SchemaTypeName::from(&parameters_[index]);
-        }
+        [[nodiscard]] const std::string& parameter_name(uint32_t index) const { return parameters_[index].name_; }
         [[nodiscard]] const SchemaTypeName* return_type() const { return SchemaTypeName::from(&return_type_); }
         [[nodiscard]] uint32_t param_size() const { return static_cast<uint32_t>(params_.size()); }
         [[nodiscard]] const SchemaField* param(uint32_t index) const { return SchemaField::from(params_[index]); }

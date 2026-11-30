@@ -701,7 +701,7 @@ namespace shark::schema{
         /// @3
         std::string full_name_without_package;
         /// @4
-        std::vector<TypeName> parameters;
+        std::vector<GenericParam> parameters;
         /// @5
         TypeName return_type;
         /// @6
@@ -777,7 +777,7 @@ namespace shark::schema{
         /// @5
         bool is_using;
         /// @6
-        std::vector<TypeName> parameters;
+        std::vector<GenericParam> parameters;
         /// @7
         TypeName return_type;
         /// @8

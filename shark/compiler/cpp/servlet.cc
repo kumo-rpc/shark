@@ -192,8 +192,8 @@ namespace shark::compiler::cpp {
                 std::string params;
                 bool bad_parameter = false;
                 for (uint32_t param_index = 0; param_index < method->parameter_size(); ++param_index) {
-                    const SchemaTypeName* parameter = method->parameter(param_index);
-                    if (parameter == nullptr || parameter->name().empty()) {
+                    const std::string& parameter = method->parameter_name(param_index);
+                    if (parameter.empty()) {
                         shark::common::report_error(method->full_name() + " type parameter is missing");
                         bad_parameter = true;
                         break;
@@ -202,7 +202,7 @@ namespace shark::compiler::cpp {
                         params.append(", ");
                     }
                     params.append("typename ");
-                    params.append(parameter->name());
+                    params.append(parameter);
                 }
                 if (bad_parameter) {
                     continue;

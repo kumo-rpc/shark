@@ -494,10 +494,7 @@ namespace shark::parser {
             for (AnnotationParser* annotation : node->annotations) {
                 out->annotations_.push_back(copy_annotation(annotation));
             }
-            out->parameters_.resize(node->parameters.size());
-            for (std::size_t i = 0; i < node->parameters.size(); ++i) {
-                copy_type(out->parameters_[i], node->parameters[i]);
-            }
+            copy_parameters(out->parameters_, node->parameters, node->full_name);
             copy_type(out->return_type_, node->return_type);
             for (FieldParser* param : node->params) {
                 if (!fill_field(param)) {

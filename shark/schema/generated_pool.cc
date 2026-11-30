@@ -494,7 +494,7 @@ namespace shark {
             if (in.has_parameters()) {
                 out->parameters_.resize(in.parameters.size());
                 for (size_t i = 0; i < in.parameters.size(); ++i) {
-                    load_type_name(out->parameters_[i], in.parameters[i]);
+                    load_generic_param(pool, out->parameters_[i], in.parameters[i]);
                 }
             }
             if (in.has_return_type()) {
@@ -536,7 +536,7 @@ namespace shark {
             if (in.has_parameters()) {
                 out->parameters_.resize(in.parameters.size());
                 for (size_t i = 0; i < in.parameters.size(); ++i) {
-                    load_type_name(out->parameters_[i], in.parameters[i]);
+                    load_generic_param(pool, out->parameters_[i], in.parameters[i]);
                 }
             }
             if (in.has_return_type()) {
@@ -916,6 +916,9 @@ namespace shark {
         }
         if (symbol->symbol_type_ == SymbolType::SERVLET) {
             return static_cast<const ServletBase*>(symbol);
+        }
+        if (symbol->symbol_type_ == SymbolType::FUNCTION) {
+            return static_cast<const FunctionBase*>(symbol);
         }
         return nullptr;
     }

@@ -5744,20 +5744,20 @@ namespace shark {
                 shark_schema_value_1.type_ref.mark_is_parameter();
                 {
                     ::shark::schema::TypeName shark_schema_value_2;
-                    shark_schema_value_2.name = "TypeName";
+                    shark_schema_value_2.name = "GenericParam";
                     shark_schema_value_2.mark_name();
                     shark_schema_value_2.is_parameter = false;
                     shark_schema_value_2.mark_is_parameter();
                     shark_schema_value_2.mark_arguments();
-                    shark_schema_value_2.resolved_type = "shark.schema.TypeName";
+                    shark_schema_value_2.resolved_type = "shark.schema.GenericParam";
                     shark_schema_value_2.mark_resolved_type();
                     shark_schema_value_1.type_ref.arguments.push_back(std::move(shark_schema_value_2));
                 }
                 shark_schema_value_1.type_ref.mark_arguments();
-                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.list<shark.schema.TypeName>";
+                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.list<shark.schema.GenericParam>";
                 shark_schema_value_1.type_ref.mark_resolved_type();
                 shark_schema_value_1.mark_type_ref();
-                shark_schema_value_1.resolved_type = "shark.__builtin.list<shark.schema.TypeName>";
+                shark_schema_value_1.resolved_type = "shark.__builtin.list<shark.schema.GenericParam>";
                 shark_schema_value_1.mark_resolved_type();
                 shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::LIST;
                 shark_schema_value_1.mark_phy_type();
@@ -6401,20 +6401,20 @@ namespace shark {
                 shark_schema_value_1.type_ref.mark_is_parameter();
                 {
                     ::shark::schema::TypeName shark_schema_value_2;
-                    shark_schema_value_2.name = "TypeName";
+                    shark_schema_value_2.name = "GenericParam";
                     shark_schema_value_2.mark_name();
                     shark_schema_value_2.is_parameter = false;
                     shark_schema_value_2.mark_is_parameter();
                     shark_schema_value_2.mark_arguments();
-                    shark_schema_value_2.resolved_type = "shark.schema.TypeName";
+                    shark_schema_value_2.resolved_type = "shark.schema.GenericParam";
                     shark_schema_value_2.mark_resolved_type();
                     shark_schema_value_1.type_ref.arguments.push_back(std::move(shark_schema_value_2));
                 }
                 shark_schema_value_1.type_ref.mark_arguments();
-                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.list<shark.schema.TypeName>";
+                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.list<shark.schema.GenericParam>";
                 shark_schema_value_1.type_ref.mark_resolved_type();
                 shark_schema_value_1.mark_type_ref();
-                shark_schema_value_1.resolved_type = "shark.__builtin.list<shark.schema.TypeName>";
+                shark_schema_value_1.resolved_type = "shark.__builtin.list<shark.schema.GenericParam>";
                 shark_schema_value_1.mark_resolved_type();
                 shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::LIST;
                 shark_schema_value_1.mark_phy_type();

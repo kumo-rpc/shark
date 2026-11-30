@@ -486,6 +486,12 @@ namespace shark {
                 return true;
             }
             for (FieldBase* field : node->params_) {
+                if (field != nullptr) {
+                    bind_parameter_refs(field->type_ref_, node->parameters_);
+                }
+            }
+            bind_parameter_refs(node->return_type_, node->parameters_);
+            for (FieldBase* field : node->params_) {
                 if (!bind_field(pool, file, field)) {
                     return false;
                 }

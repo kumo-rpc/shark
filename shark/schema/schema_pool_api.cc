@@ -510,8 +510,13 @@ namespace shark {
         out->mark_full_name();
         out->full_name_without_package = full_name_without_package_;
         out->mark_full_name_without_package();
-        export_type_names(&out->parameters, parameters_);
-        out->mark_parameters();
+        if (!parameters_.empty()) {
+            out->parameters.resize(parameters_.size());
+            for (size_t i = 0; i < parameters_.size(); ++i) {
+                export_generic_param(parameters_[i], &out->parameters[i]);
+            }
+            out->mark_parameters();
+        }
         return_type()->export_to(&out->return_type);
         out->mark_return_type();
         export_ptrs<SchemaField>(&out->params, params_);
@@ -561,8 +566,13 @@ namespace shark {
         out->mark_target();
         out->is_using = is_using_;
         out->mark_is_using();
-        export_type_names(&out->parameters, parameters_);
-        out->mark_parameters();
+        if (!parameters_.empty()) {
+            out->parameters.resize(parameters_.size());
+            for (size_t i = 0; i < parameters_.size(); ++i) {
+                export_generic_param(parameters_[i], &out->parameters[i]);
+            }
+            out->mark_parameters();
+        }
         SchemaTypeName::from(&return_type_)->export_to(&out->return_type);
         out->mark_return_type();
         if (const SchemaStruct* node = SchemaStruct::from(container_)) {

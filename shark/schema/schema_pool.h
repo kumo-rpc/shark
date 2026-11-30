@@ -340,21 +340,15 @@ namespace shark {
         TypeAlias() = default;
     };
 
-    class FunctionBase : public SymbolBase {
+    class FunctionBase : public TypeInfo {
         friend class SchemaPoolBase;
     public:
         std::string                       name_;
-        std::string                       full_name_;
-        std::string                       full_name_without_package_;
-        std::vector<CommentBase*>         leading_comment_;
-        CommentBase                      *tailing_comment_{nullptr};
-        std::vector<AnnotationBase*>     annotations_;
-        std::vector<TypeName>             parameters_;
+        std::vector<GenericParam>         parameters_;
         TypeName                          return_type_;
         std::vector<FieldBase*>           params_;
         std::vector<const StructBase*>    args_;
         const TypeInfo                   *ret_type_{nullptr};
-        const StructBase                 *container_{nullptr};
         const ServletBase                *servlet_{nullptr};
         ~FunctionBase() override;
 

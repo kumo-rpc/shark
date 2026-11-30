@@ -21,7 +21,7 @@ namespace shark::compiler::cpp {
 
     class FunctionGenerator {
     public:
-        FunctionGenerator(const SchemaFunction* item)
+        explicit FunctionGenerator(const SchemaFunction* item)
             : _function(item) {
             KCHECK(_function != nullptr);
         }

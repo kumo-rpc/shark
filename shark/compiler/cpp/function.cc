@@ -111,8 +111,8 @@ void FunctionGenerator::generate_generic_declare(io::Printer& printer) {
     }
     std::string params;
     for (uint32_t i = 0; i < _function->parameter_size(); ++i) {
-        const SchemaTypeName* parameter = _function->parameter(i);
-        if (parameter == nullptr || parameter->name().empty()) {
+        const std::string& parameter = _function->parameter_name(i);
+        if (parameter.empty()) {
             shark::common::report_error(_function->full_name() + " type parameter is missing");
             return;
         }
@@ -120,7 +120,7 @@ void FunctionGenerator::generate_generic_declare(io::Printer& printer) {
             params.append(", ");
         }
         params.append("typename ");
-        params.append(parameter->name());
+        params.append(parameter);
     }
     std::map<std::string, std::string> vars;
     if (!build_signature(_function, vars)) {
