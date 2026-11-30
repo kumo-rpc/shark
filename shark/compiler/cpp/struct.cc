@@ -160,6 +160,95 @@ void emit_write_field(io::Printer& printer, const SchemaField* field, const std:
     printer.print(vars, "status = serializer->write_field(&$access$);\n");
 }
 
+void emit_read_field(io::Printer& printer, const SchemaField* field, const std::string& access) {
+    const SchemaType* type = unwrap_field_type(field == nullptr ? nullptr : field->type());
+    std::map<std::string, std::string> vars;
+    vars["access"] = escape_printer_text(access);
+    if (type != nullptr && (type_is_list(type) || type_is_set(type) || type_is_map(type))) {
+        vars["full_name"] = escape_printer_text(type->full_name());
+        if (type_is_list(type)) {
+            vars["proxy"] = "ListMessage";
+        } else if (type_is_set(type)) {
+            vars["proxy"] = "SetMessage";
+        } else {
+            vars["proxy"] = "MapMessage";
+        }
+        printer.print(vars,
+            "{\n"
+            "    const ::shark::TypeInfo* container_type = ::shark::generated_type_info(\"$full_name$\");\n"
+            "    ::shark::$proxy$<std::decay_t<decltype($access$)>> container_proxy(container_type, &$access$);\n"
+            "    return in->read_field(static_cast<::shark::Message*>(&container_proxy));\n"
+            "}\n");
+        return;
+    }
+    if (type != nullptr) {
+        if (const SchemaStruct* structured = type->as_struct()) {
+            if (!structured->is_type()) {
+                printer.print(vars, "return in->read_field(static_cast<::shark::Message*>(&$access$));\n");
+                return;
+            }
+        }
+        if (const SchemaEnum* enumeration = type->as_enum()) {
+            const char* cast = "int32_t";
+            switch (enumeration->underlying()) {
+                case EnumBase::UnderlyingType::INT8:
+                    cast = "int8_t";
+                    break;
+                case EnumBase::UnderlyingType::UINT8:
+                    cast = "uint8_t";
+                    break;
+                case EnumBase::UnderlyingType::INT16:
+                    cast = "int16_t";
+                    break;
+                case EnumBase::UnderlyingType::UINT16:
+                    cast = "uint16_t";
+                    break;
+                case EnumBase::UnderlyingType::UINT32:
+                    cast = "uint32_t";
+                    break;
+                case EnumBase::UnderlyingType::INT32:
+                case EnumBase::UnderlyingType::NONE:
+                    cast = "int32_t";
+                    break;
+            }
+            vars["cast"] = cast;
+            vars["type"] = escape_printer_text(field_type_name(field));
+            printer.print(vars,
+                "{\n"
+                "    $cast$ raw{};\n"
+                "    turbo::Status status = in->read_field(&raw);\n"
+                "    if (!status.ok()) {\n"
+                "        return status;\n"
+                "    }\n"
+                "    $access$ = static_cast<$type$>(raw);\n"
+                "    return turbo::ok_status();\n"
+                "}\n");
+            return;
+        }
+        switch (type->phy_type()) {
+            case PhysicalType::BOOL:
+            case PhysicalType::INT8:
+            case PhysicalType::UINT8:
+            case PhysicalType::INT16:
+            case PhysicalType::UINT16:
+            case PhysicalType::INT32:
+            case PhysicalType::UINT32:
+            case PhysicalType::INT64:
+            case PhysicalType::UINT64:
+            case PhysicalType::INT128:
+            case PhysicalType::UINT128:
+            case PhysicalType::FLOAT32:
+            case PhysicalType::FLOAT64:
+            case PhysicalType::STRING:
+                printer.print(vars, "return in->read_field(&$access$);\n");
+                return;
+            default:
+                break;
+        }
+    }
+    printer.print(vars, "return in->read_field(static_cast<::shark::Message*>(&$access$));\n");
+}
+
 std::string field_default(const SchemaField* field, const std::string& type) {
     const SchemaConstValue* value = field->default_value();
     if (value == nullptr || value->kind() == SchemaConstValue::Kind::NONE) {
@@ -565,14 +654,44 @@ void emit_message_field_access(io::Printer& printer, const SchemaStruct* item, b
     printer.print("return serializer->end_message();\n");
     printer.outdent();
     printer.print("}\n");
-    printer.print("turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {\n");
+    printer.print("turbo::Status deserialize(::shark::Deserializer* deserializer) override {\n");
     printer.indent();
     printer.print("if (deserializer == nullptr) {\n");
     printer.indent();
     printer.print("return turbo::ok_status();\n");
     printer.outdent();
     printer.print("}\n");
-    printer.print("return const_cast<::shark::Deserializer*>(deserializer)->read(this);\n");
+    printer.print("return deserializer->read(this);\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {\n");
+    printer.indent();
+    printer.print("if (in == nullptr) {\n");
+    printer.indent();
+    printer.print("return turbo::ok_status();\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("switch (id) {\n");
+    for (const SchemaField* field : fields) {
+        std::map<std::string, std::string> vars;
+        vars["id"] = std::to_string(field->id());
+        printer.print(vars, "case $id$:\n");
+        printer.indent();
+        if (as_union) {
+            vars["name"] = escape_printer_text(field->name());
+            vars["type"] = escape_printer_text(field_type_name(field));
+            printer.print(vars, "set_$name$($type${});\n");
+            emit_read_field(printer, field, "_data." + field->name());
+        } else {
+            emit_read_field(printer, field, field->name());
+        }
+        printer.outdent();
+    }
+    printer.print("default:\n");
+    printer.indent();
+    printer.print("return turbo::invalid_argument_error(\"deserialize_field id\");\n");
+    printer.outdent();
+    printer.print("}\n");
     printer.outdent();
     printer.print("}\n");
 }

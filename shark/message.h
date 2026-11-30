@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -36,8 +37,14 @@ namespace shark {
         virtual const TypeInfo* get_schema() const = 0;
 
         virtual turbo::Status serialize(Serializer* serializer) = 0;
-        virtual turbo::Status deserialize(const Deserializer* serializer) = 0;
+        virtual turbo::Status deserialize(Deserializer* deserializer) = 0;
 
+        // Typed field fill used by input-driven deserializers (containers need generated proxies).
+        virtual turbo::Status deserialize_field(uint16_t id, Deserializer* deserializer) {
+            (void)id;
+            (void)deserializer;
+            return turbo::unimplemented_error("deserialize_field");
+        }
 
         virtual void* mark(uint16_t id, bool flag) = 0;
         virtual void* mark(std::string_view name, bool flag) = 0;
@@ -56,6 +63,18 @@ namespace shark {
             std::variant<std::string, uint16_t> identify;
             std::string value;
         };
+
+        void add_unknown_field(Entity field) {
+            unknown_field.push_back(std::move(field));
+        }
+
+        void clear_unknown_fields() {
+            unknown_field.clear();
+        }
+
+        [[nodiscard]] const std::vector<Entity>& unknown_fields() const {
+            return unknown_field;
+        }
 
     protected:
         std::vector<Entity> unknown_field;

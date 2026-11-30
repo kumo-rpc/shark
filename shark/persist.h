@@ -19,12 +19,14 @@
 #include <turbo/status/status.h>
 
 #include <cstdint>
+#include <string>
 #include <string_view>
 #include <vector>
 
 namespace shark {
 
     class TypeInfo;
+
     class Serializer {
     public:
         virtual ~Serializer() = default;
@@ -56,7 +58,29 @@ namespace shark {
     class Deserializer {
     public:
         virtual ~Deserializer() = default;
-        virtual turbo::Status read(Message* msg);
+
+        virtual turbo::Status read(Message* msg) = 0;
+
+        virtual turbo::Status read_field(bool* value) = 0;
+        virtual turbo::Status read_field(int8_t* value) = 0;
+        virtual turbo::Status read_field(uint8_t* value) = 0;
+        virtual turbo::Status read_field(int16_t* value) = 0;
+        virtual turbo::Status read_field(uint16_t* value) = 0;
+        virtual turbo::Status read_field(int32_t* value) = 0;
+        virtual turbo::Status read_field(uint32_t* value) = 0;
+        virtual turbo::Status read_field(int64_t* value) = 0;
+        virtual turbo::Status read_field(uint64_t* value) = 0;
+        virtual turbo::Status read_field(__int128* value) = 0;
+        virtual turbo::Status read_field(unsigned __int128* value) = 0;
+        virtual turbo::Status read_field(float* value) = 0;
+        virtual turbo::Status read_field(double* value) = 0;
+        virtual turbo::Status read_field(std::string* value) = 0;
+        virtual turbo::Status read_field(Message* value) = 0;
+
+        [[nodiscard]] virtual bool current_is_array() const = 0;
+        [[nodiscard]] virtual std::size_t current_array_size() const = 0;
+        virtual turbo::Status push_array_element(std::size_t index) = 0;
+        virtual void pop_value() = 0;
     };
 
 }  // namespace shark

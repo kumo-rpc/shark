@@ -200,11 +200,28 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.TypeName>");
+                    ::shark::ListMessage<std::decay_t<decltype(arguments)>> container_proxy(container_type, &arguments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -311,11 +328,38 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                {
+                    uint8_t raw{};
+                    turbo::Status status = in->read_field(&raw);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    op = static_cast<ConstraintOp>(raw);
+                    return turbo::ok_status();
+                }
+            case 2:
+                return in->read_field(static_cast<::shark::Message*>(&function));
+            case 3:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.TypeConstraint>");
+                    ::shark::ListMessage<std::decay_t<decltype(operands)>> container_proxy(container_type, &operands);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         ConstraintOp op;
@@ -463,11 +507,34 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&is_parameter);
+            case 3:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.TypeName>");
+                    ::shark::ListMessage<std::decay_t<decltype(arguments)>> container_proxy(container_type, &arguments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 4:
+                return in->read_field(static_cast<::shark::Message*>(&constraint));
+            case 5:
+                return in->read_field(&resolved_type);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -585,11 +652,26 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&enum_type);
+            case 3:
+                return in->read_field(&enumerator);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -817,11 +899,58 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                {
+                    uint8_t raw{};
+                    turbo::Status status = in->read_field(&raw);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    kind = static_cast<ConstKind>(raw);
+                    return turbo::ok_status();
+                }
+            case 2:
+                return in->read_field(&bool_value);
+            case 3:
+                return in->read_field(&int_value);
+            case 4:
+                return in->read_field(&float_value);
+            case 5:
+                return in->read_field(&string_value);
+            case 6:
+                return in->read_field(static_cast<::shark::Message*>(&ident));
+            case 7:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.ConstValue>");
+                    ::shark::ListMessage<std::decay_t<decltype(elements)>> container_proxy(container_type, &elements);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 8:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.ConstMapEntry>");
+                    ::shark::ListMessage<std::decay_t<decltype(entries)>> container_proxy(container_type, &entries);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 9:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.ConstStructField>");
+                    ::shark::ListMessage<std::decay_t<decltype(fields)>> container_proxy(container_type, &fields);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         ConstKind kind;
@@ -941,11 +1070,24 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(static_cast<::shark::Message*>(&key));
+            case 2:
+                return in->read_field(static_cast<::shark::Message*>(&value));
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         ConstValue key;
@@ -1030,11 +1172,24 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&field);
+            case 2:
+                return in->read_field(static_cast<::shark::Message*>(&value));
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string field;
@@ -1213,11 +1368,38 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&classify);
+            case 2:
+                return in->read_field(&key);
+            case 3:
+                return in->read_field(static_cast<::shark::Message*>(&type_name));
+            case 4:
+                return in->read_field(static_cast<::shark::Message*>(&value));
+            case 5:
+                return in->read_field(&file_level);
+            case 6:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 7:
+                return in->read_field(&tailing_comment);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string classify;
@@ -1367,11 +1549,32 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&classify);
+            case 2:
+                return in->read_field(&package);
+            case 3:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 4:
+                return in->read_field(&tailing_comment);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string classify;
@@ -1528,11 +1731,38 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&classify);
+            case 2:
+                return in->read_field(&path);
+            case 3:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 4:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 5:
+                return in->read_field(&tailing_comment);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string classify;
@@ -1748,11 +1978,44 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                return in->read_field(&value);
+            case 5:
+                return in->read_field(&constexpr_field);
+            case 6:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 7:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 8:
+                return in->read_field(&tailing_comment);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -2023,11 +2286,68 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                return in->read_field(&is_class);
+            case 5:
+                {
+                    uint8_t raw{};
+                    turbo::Status status = in->read_field(&raw);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    underlying = static_cast<EnumUnderlying>(raw);
+                    return turbo::ok_status();
+                }
+            case 6:
+                {
+                    uint8_t raw{};
+                    turbo::Status status = in->read_field(&raw);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    phy_type = static_cast<PhysicalType>(raw);
+                    return turbo::ok_status();
+                }
+            case 7:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.EnumValue>");
+                    ::shark::ListMessage<std::decay_t<decltype(values)>> container_proxy(container_type, &values);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 8:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 9:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 10:
+                return in->read_field(&tailing_comment);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -2412,11 +2732,76 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                {
+                    uint8_t raw{};
+                    turbo::Status status = in->read_field(&raw);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    label = static_cast<FieldLabel>(raw);
+                    return turbo::ok_status();
+                }
+            case 5:
+                return in->read_field(&id);
+            case 6:
+                return in->read_field(&generic);
+            case 7:
+                return in->read_field(&static_const);
+            case 8:
+                return in->read_field(static_cast<::shark::Message*>(&type_ref));
+            case 9:
+                return in->read_field(&resolved_type);
+            case 10:
+                {
+                    uint8_t raw{};
+                    turbo::Status status = in->read_field(&raw);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    phy_type = static_cast<PhysicalType>(raw);
+                    return turbo::ok_status();
+                }
+            case 11:
+                return in->read_field(static_cast<::shark::Message*>(&default_value));
+            case 12:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 13:
+                return in->read_field(&tailing_comment);
+            case 14:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 15:
+                return in->read_field(&container);
+            case 16:
+                return in->read_field(&file);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -2669,11 +3054,50 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                {
+                    uint8_t raw{};
+                    turbo::Status status = in->read_field(&raw);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    phy_type = static_cast<PhysicalType>(raw);
+                    return turbo::ok_status();
+                }
+            case 5:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 6:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 7:
+                return in->read_field(&tailing_comment);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -2917,11 +3341,54 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                return in->read_field(&target);
+            case 5:
+                return in->read_field(&is_using);
+            case 6:
+                {
+                    uint8_t raw{};
+                    turbo::Status status = in->read_field(&raw);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    phy_type = static_cast<PhysicalType>(raw);
+                    return turbo::ok_status();
+                }
+            case 7:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 8:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 9:
+                return in->read_field(&tailing_comment);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -3259,11 +3726,66 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.GenericParam>");
+                    ::shark::ListMessage<std::decay_t<decltype(parameters)>> container_proxy(container_type, &parameters);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 5:
+                return in->read_field(static_cast<::shark::Message*>(&return_type));
+            case 6:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Field>");
+                    ::shark::ListMessage<std::decay_t<decltype(params)>> container_proxy(container_type, &params);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 7:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(args)>> container_proxy(container_type, &args);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 8:
+                return in->read_field(&ret_type);
+            case 9:
+                return in->read_field(&container);
+            case 10:
+                return in->read_field(&servlet);
+            case 11:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 12:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 13:
+                return in->read_field(&tailing_comment);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -3577,11 +4099,54 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                return in->read_field(&target);
+            case 5:
+                return in->read_field(&is_using);
+            case 6:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.GenericParam>");
+                    ::shark::ListMessage<std::decay_t<decltype(parameters)>> container_proxy(container_type, &parameters);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 7:
+                return in->read_field(static_cast<::shark::Message*>(&return_type));
+            case 8:
+                return in->read_field(&container);
+            case 9:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 10:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 11:
+                return in->read_field(&tailing_comment);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -3897,11 +4462,66 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(static_cast<::shark::Message*>(&name));
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.TypeName>");
+                    ::shark::ListMessage<std::decay_t<decltype(base_names)>> container_proxy(container_type, &base_names);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 5:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(bases)>> container_proxy(container_type, &bases);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 6:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Function>");
+                    ::shark::ListMessage<std::decay_t<decltype(method)>> container_proxy(container_type, &method);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 7:
+                return in->read_field(&container);
+            case 8:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 9:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 10:
+                return in->read_field(&tailing_comment);
+            case 11:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.GenericParam>");
+                    ::shark::ListMessage<std::decay_t<decltype(parameters)>> container_proxy(container_type, &parameters);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         TypeName name;
@@ -4165,11 +4785,46 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(static_cast<::shark::Message*>(&name));
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                return in->read_field(&target);
+            case 5:
+                return in->read_field(&is_using);
+            case 6:
+                return in->read_field(&container);
+            case 7:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 8:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 9:
+                return in->read_field(&tailing_comment);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         TypeName name;
@@ -4329,11 +4984,32 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&type);
+            case 3:
+                return in->read_field(static_cast<::shark::Message*>(&constraint));
+            case 4:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.GenericParam>");
+                    ::shark::ListMessage<std::decay_t<decltype(subs)>> container_proxy(container_type, &subs);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
@@ -4734,11 +5410,98 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(static_cast<::shark::Message*>(&name));
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                return in->read_field(&is_union);
+            case 5:
+                return in->read_field(&generic);
+            case 6:
+                {
+                    uint8_t raw{};
+                    turbo::Status status = in->read_field(&raw);
+                    if (!status.ok()) {
+                        return status;
+                    }
+                    phy_type = static_cast<PhysicalType>(raw);
+                    return turbo::ok_status();
+                }
+            case 7:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Field>");
+                    ::shark::ListMessage<std::decay_t<decltype(fields)>> container_proxy(container_type, &fields);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 8:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Struct>");
+                    ::shark::ListMessage<std::decay_t<decltype(nested_types)>> container_proxy(container_type, &nested_types);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 9:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Enum>");
+                    ::shark::ListMessage<std::decay_t<decltype(nested_enums)>> container_proxy(container_type, &nested_enums);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 10:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.TypeAlias>");
+                    ::shark::ListMessage<std::decay_t<decltype(aliases)>> container_proxy(container_type, &aliases);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 11:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.FunctionAlias>");
+                    ::shark::ListMessage<std::decay_t<decltype(function_aliases)>> container_proxy(container_type, &function_aliases);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 12:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.ServletAlias>");
+                    ::shark::ListMessage<std::decay_t<decltype(servlet_aliases)>> container_proxy(container_type, &servlet_aliases);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 13:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 14:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 15:
+                return in->read_field(&tailing_comment);
+            case 16:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.GenericParam>");
+                    ::shark::ListMessage<std::decay_t<decltype(parameters)>> container_proxy(container_type, &parameters);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 17:
+                return in->read_field(&is_type);
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         TypeName name;
@@ -5270,11 +6033,108 @@ namespace shark::schema{
             }
             return serializer->end_message();
         }
-        turbo::Status deserialize(const ::shark::Deserializer* deserializer) override {
+        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
             if (deserializer == nullptr) {
                 return turbo::ok_status();
             }
-            return const_cast<::shark::Deserializer*>(deserializer)->read(this);
+            return deserializer->read(this);
+        }
+        turbo::Status deserialize_field(uint16_t id, ::shark::Deserializer* in) override {
+            if (in == nullptr) {
+                return turbo::ok_status();
+            }
+            switch (id) {
+            case 1:
+                return in->read_field(&name);
+            case 2:
+                return in->read_field(&full_name);
+            case 3:
+                return in->read_field(&full_name_without_package);
+            case 4:
+                return in->read_field(&path);
+            case 5:
+                return in->read_field(&absolute_path);
+            case 6:
+                return in->read_field(&package);
+            case 7:
+                return in->read_field(&edition);
+            case 8:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Package>");
+                    ::shark::ListMessage<std::decay_t<decltype(packages)>> container_proxy(container_type, &packages);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 9:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Import>");
+                    ::shark::ListMessage<std::decay_t<decltype(imports)>> container_proxy(container_type, &imports);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 10:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 11:
+                return in->read_field(&tailing_comment);
+            case 12:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
+                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 13:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Enum>");
+                    ::shark::ListMessage<std::decay_t<decltype(enums)>> container_proxy(container_type, &enums);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 14:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Struct>");
+                    ::shark::ListMessage<std::decay_t<decltype(structs)>> container_proxy(container_type, &structs);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 15:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Primitive>");
+                    ::shark::ListMessage<std::decay_t<decltype(primitives)>> container_proxy(container_type, &primitives);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 16:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Servlet>");
+                    ::shark::ListMessage<std::decay_t<decltype(servlets)>> container_proxy(container_type, &servlets);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 17:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Function>");
+                    ::shark::ListMessage<std::decay_t<decltype(functions)>> container_proxy(container_type, &functions);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 18:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Field>");
+                    ::shark::ListMessage<std::decay_t<decltype(constexprs)>> container_proxy(container_type, &constexprs);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 19:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.TypeAlias>");
+                    ::shark::ListMessage<std::decay_t<decltype(aliases)>> container_proxy(container_type, &aliases);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            case 20:
+                {
+                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
+                    ::shark::ListMessage<std::decay_t<decltype(dependencies)>> container_proxy(container_type, &dependencies);
+                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
+                }
+            default:
+                return turbo::invalid_argument_error("deserialize_field id");
+            }
         }
         /// @1
         std::string name;
