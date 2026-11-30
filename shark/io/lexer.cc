@@ -13,7 +13,7 @@
 // limitations under the License.
 //
 
-#include <shark/parser/lexer.h>
+#include <shark/io/lexer.h>
 #include <array>
 #include <turbo/strings/ascii.h>
 #include <turbo/strings/find_symbols.h>

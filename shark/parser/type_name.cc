@@ -14,7 +14,7 @@
 //
 
 #include <shark/parser/type_name.h>
-#include <shark/parser/lexer.h>
+#include <shark/io/lexer.h>
 #include <shark/parser/node.h>
 
 #include <string>

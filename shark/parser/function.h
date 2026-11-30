@@ -19,7 +19,7 @@
 #include <shark/parser/comment.h>
 #include <shark/parser/enum_value.h>
 #include <shark/parser/annotation.h>
-#include <shark/parser/lexer.h>
+#include <shark/io/lexer.h>
 #include <shark/parser/type_name.h>
 #include <string>
 #include <string_view>

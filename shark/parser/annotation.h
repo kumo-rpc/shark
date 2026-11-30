@@ -18,7 +18,7 @@
 
 #include <shark/parser/comment.h>
 #include <shark/parser/const_value.h>
-#include <shark/parser/lexer.h>
+#include <shark/io/lexer.h>
 #include <shark/parser/type_name.h>
 #include <string>
 #include <string_view>

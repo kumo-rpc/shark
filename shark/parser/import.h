@@ -18,7 +18,7 @@
 
 #include <shark/parser/annotation.h>
 #include <shark/parser/comment.h>
-#include <shark/parser/lexer.h>
+#include <shark/io/lexer.h>
 #include <string>
 #include <vector>
 #include <optional>

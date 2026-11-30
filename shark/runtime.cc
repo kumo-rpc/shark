@@ -14,6 +14,7 @@
 //
 
 #include <shark/runtime.h>
+#include <shark/value.h>
 
 namespace shark {
 

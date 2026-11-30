@@ -16,7 +16,7 @@
 #pragma once
 
 #include <shark/parser/node.h>
-#include <shark/parser/lexer.h>
+#include <shark/io/lexer.h>
 #include <string>
 #include <vector>
 #include <optional>

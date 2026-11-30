@@ -22,7 +22,7 @@
 #include <shark/parser/import.h>
 #include <shark/parser/annotation.h>
 #include <shark/parser/node.h>
-#include <shark/parser/lexer.h>
+#include <shark/io/lexer.h>
 #include <string>
 #include <vector>
 #include <optional>

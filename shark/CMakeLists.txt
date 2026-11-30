@@ -34,7 +34,7 @@ kmcmake_cc_library(
         SOURCES
         common/filepath.cc
         common/clog.cc
-        parser/lexer.cc
+        io/lexer.cc
         parser/parser.cc
         parser/comment.cc
         parser/edition.cc

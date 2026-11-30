@@ -16,7 +16,7 @@
 #pragma once
 
 #include <shark/parser/fwd.h>
-#include <shark/parser/lexer.h>
+#include <shark/io/lexer.h>
 #include <shark/parser/node.h>
 
 #include <cstdint>

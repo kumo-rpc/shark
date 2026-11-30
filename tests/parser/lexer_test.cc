@@ -13,7 +13,7 @@
 // limitations under the License.
 //
 
-#include <shark/parser/lexer.h>
+#include <shark/io/lexer.h>
 
 #include <string_view>
 #include <utility>
