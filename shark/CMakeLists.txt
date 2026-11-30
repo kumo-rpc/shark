@@ -78,6 +78,9 @@ kmcmake_cc_library(
         compiler/cpp/file.cc
         compiler/cpp/constexpr.cc
         compiler/cpp/keyword.cc
+        schema/schema.sk.cc
+        schema/std.sk.cc
+        schema/types.sk.cc
         CXXOPTS
         ${KMCMAKE_CXX_OPTIONS}
         LINKS
@@ -114,6 +117,9 @@ kmcmake_cc_library(
         schema/pass_check.cc
         schema/uri.cc
         schema/annotation.cc
+        schema/schema.sk.cc
+        schema/std.sk.cc
+        schema/types.sk.cc
         io/printer.cc
         io/zero_copy_stream.cc
         io/memory_zero_copy_stream.cc

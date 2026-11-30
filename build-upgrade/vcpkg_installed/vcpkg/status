@@ -1,0 +1,50 @@
+Package: vcpkg-cmake-config
+Version: 2026-07-21
+Architecture: arm64-osx
+Multi-Arch: same
+Abi: 229369a6de1a22bae9f7833b0579b4f358bed3fd616b09e2cb79e4caed4bbec2
+Status: install ok installed
+
+Package: vcpkg-cmake
+Version: 2025-08-07
+Architecture: arm64-osx
+Multi-Arch: same
+Abi: efeba1f4663d5a503f29ac43d5d65859178b942a6dbea62dec05270904dfef93
+Status: install ok installed
+
+Package: turbo
+Version: 0.8.0
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: arm64-osx
+Multi-Arch: same
+Abi: 42e779e931b274ebea6e0af24f251c4f101d69cb1cec2d612eab4857a8f97871
+Description: Turbo kumo search fundamental cpp library.
+Status: install ok installed
+
+Package: fermat
+Version: 0.6.3
+Depends: turbo, vcpkg-cmake, vcpkg-cmake-config
+Architecture: arm64-osx
+Multi-Arch: same
+Abi: 538894ef1fbdb43e67bf0a2d80fd36f6fca71f27cafb9ab73cbf27b97dda1dd5
+Description: C++ containers for in-process lookup and small collections: Swiss-table hashes, sorted vectors, b-trees, HAT-trie, ART, and Roaring bitmaps.
+Status: install ok installed
+
+Package: gtest
+Version: 1.18.0
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: arm64-osx
+Multi-Arch: same
+Abi: 342657cb1b4a040acf59329b78f5cdbc05edc490aab3c6d66a0e07438c9e1f78
+Description: Google Testing and Mocking Framework
+Status: install ok installed
+
+Package: qtest
+Version: 0.6.0
+Depends: gtest, vcpkg-cmake, vcpkg-cmake-config
+Architecture: arm64-osx
+Multi-Arch: same
+Abi: 7fba40ba107562fc2fc5fd5441c59d80992580559428936470ae31375286091d
+Description: Markdown-driven C++ test framework on GTest.
+Status: install ok installed
+

@@ -1,0 +1,19 @@
+{
+  "packages": [
+{
+  "SPDXID" : "SPDXRef-resource-0",
+  "checksums" : 
+  [
+    {
+      "algorithm" : "SHA512",
+      "checksumValue" : "ddcc5e33620cafd39fb09ac2d341354925694ce40e0e286a37fa6ce5a14a98383c346151348880a9f9fe40686357a76c8ba42df9abd9726b7cc0e928ee72433d"
+    }
+  ],
+  "copyrightText" : "NOASSERTION",
+  "downloadLocation" : "git+https://github.com/koomx/fermat@v0.6.3",
+  "licenseConcluded" : "NOASSERTION",
+  "licenseDeclared" : "NOASSERTION",
+  "name" : "koomx/fermat"
+}
+  ]
+}

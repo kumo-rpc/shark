@@ -1,0 +1,17 @@
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/CMakeFiles/edit_cache.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/CMakeFiles/rebuild_cache.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/CMakeFiles/list_install_components.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/CMakeFiles/install.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/CMakeFiles/install/local.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/CMakeFiles/install/strip.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/shark-parser_OBJECT.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/shark-parser_static.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/sharkc.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/shark_OBJECT.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/shark_static.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/edit_cache.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/rebuild_cache.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/list_install_components.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/install.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/install/local.dir
+/Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/CMakeFiles/install/strip.dir

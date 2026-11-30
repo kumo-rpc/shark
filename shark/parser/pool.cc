@@ -154,6 +154,9 @@ namespace shark::parser {
                     shark::common::report_error("import `" + std::string(path) + "` from `" + node->path + "` forms a cycle");
                     return false;
                 }
+                if (_builtin_files.find(node) != _builtin_files.end()) {
+                    _builtin_files.insert(existing);
+                }
                 continue;
             }
 

@@ -1,0 +1,51 @@
+Fetching registry information from https://github.com/koomx/kumo-vcpkg.git (HEAD)...
+Detecting compiler hash for triplet arm64-osx...
+Compiler found: /usr/bin/c++
+The following packages will be built and installed:
+    fermat:arm64-osx@0.6.3 -- git+https://github.com/koomx/kumo-vcpkg.git@11dd2bf0d1024c5bd01c2ccc5080d9fa0775dac7
+  * gtest:arm64-osx@1.18.0 -- git+https://github.com/koomx/kumo-vcpkg.git@17742fd5386949217cc8d3c0c562f25282e7fa0e
+    qtest:arm64-osx@0.6.0 -- git+https://github.com/koomx/kumo-vcpkg.git@edb76c845417999475626a2e890bbfed9990f4ca
+    turbo:arm64-osx@0.8.0 -- git+https://github.com/koomx/kumo-vcpkg.git@1aa5c294169ea86d5330ffcc540df3e2252df4c0
+  * vcpkg-cmake:arm64-osx@2025-08-07 -- git+https://github.com/koomx/kumo-vcpkg.git@16b9390dfeaca6df7288ba3f827e40e48e5fc942
+  * vcpkg-cmake-config:arm64-osx@2026-07-21 -- git+https://github.com/koomx/kumo-vcpkg.git@51befcb03097f8d19c1c59f9ec3625e69d85322a
+Additional packages (*) will be modified to complete this operation.
+Restored 6 package(s) from /Users/cyclone/.cache/vcpkg/archives in 409 ms. Use --debug to see more details.
+Installing 1/6 vcpkg-cmake-config:arm64-osx@2026-07-21...
+vcpkg-cmake-config:arm64-osx@2026-07-21 package ABI: 229369a6de1a22bae9f7833b0579b4f358bed3fd616b09e2cb79e4caed4bbec2
+Elapsed time to handle vcpkg-cmake-config:arm64-osx: 1.52 ms
+Installing 2/6 vcpkg-cmake:arm64-osx@2025-08-07...
+vcpkg-cmake:arm64-osx@2025-08-07 package ABI: efeba1f4663d5a503f29ac43d5d65859178b942a6dbea62dec05270904dfef93
+Elapsed time to handle vcpkg-cmake:arm64-osx: 2.14 ms
+Installing 3/6 turbo:arm64-osx@0.8.0...
+turbo:arm64-osx@0.8.0 package ABI: 42e779e931b274ebea6e0af24f251c4f101d69cb1cec2d612eab4857a8f97871
+Elapsed time to handle turbo:arm64-osx: 96.2 ms
+Installing 4/6 fermat:arm64-osx@0.6.3...
+fermat:arm64-osx@0.6.3 package ABI: 538894ef1fbdb43e67bf0a2d80fd36f6fca71f27cafb9ab73cbf27b97dda1dd5
+Elapsed time to handle fermat:arm64-osx: 19.1 ms
+Installing 5/6 gtest:arm64-osx@1.18.0...
+gtest:arm64-osx@1.18.0 package ABI: 342657cb1b4a040acf59329b78f5cdbc05edc490aab3c6d66a0e07438c9e1f78
+Elapsed time to handle gtest:arm64-osx: 17.1 ms
+Installing 6/6 qtest:arm64-osx@0.6.0...
+qtest:arm64-osx@0.6.0 package ABI: 7fba40ba107562fc2fc5fd5441c59d80992580559428936470ae31375286091d
+Elapsed time to handle qtest:arm64-osx: 9.63 ms
+Installed contents are licensed to you by owners. Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Packages installed in this vcpkg installation declare the following licenses:
+Apache-2.0
+BSD-3-Clause
+MIT
+turbo provides CMake targets:
+
+    find_package(turbo CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE turbo::turbo_static)
+
+fermat provides CMake targets:
+
+    find_package(fermat CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fermat::fermat_static)
+
+qtest provides CMake targets:
+
+    find_package(qtest CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE qtest::qtest_static)
+
+All requested installations completed successfully in: 148 ms

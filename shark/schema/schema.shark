@@ -1,0 +1,311 @@
+// Copyright (C) 2026 Kumo inc. and its affiliates. All Rights Reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
+edition = "sk2026";
+
+package "shark.schema";
+
+/// Value snapshot of one parsed file. Pointers in the pool become names or nested values.
+
+enum class FieldLabel : uint8 {
+    REQUIRED = 0;
+    OPTIONAL = 1;
+    CONSTEXPR = 2;
+}
+
+enum class PhysicalType : uint8 {
+    VOID = 0;
+    BOOL = 1;
+    INT8 = 2;
+    UINT8 = 3;
+    INT16 = 4;
+    UINT16 = 5;
+    INT32 = 6;
+    UINT32 = 7;
+    INT64 = 8;
+    UINT64 = 9;
+    INT128 = 10;
+    UINT128 = 11;
+    FLOAT32 = 12;
+    FLOAT64 = 13;
+    STRING = 14;
+    STRUCT = 15;
+    LIST = 16;
+    SET = 17;
+    MAP = 18;
+    OPTIONAL = 19;
+}
+
+enum class EnumUnderlying : uint8 {
+    NONE = 0;
+    INT8 = 1;
+    UINT8 = 2;
+    INT16 = 3;
+    UINT16 = 4;
+    INT32 = 5;
+    UINT32 = 6;
+}
+
+enum class ConstraintOp : uint8 {
+    CALL = 0;
+    NOT = 1;
+    AND = 2;
+    OR = 3;
+}
+
+enum class ConstKind : uint8 {
+    NONE = 0;
+    BOOL = 1;
+    INT64 = 2;
+    FLOAT64 = 3;
+    STRING = 4;
+    IDENT = 5;
+    LIST = 6;
+    MAP = 7;
+    STRUCT = 8;
+}
+
+struct TypeName {
+    required string name @ 1;
+    required bool is_parameter @ 2;
+    optional list<TypeName> arguments @ 3;
+    optional TypeConstraint constraint @ 4;
+    optional string resolved_type @ 5;
+}
+
+struct ConstraintFunction {
+    required string name @ 1;
+    optional list<TypeName> arguments @ 2;
+}
+
+struct TypeConstraint {
+    required ConstraintOp op @ 1;
+    optional ConstraintFunction function @ 2;
+    optional list<TypeConstraint> operands @ 3;
+}
+
+struct ConstIdent {
+    required string name @ 1;
+    optional string enum_type @ 2;
+    optional string enumerator @ 3;
+}
+
+struct ConstMapEntry {
+    optional ConstValue key @ 1;
+    optional ConstValue value @ 2;
+}
+
+struct ConstStructField {
+    required string field @ 1;
+    optional ConstValue value @ 2;
+}
+
+struct ConstValue {
+    required ConstKind kind @ 1;
+    optional bool bool_value @ 2;
+    optional int64 int_value @ 3;
+    optional float64 float_value @ 4;
+    optional string string_value @ 5;
+    optional ConstIdent ident @ 6;
+    optional list<ConstValue> elements @ 7;
+    optional list<ConstMapEntry> entries @ 8;
+    optional list<ConstStructField> fields @ 9;
+}
+
+struct Annotation {
+    optional string classify @ 1;
+    required string key @ 2;
+    optional TypeName type_name @ 3;
+    optional ConstValue value @ 4;
+    required bool file_level @ 5;
+    optional list<string> leading_comments @ 6;
+    optional string tailing_comment @ 7;
+}
+
+struct Package {
+    optional string classify @ 1;
+    required string package @ 2;
+    optional list<string> leading_comments @ 3;
+    optional string tailing_comment @ 4;
+}
+
+struct Import {
+    optional string classify @ 1;
+    required string path @ 2;
+    optional list<Annotation> annotations @ 3;
+    optional list<string> leading_comments @ 4;
+    optional string tailing_comment @ 5;
+}
+
+struct EnumValue {
+    required string name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    required int64 value @ 4;
+    optional string constexpr_field @ 5;
+    optional list<Annotation> annotations @ 6;
+    optional list<string> leading_comments @ 7;
+    optional string tailing_comment @ 8;
+}
+
+struct Enum {
+    required string name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    required bool is_class @ 4;
+    required EnumUnderlying underlying @ 5;
+    required PhysicalType phy_type @ 6;
+    optional list<EnumValue> values @ 7;
+    optional list<Annotation> annotations @ 8;
+    optional list<string> leading_comments @ 9;
+    optional string tailing_comment @ 10;
+}
+
+struct Field {
+    required string name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    required FieldLabel label @ 4;
+    required uint16 id @ 5;
+    required bool generic @ 6;
+    required bool static_const @ 7;
+    required TypeName type_ref @ 8;
+    optional string resolved_type @ 9;
+    optional PhysicalType phy_type @ 10;
+    optional ConstValue default_value @ 11;
+    optional list<string> leading_comments @ 12;
+    optional string tailing_comment @ 13;
+    optional list<Annotation> annotations @ 14;
+    optional string container @ 15;
+    optional string file @ 16;
+}
+
+struct Primitive {
+    required string name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    required PhysicalType phy_type @ 4;
+    optional list<Annotation> annotations @ 5;
+    optional list<string> leading_comments @ 6;
+    optional string tailing_comment @ 7;
+}
+
+struct TypeAlias {
+    required string name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    required string target @ 4;
+    required bool is_using @ 5;
+    required PhysicalType phy_type @ 6;
+    optional list<Annotation> annotations @ 7;
+    optional list<string> leading_comments @ 8;
+    optional string tailing_comment @ 9;
+}
+
+struct Function {
+    required string name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    optional list<TypeName> parameters @ 4;
+    required TypeName return_type @ 5;
+    optional list<Field> params @ 6;
+    optional list<string> args @ 7;
+    optional string ret_type @ 8;
+    optional string container @ 9;
+    optional string servlet @ 10;
+    optional list<Annotation> annotations @ 11;
+    optional list<string> leading_comments @ 12;
+    optional string tailing_comment @ 13;
+}
+
+struct FunctionAlias {
+    required string name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    required string target @ 4;
+    required bool is_using @ 5;
+    optional list<TypeName> parameters @ 6;
+    required TypeName return_type @ 7;
+    optional string container @ 8;
+    optional list<Annotation> annotations @ 9;
+    optional list<string> leading_comments @ 10;
+    optional string tailing_comment @ 11;
+}
+
+struct Servlet {
+    required TypeName name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    optional list<TypeName> base_names @ 4;
+    optional list<string> bases @ 5;
+    optional list<Function> method @ 6;
+    optional string container @ 7;
+    optional list<Annotation> annotations @ 8;
+    optional list<string> leading_comments @ 9;
+    optional string tailing_comment @ 10;
+}
+
+struct ServletAlias {
+    required TypeName name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    required string target @ 4;
+    required bool is_using @ 5;
+    optional string container @ 6;
+    optional list<Annotation> annotations @ 7;
+    optional list<string> leading_comments @ 8;
+    optional string tailing_comment @ 9;
+}
+
+struct Struct {
+    required TypeName name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    required bool is_union @ 4;
+    required bool generic @ 5;
+    required PhysicalType phy_type @ 6;
+    optional list<Field> fields @ 7;
+    optional list<Struct> nested_types @ 8;
+    optional list<Enum> nested_enums @ 9;
+    optional list<TypeAlias> aliases @ 10;
+    optional list<FunctionAlias> function_aliases @ 11;
+    optional list<ServletAlias> servlet_aliases @ 12;
+    optional list<Annotation> annotations @ 13;
+    optional list<string> leading_comments @ 14;
+    optional string tailing_comment @ 15;
+}
+
+struct File {
+    required string name @ 1;
+    required string full_name @ 2;
+    required string full_name_without_package @ 3;
+    required string path @ 4;
+    required string absolute_path @ 5;
+    required string package @ 6;
+    optional string edition @ 7;
+    optional list<Package> packages @ 8;
+    optional list<Import> imports @ 9;
+    optional list<string> leading_comments @ 10;
+    optional string tailing_comment @ 11;
+    optional list<Annotation> annotations @ 12;
+    optional list<Enum> enums @ 13;
+    optional list<Struct> structs @ 14;
+    optional list<Primitive> primitives @ 15;
+    optional list<Servlet> servlets @ 16;
+    optional list<Function> functions @ 17;
+    optional list<Field> constexprs @ 18;
+    optional list<TypeAlias> aliases @ 19;
+    optional list<string> dependencies @ 20;
+}

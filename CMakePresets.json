@@ -105,6 +105,11 @@
       "inherits": ["gen-ninja", "deps-vcpkg", "feat-lib"]
     },
     {
+      "name": "vcpkg-upgrade",
+      "inherits": ["gen-ninja", "deps-vcpkg", "feat-lib"],
+      "binaryDir": "${sourceDir}/build-upgrade"
+    },
+    {
       "name": "vcpkg-test",
       "inherits": ["gen-ninja", "deps-vcpkg", "feat-test"]
     },
