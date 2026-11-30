@@ -762,6 +762,8 @@ namespace shark::parser {
                     copied->annotations_.push_back(copy_annotation(annotation));
                 }
                 copy_type(copied->name_, node->declared_name);
+                copy_parameters(copied->parameters_, node->declared_name.arguments, node->full_name);
+                copied->name_.arguments_.clear();
                 copied->base_names_.resize(node->base_names.size());
                 for (std::size_t i = 0; i < node->base_names.size(); ++i) {
                     copy_type(copied->base_names_[i], node->base_names[i]);

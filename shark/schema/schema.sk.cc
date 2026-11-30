@@ -7107,6 +7107,55 @@ namespace shark {
                 shark_schema_value_1.mark_file();
                 shark_schema_value_0.fields.push_back(std::move(shark_schema_value_1));
             }
+            {
+                ::shark::schema::Field shark_schema_value_1;
+                shark_schema_value_1.name = "parameters";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.full_name = "shark.schema.Servlet.parameters";
+                shark_schema_value_1.mark_full_name();
+                shark_schema_value_1.full_name_without_package = "Servlet.parameters";
+                shark_schema_value_1.mark_full_name_without_package();
+                shark_schema_value_1.label = ::shark::schema::FieldLabel::OPTIONAL;
+                shark_schema_value_1.mark_label();
+                shark_schema_value_1.id = 11;
+                shark_schema_value_1.mark_id();
+                shark_schema_value_1.generic = true;
+                shark_schema_value_1.mark_generic();
+                shark_schema_value_1.static_const = false;
+                shark_schema_value_1.mark_static_const();
+                shark_schema_value_1.type_ref.name = "list";
+                shark_schema_value_1.type_ref.mark_name();
+                shark_schema_value_1.type_ref.is_parameter = false;
+                shark_schema_value_1.type_ref.mark_is_parameter();
+                {
+                    ::shark::schema::TypeName shark_schema_value_2;
+                    shark_schema_value_2.name = "GenericParam";
+                    shark_schema_value_2.mark_name();
+                    shark_schema_value_2.is_parameter = false;
+                    shark_schema_value_2.mark_is_parameter();
+                    shark_schema_value_2.mark_arguments();
+                    shark_schema_value_2.resolved_type = "shark.schema.GenericParam";
+                    shark_schema_value_2.mark_resolved_type();
+                    shark_schema_value_1.type_ref.arguments.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.type_ref.mark_arguments();
+                shark_schema_value_1.type_ref.resolved_type = "shark.__builtin.list<shark.schema.GenericParam>";
+                shark_schema_value_1.type_ref.mark_resolved_type();
+                shark_schema_value_1.mark_type_ref();
+                shark_schema_value_1.resolved_type = "shark.__builtin.list<shark.schema.GenericParam>";
+                shark_schema_value_1.mark_resolved_type();
+                shark_schema_value_1.phy_type = ::shark::schema::PhysicalType::LIST;
+                shark_schema_value_1.mark_phy_type();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_1.mark_annotations();
+                shark_schema_value_1.container = "shark.schema.Servlet";
+                shark_schema_value_1.mark_container();
+                shark_schema_value_1.file = "shark/schema/schema.shark";
+                shark_schema_value_1.mark_file();
+                shark_schema_value_0.fields.push_back(std::move(shark_schema_value_1));
+            }
             shark_schema_value_0.mark_fields();
             shark_schema_value_0.mark_nested_types();
             shark_schema_value_0.mark_nested_enums();
@@ -9427,7 +9476,12 @@ namespace shark {
     }
     class FileBase;
     FileBase* load_generated_file(const ::shark::schema::File* file);
-    FileBase* shark_schema_load_shark_schema_std_shark_shark();
+    FileBase* shark_schema_load_shark_schema_schema_shark_shark_schema();
+    extern const FileTable shark_schema_table_shark_schema_std_shark_shark;
+    static const FileTable* const shark_schema_deps_shark_schema_schema_shark_shark_schema[] = {
+        &shark_schema_table_shark_schema_std_shark_shark
+    };
+    const FileTable shark_schema_table_shark_schema_schema_shark_shark_schema = {shark_schema_deps_shark_schema_schema_shark_shark_schema, 1, shark_schema_load_shark_schema_schema_shark_shark_schema};
     FileBase* shark_schema_load_shark_schema_schema_shark_shark_schema() {
         static FileBase* loaded = nullptr;
         static bool once = false;
@@ -9435,8 +9489,11 @@ namespace shark {
             return loaded;
         }
         once = true;
-        shark_schema_load_shark_schema_std_shark_shark();
+        for (int i = 0; i < shark_schema_table_shark_schema_schema_shark_shark_schema.dep_count; ++i) {
+            shark_schema_table_shark_schema_schema_shark_shark_schema.deps[i]->load();
+        }
         loaded = load_generated_file(&shark_schema_shark_schema_schema_shark_shark_schema);
         return loaded;
     }
+    static const bool shark_schema_init_shark_schema_schema_shark_shark_schema = (shark_schema_load_shark_schema_schema_shark_shark_schema(), true);
 }  // namespace shark

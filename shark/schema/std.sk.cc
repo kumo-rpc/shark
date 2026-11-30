@@ -95,7 +95,12 @@ namespace shark {
     }
     class FileBase;
     FileBase* load_generated_file(const ::shark::schema::File* file);
-    FileBase* shark_schema_load_shark_schema_types_shark_shark___builtin();
+    FileBase* shark_schema_load_shark_schema_std_shark_shark();
+    extern const FileTable shark_schema_table_shark_schema_types_shark_shark___builtin;
+    static const FileTable* const shark_schema_deps_shark_schema_std_shark_shark[] = {
+        &shark_schema_table_shark_schema_types_shark_shark___builtin
+    };
+    const FileTable shark_schema_table_shark_schema_std_shark_shark = {shark_schema_deps_shark_schema_std_shark_shark, 1, shark_schema_load_shark_schema_std_shark_shark};
     FileBase* shark_schema_load_shark_schema_std_shark_shark() {
         static FileBase* loaded = nullptr;
         static bool once = false;
@@ -103,8 +108,11 @@ namespace shark {
             return loaded;
         }
         once = true;
-        shark_schema_load_shark_schema_types_shark_shark___builtin();
+        for (int i = 0; i < shark_schema_table_shark_schema_std_shark_shark.dep_count; ++i) {
+            shark_schema_table_shark_schema_std_shark_shark.deps[i]->load();
+        }
         loaded = load_generated_file(&shark_schema_shark_schema_std_shark_shark);
         return loaded;
     }
+    static const bool shark_schema_init_shark_schema_std_shark_shark = (shark_schema_load_shark_schema_std_shark_shark(), true);
 }  // namespace shark

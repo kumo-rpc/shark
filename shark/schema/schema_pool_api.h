@@ -500,6 +500,8 @@ namespace shark {
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const std::string& full_name_without_package() const { return full_name_without_package_; }
         [[nodiscard]] const SchemaTypeName* type_name() const { return SchemaTypeName::from(&name_); }
+        [[nodiscard]] uint32_t parameter_size() const { return static_cast<uint32_t>(parameters_.size()); }
+        [[nodiscard]] const std::string& parameter_name(uint32_t index) const { return parameters_[index].name_; }
         [[nodiscard]] uint32_t leading_comment_size() const { return static_cast<uint32_t>(leading_comment_.size()); }
         [[nodiscard]] const SchemaComment* leading_comment(uint32_t index) const {
             return SchemaComment::from(leading_comment_[index]);

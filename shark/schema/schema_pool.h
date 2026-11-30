@@ -364,19 +364,14 @@ namespace shark {
     private:
     };
 
-    class ServletBase : public SymbolBase {
+    class ServletBase : public TypeInfo {
         friend class SchemaPoolBase;
     public:
         TypeName                          name_;
-        std::string                       full_name_;
-        std::string                       full_name_without_package_;
-        std::vector<CommentBase*>         leading_comment_;
-        CommentBase                      *tailing_comment_{nullptr};
-        std::vector<AnnotationBase*>     annotations_;
+        std::vector<GenericParam>         parameters_;
         std::vector<TypeName>             base_names_;
         std::vector<const ServletBase*>   bases_;
         std::vector<FunctionBase*>        method_;
-        const StructBase                 *container_{nullptr};
 
     protected:
         ServletBase() = default;

@@ -612,6 +612,13 @@ namespace shark {
             out->tailing_comment = comment_text(tailing_comment_);
             out->mark_tailing_comment();
         }
+        if (!parameters_.empty()) {
+            out->parameters.resize(parameters_.size());
+            for (size_t i = 0; i < parameters_.size(); ++i) {
+                export_generic_param(parameters_[i], &out->parameters[i]);
+            }
+            out->mark_parameters();
+        }
     }
 
     void SchemaServletAlias::export_to(::shark::schema::ServletAlias* out) const {

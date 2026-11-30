@@ -226,8 +226,22 @@ namespace shark::compiler::cpp {
                 line("}");
                 line("class FileBase;");
                 line("FileBase* load_generated_file(const ::shark::schema::File* file);");
-                for (const std::string& dependency : dependencies) {
-                    line("FileBase* shark_schema_load_" + dependency + "();");
+                line("FileBase* shark_schema_load_" + symbol + "();");
+                if (dependencies.empty()) {
+                    line("const FileTable shark_schema_table_" + symbol + " = {nullptr, 0, shark_schema_load_" + symbol + "};");
+                } else {
+                    for (const std::string& dependency : dependencies) {
+                        line("extern const FileTable shark_schema_table_" + dependency + ";");
+                    }
+                    line("static const FileTable* const shark_schema_deps_" + symbol + "[] = {");
+                    indent();
+                    for (std::size_t i = 0; i < dependencies.size(); ++i) {
+                        const char* comma = i + 1 == dependencies.size() ? "" : ",";
+                        line("&shark_schema_table_" + dependencies[i] + comma);
+                    }
+                    outdent();
+                    line("};");
+                    line("const FileTable shark_schema_table_" + symbol + " = {shark_schema_deps_" + symbol + ", " + std::to_string(dependencies.size()) + ", shark_schema_load_" + symbol + "};");
                 }
                 line("FileBase* shark_schema_load_" + symbol + "() {");
                 indent();
@@ -239,13 +253,16 @@ namespace shark::compiler::cpp {
                 outdent();
                 line("}");
                 line("once = true;");
-                for (const std::string& dependency : dependencies) {
-                    line("shark_schema_load_" + dependency + "();");
-                }
+                line("for (int i = 0; i < shark_schema_table_" + symbol + ".dep_count; ++i) {");
+                indent();
+                line("shark_schema_table_" + symbol + ".deps[i]->load();");
+                outdent();
+                line("}");
                 line("loaded = load_generated_file(&" + variable + ");");
                 line("return loaded;");
                 outdent();
                 line("}");
+                line("static const bool shark_schema_init_" + symbol + " = (shark_schema_load_" + symbol + "(), true);");
                 outdent();
                 line("}  // namespace shark");
             }
@@ -806,6 +823,11 @@ namespace shark::compiler::cpp {
             }
             if (value.has_tailing_comment()) {
                 assign_string(expr, "tailing_comment", value.tailing_comment);
+            }
+            if (value.has_parameters()) {
+                emit_vec(expr, "parameters", "::shark::schema::GenericParam", value.parameters, [this](const std::string& item, const GenericParam& nested) {
+                    emit_generic_param(item, nested);
+                });
             }
         }
 

@@ -20,6 +20,13 @@
 namespace shark {
 
     class TypeInfo;
+    class FileBase;
+
+    struct FileTable {
+        const FileTable* const* deps;
+        int dep_count;
+        FileBase* (*load)();
+    };
 
     const TypeInfo* generated_type_info(std::string_view full_name);
 

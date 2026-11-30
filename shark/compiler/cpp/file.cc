@@ -653,6 +653,9 @@ void FileGenerator::generate_header(io::Printer& printer) {
             it.generate_traits_declare(printer);
         }
         generate_file_metadata_declare(printer, _file);
+        for (auto &it : _servlet_generators) {
+            it.generate_traits_declare(printer, metadata_symbol(_file));
+        }
         generate_type_trait_declare(printer, _file);
         generate_type_struct_trait_declare(printer, _file);
 
@@ -664,6 +667,9 @@ void FileGenerator::generate_header(io::Printer& printer) {
     printer.print("//////////////////////////////////////////////////////////////////////////////\n");
     printer.print("/// inline\n");
     for (auto &it : _struct_generators) {
+        it.generate_schema_inline(printer);
+    }
+    for (auto &it : _servlet_generators) {
         it.generate_schema_inline(printer);
     }
     printer.outdent();
@@ -711,6 +717,9 @@ void FileGenerator::generate_source(io::Printer& printer) {
             it.generate_traits_define(printer, metadata_symbol(_file));
         }
         for (auto &it : _struct_generators) {
+            it.generate_traits_define(printer, metadata_symbol(_file));
+        }
+        for (auto &it : _servlet_generators) {
             it.generate_traits_define(printer, metadata_symbol(_file));
         }
         generate_type_trait_define(printer, _file);

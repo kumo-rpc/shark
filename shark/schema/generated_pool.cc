@@ -567,6 +567,12 @@ namespace shark {
             if (in.has_full_name_without_package()) {
                 out->full_name_without_package_ = in.full_name_without_package;
             }
+            if (in.has_parameters()) {
+                out->parameters_.resize(in.parameters.size());
+                for (size_t i = 0; i < in.parameters.size(); ++i) {
+                    load_generic_param(pool, out->parameters_[i], in.parameters[i]);
+                }
+            }
             if (in.has_base_names()) {
                 out->base_names_.resize(in.base_names.size());
                 for (size_t i = 0; i < in.base_names.size(); ++i) {
@@ -907,6 +913,9 @@ namespace shark {
         }
         if (symbol->symbol_type_ == SymbolType::PRIMITIVE) {
             return static_cast<const PrimitiveBase*>(symbol);
+        }
+        if (symbol->symbol_type_ == SymbolType::SERVLET) {
+            return static_cast<const ServletBase*>(symbol);
         }
         return nullptr;
     }

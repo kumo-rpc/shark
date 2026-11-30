@@ -16,6 +16,7 @@
 #include <shark/common/clog.h>
 #include <shark/compiler/cpp/servlet.h>
 #include <shark/schema/uri.h>
+#include <turbo/strings/str_replace.h>
 
 #include <map>
 #include <string>
@@ -27,7 +28,7 @@ namespace shark::compiler::cpp {
             return;
         }
         const SchemaTypeName* type_name = _servlet->type_name();
-        if (type_name == nullptr || type_name->name().empty() || type_name->argument_size() != 0) {
+        if (type_name == nullptr || type_name->name().empty() || _servlet->parameter_size() != 0) {
             return;
         }
         std::map<std::string, std::string> vars;
@@ -40,20 +41,20 @@ namespace shark::compiler::cpp {
             return;
         }
         const SchemaTypeName* type_name = _servlet->type_name();
-        if (type_name == nullptr || type_name->name().empty() || type_name->argument_size() == 0) {
+        if (type_name == nullptr || type_name->name().empty() || _servlet->parameter_size() == 0) {
             return;
         }
         std::string params;
-        for (uint32_t i = 0; i < type_name->argument_size(); ++i) {
-            const SchemaTypeName* argument = type_name->argument(i);
-            if (argument == nullptr || argument->name().empty()) {
+        for (uint32_t i = 0; i < _servlet->parameter_size(); ++i) {
+            const std::string& argument = _servlet->parameter_name(i);
+            if (argument.empty()) {
                 return;
             }
             if (!params.empty()) {
                 params.append(", ");
             }
             params.append("typename ");
-            params.append(argument->name());
+            params.append(argument);
         }
         std::map<std::string, std::string> vars;
         vars["params"] = params;
@@ -72,18 +73,18 @@ namespace shark::compiler::cpp {
         }
         std::map<std::string, std::string> vars;
         vars["name"] = type_name->name();
-        if (type_name->argument_size() != 0) {
+        if (_servlet->parameter_size() != 0) {
             std::string params;
-            for (uint32_t i = 0; i < type_name->argument_size(); ++i) {
-                const SchemaTypeName* argument = type_name->argument(i);
-                if (argument == nullptr || argument->name().empty()) {
+            for (uint32_t i = 0; i < _servlet->parameter_size(); ++i) {
+                const std::string& argument = _servlet->parameter_name(i);
+                if (argument.empty()) {
                     return;
                 }
                 if (!params.empty()) {
                     params.append(", ");
                 }
                 params.append("typename ");
-                params.append(argument->name());
+                params.append(argument);
             }
             vars["params"] = params;
             printer.print(vars, "template <$params$>\n");
@@ -97,7 +98,7 @@ namespace shark::compiler::cpp {
             if (defined == nullptr || defined->name().empty()) {
                 continue;
             }
-            const uint32_t expect = defined->argument_size();
+            const uint32_t expect = base == nullptr ? 0 : base->parameter_size();
             const uint32_t actual = written == nullptr ? 0 : written->argument_size();
             if (actual != expect) {
                 shark::common::report_error(_servlet->full_name() + " servlet base argument count mismatch");
@@ -144,6 +145,10 @@ namespace shark::compiler::cpp {
         }
         printer.print("public:\n");
         printer.indent();
+        if (_servlet->parameter_size() == 0) {
+            printer.print("static const ::shark::TypeInfo* schema();\n");
+            printer.print("const ::shark::TypeInfo* get_schema() const;\n");
+        }
         for (uint32_t i = 0; i < _servlet->method_size(); ++i) {
             const SchemaFunction* method = _servlet->method(i);
             if (method == nullptr || method->name().empty()) {
@@ -210,6 +215,115 @@ namespace shark::compiler::cpp {
         }
         printer.outdent();
         printer.print("};\n");
+    }
+
+    namespace {
+
+        std::string servlet_cpp_type(const SchemaServlet* servlet) {
+            if (servlet == nullptr || servlet->full_name().empty()) {
+                return {};
+            }
+            std::string type = turbo::StrReplaceAll(servlet->full_name(), {{".", "::"}});
+            if (servlet->parameter_size() == 0) {
+                return type;
+            }
+            type.push_back('<');
+            for (uint32_t i = 0; i < servlet->parameter_size(); ++i) {
+                if (i != 0) {
+                    type.append(", ");
+                }
+                type.append(servlet->parameter_name(i));
+            }
+            type.push_back('>');
+            return type;
+        }
+
+        std::string servlet_template_params(const SchemaServlet* servlet) {
+            std::string params;
+            for (uint32_t i = 0; i < servlet->parameter_size(); ++i) {
+                const std::string& name = servlet->parameter_name(i);
+                if (name.empty()) {
+                    return {};
+                }
+                if (!params.empty()) {
+                    params.append(", ");
+                }
+                params.append("typename ");
+                params.append(name);
+            }
+            return params;
+        }
+
+    }  // namespace
+
+    void ServletGenerator::generate_traits_declare(io::Printer& printer, const std::string& load_symbol) {
+        if (_servlet->container() != nullptr || _servlet->full_name().empty()) {
+            return;
+        }
+        const std::string type = servlet_cpp_type(_servlet);
+        if (type.empty()) {
+            return;
+        }
+        std::map<std::string, std::string> vars;
+        vars["type"] = type;
+        vars["full_name"] = _servlet->full_name();
+        vars["load"] = load_symbol;
+        if (_servlet->parameter_size() == 0) {
+            printer.print(vars,
+                "template <>\n"
+                "struct TypeInfoTraitImpl<$type$> {\n"
+                "    static const TypeInfo* schema();\n"
+                "};\n");
+            return;
+        }
+        const std::string params = servlet_template_params(_servlet);
+        if (params.empty()) {
+            return;
+        }
+        vars["params"] = params;
+        printer.print(vars,
+            "template <$params$>\n"
+            "struct TypeInfoTraitImpl<$type$> {\n"
+            "    static const TypeInfo* schema() {\n"
+            "        shark_schema_load_$load$();\n"
+            "        return generated_type_info(\"$full_name$\");\n"
+            "    }\n"
+            "};\n");
+    }
+
+    void ServletGenerator::generate_traits_define(io::Printer& printer, const std::string& load_symbol) {
+        if (_servlet->container() != nullptr || _servlet->parameter_size() != 0 || _servlet->full_name().empty()) {
+            return;
+        }
+        std::map<std::string, std::string> vars;
+        vars["type"] = servlet_cpp_type(_servlet);
+        vars["full_name"] = _servlet->full_name();
+        vars["load"] = load_symbol;
+        printer.print(vars,
+            "const TypeInfo* TypeInfoTraitImpl<$type$>::schema() {\n"
+            "    shark_schema_load_$load$();\n"
+            "    return generated_type_info(\"$full_name$\");\n"
+            "}\n");
+    }
+
+    void ServletGenerator::generate_schema_inline(io::Printer& printer) {
+        if (_servlet->container() != nullptr || _servlet->parameter_size() != 0) {
+            return;
+        }
+        const SchemaTypeName* type_name = _servlet->type_name();
+        if (type_name == nullptr || type_name->name().empty()) {
+            return;
+        }
+        std::map<std::string, std::string> vars;
+        vars["name"] = type_name->name();
+        vars["type"] = servlet_cpp_type(_servlet);
+        printer.print(vars,
+            "inline const ::shark::TypeInfo* $name$::schema() {\n"
+            "    return ::shark::TypeInfoTrait<$type$>::schema();\n"
+            "}\n"
+            "inline const ::shark::TypeInfo* $name$::get_schema() const {\n"
+            "    return schema();\n"
+            "}\n");
     }
 
 }  // namespace shark::compiler::cpp

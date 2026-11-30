@@ -255,6 +255,7 @@ struct Servlet {
     optional list<Annotation> annotations @ 8;
     optional list<string> leading_comments @ 9;
     optional string tailing_comment @ 10;
+    optional list<GenericParam> parameters @ 11;
 }
 
 struct ServletAlias {

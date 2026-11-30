@@ -184,6 +184,7 @@ namespace shark {
             instance->full_name_ = full_name;
             instance->full_name_without_package_ = generic->full_name_without_package_ + suffix;
             instance->method_ = generic->method_;
+            instance->parameters_ = generic->parameters_;
             instance->container_ = generic->container_;
             if (!pool->add_symbol(instance)) {
                 shark::common::report_error("servlet `" + full_name + "` instantiation was not registered");
@@ -296,7 +297,26 @@ namespace shark {
                 }
                 return true;
             } else if (const ServletBase* servlet = lookup_servlet(pool, file, use)) {
-                parameters = &servlet->name_.arguments_;
+                if (servlet->parameters_.size() != use.arguments_.size()) {
+                    shark::common::report_error(located(file, location, "error", "constrain `" + use.name_ + "` argument count mismatch"));
+                    return false;
+                }
+                for (std::size_t i = 0; i < servlet->parameters_.size(); ++i) {
+                    const GenericParam& parameter = servlet->parameters_[i];
+                    const TypeName& argument = use.arguments_[i];
+                    if (argument.is_parameter_ || !parameter.constraint_.has_value()) {
+                        continue;
+                    }
+                    if (argument.type_ == nullptr) {
+                        shark::common::report_error(located(file, location, "error", "constrain `" + use.name_ + "` argument `" + argument.name_ + "` was not bound"));
+                        return false;
+                    }
+                    if (!eval_constrain(pool, file, location, *parameter.constraint_, argument.type_)) {
+                        shark::common::report_error(located(file, location, "error", "constrain failed `" + use.name_ + "` argument `" + argument.name_ + "`"));
+                        return false;
+                    }
+                }
+                return true;
             }
             if (parameters == nullptr) {
                 shark::common::report_error(located(file, location, "error", "constrain `" + use.name_ + "` type was not bound"));
@@ -582,7 +602,7 @@ namespace shark {
                     continue;
                 }
                 const ServletBase* generic = lookup_servlet(pool, file, base_name);
-                if (generic == nullptr || generic->name_.arguments_.empty()) {
+                if (generic == nullptr || generic->parameters_.empty()) {
                     continue;
                 }
                 if (!check_type_arguments(pool, file, servlet->source_location_, base_name)) {

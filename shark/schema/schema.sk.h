@@ -848,6 +848,8 @@ namespace shark::schema{
         std::vector<std::string> leading_comments;
         /// @10
         std::string tailing_comment;
+        /// @11
+        std::vector<GenericParam> parameters;
         bool has_name() const { return _presence.test(0); }
         void mark_name() { _presence.set(0); }
         void unmark_name() { _presence.reset(0); }
@@ -878,8 +880,11 @@ namespace shark::schema{
         bool has_tailing_comment() const { return _presence.test(9); }
         void mark_tailing_comment() { _presence.set(9); }
         void unmark_tailing_comment() { _presence.reset(9); }
+        bool has_parameters() const { return _presence.test(10); }
+        void mark_parameters() { _presence.set(10); }
+        void unmark_parameters() { _presence.reset(10); }
     private:
-        std::bitset<10> _presence;
+        std::bitset<11> _presence;
     };
     class ServletAlias {
     public:
