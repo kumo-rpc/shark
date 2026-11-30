@@ -14,6 +14,7 @@
 //
 
 #include <shark/compiler/cpp/file.h>
+#include <shark/compiler/cpp/metadata.h>
 #include <shark/common/clog.h>
 #include <shark/schema/annotation.h>
 #include <shark/schema/schema_defines.h>
@@ -242,16 +243,18 @@ void FileGenerator::generate_source_include(io::Printer& printer) {
     std::vector<std::string> headers;
     std::set<std::string> seen;
     if (!collect_header_includes(_file, headers, seen)) {
-        return;
+        headers.clear();
+        seen.clear();
     }
     if (_file != nullptr) {
         turbo::Result<std::string> self_header = path_to_cpp_file(_file->path(), false);
         if (!self_header.ok()) {
             shark::common::report_error(std::string(self_header.status().message()));
-            return;
+        } else {
+            add_include(headers, seen, *self_header);
         }
-        add_include(headers, seen, *self_header);
     }
+    add_include(headers, seen, "shark/schema/schema.sk.h");
     print_includes(printer, headers);
 }
 
@@ -439,6 +442,7 @@ void FileGenerator::generate_header(io::Printer& printer) {
         for (auto &it : _enum_generators) {
             it.generate_traits_declare(printer);
         }
+        generate_file_metadata_declare(printer, _file);
 
     }
     printer.outdent();
@@ -490,6 +494,7 @@ void FileGenerator::generate_source(io::Printer& printer) {
     }
     printer.outdent();
     printer.print("}  // namespace shark \n\n");
+    generate_file_metadata(printer, _file);
 }
 
 }  // namespace shark::compiler::cpp

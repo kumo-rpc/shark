@@ -1,0 +1,257 @@
+file `shark/schema/types.shark` bind success
+file `shark/schema/std.shark` bind success
+file `shark/schema/schema.shark` bind success
+1222
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:18:1 [NONE] debug: annotation `scope` classify `` type `` value size `1` value `"file"`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:19:1 [NONE] debug: annotation `header` classify `cpp` type `` value size `1` value `"shark/all.h"`
+1
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:21:1 [NONE] debug: package `"shark.parser"` classify `cpp`
+1
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:22:1 [NONE] debug: package `"shark.parser"` classify ``
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:24:1 [NONE] debug: import `"shark/cpp.shark"` classify ``
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:25:1 [NONE] debug: import `"shark/cpp.shark"` classify `cpp`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:26:1 [NONE] debug: import `"shark/cpp.shark"` classify `go`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:28:1 [NONE] debug: field `kLimit` generic `0` type `int32`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:29:1 [NONE] debug: field `kName` generic `0` type `string`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:30:1 [NONE] debug: field `kOrigin` generic `0` type `Point`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:32:1 [NONE] debug: annotation `key` classify `` type `` value size `1` value `"color"`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:33:1 [NONE] debug: annotation `allow_alias` classify `` type `` value size `1` value `true`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:36:5 [NONE] debug: annotation `key` classify `` type `` value size `1` value `"red"`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:37:5 [NONE] debug: enum value `RED` = `0`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:39:5 [NONE] debug: enum value `GREEN` = `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:40:5 [NONE] debug: enum value `BLUE` = `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:41:5 [NONE] debug: enum value `MIN` = `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:42:5 [NONE] debug: enum value `MAX` = `0`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:35:1 [NONE] debug: enum `Color` class `1` values `5`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:45:1 [NONE] debug: field `kMyColor` generic `0` type `Color`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:47:1 [NONE] debug: using `Color1` = `Color`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:48:1 [NONE] debug: typedef `Color2` = `Color`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:50:1 [NONE] debug: annotation `key` classify `` type `` value size `1` value `"point"`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:52:5 [NONE] debug: field `x` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:53:5 [NONE] debug: field `y` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:54:5 [NONE] debug: field `z` generic `0` type `int32`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:55:5 [NONE] debug: field `zero` generic `0` type `int32`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:57:9 [NONE] debug: enum value `NONE` = `0`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:58:9 [NONE] debug: enum value `FILE` = `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:56:5 [NONE] debug: enum `Kind` class `1` values `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:62:9 [NONE] debug: field `name` generic `0` type `string`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:61:5 [NONE] debug: struct `Inner` fields `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:66:9 [NONE] debug: field `i` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:67:9 [NONE] debug: field `s` generic `0` type `string`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:65:5 [NONE] debug: union `Choice` fields `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:51:1 [NONE] debug: struct `Point` fields `4`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:72:5 [NONE] debug: field `i` generic `0` type `PointX`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:71:1 [NONE] debug: struct `PointW` fields `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:75:1 [NONE] debug: field `kPointX` generic `0` type `PointX`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:78:5 [NONE] debug: field `i` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:77:1 [NONE] debug: struct `PointX` fields `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:84:5 [NONE] debug: field `number` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:85:5 [NONE] debug: field `text` generic `0` type `string`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:83:1 [NONE] debug: union `Payload` fields `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:88:1 [NONE] debug: annotation `key` classify `` type `` value size `1` value `"add"`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:90:5 [NONE] debug: field `a` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:91:5 [NONE] debug: field `b` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:89:1 [NONE] debug: function `add` int64 params `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:94:1 [NONE] debug: function `ping` void params `0`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:97:1 [NONE] debug: typedef `Point2` = `Point`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:100:24 [NONE] debug: field `key` generic `0` type `string`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:100:5 [NONE] debug: function `get` int64 params `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:99:1 [NONE] debug: servlet `Read` bases `0` functions `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:103:1 [NONE] debug: annotation `key` classify `` type `` value size `1` value `"query"`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:105:5 [NONE] debug: function `ping` void params `0`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:107:9 [NONE] debug: field `a` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:108:9 [NONE] debug: field `b` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:106:5 [NONE] debug: function `add` int64 params `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:104:1 [NONE] debug: servlet `Query` bases `2` functions `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:114:5 [NONE] debug: field `level` generic `0` type `int32`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:115:5 [NONE] debug: field `emit` generic `0` type `bool`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:113:1 [NONE] debug: struct `CppAttr` fields `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:119:1 [NONE] debug: annotation `extern` classify `cpp` type `` value size `1` value `true`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:120:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"shark/sub.h"`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:121:1 [NONE] debug: annotation `namespace` classify `cpp` type `` value size `1` value `"shark.math"`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:122:1 [NONE] debug: annotation `cppattr` classify `cpp` type `CppAttr` value size `2` value `{level = 0, emit = false}`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:123:1 [NONE] debug: annotation `ids` classify `cpp` type `list<int32>` value size `3` value `[1, 2, 3]`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:124:1 [NONE] debug: annotation `names` classify `cpp` type `list<string>` value size `2` value `["shark", "math"]`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:125:1 [NONE] debug: annotation `flags` classify `cpp` type `set<bool>` value size `2` value `[true, false]`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:126:1 [NONE] debug: annotation `table` classify `cpp` type `map<string, int32>` value size `2` value `{"limit" = 64, "zero" = 0}`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:127:1 [NONE] debug: annotation `attrs` classify `cpp` type `map<string, CppAttr>` value size `1` value `{"core" = {level = 1, emit = true}}`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:128:1 [NONE] debug: annotation `points` classify `cpp` type `list<Point>` value size `2` value `[{x = 1, y = 2}, {x = 3, y = 4}]`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:130:19 [NONE] debug: field `a` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:131:20 [NONE] debug: field `b` generic `0` type `int64`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:130:1 [NONE] debug: function `sub` void params `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:134:5 [NONE] debug: field `n` generic `0` type `T`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:133:1 [NONE] debug: struct `Slot` fields `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:138:5 [NONE] debug: field `keys` generic `1` type `list<K>`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:139:5 [NONE] debug: field `key32` generic `1` type `list<int32>`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:140:5 [NONE] debug: field `values` generic `1` type `map<string, Point>`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:137:1 [NONE] debug: struct `Pair` fields `3`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:144:5 [NONE] debug: field `slot` generic `1` type `Slot<int32>`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:145:5 [NONE] debug: field `items` generic `1` type `list<Point>`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:146:5 [NONE] debug: field `index` generic `1` type `map<string, Point>`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:147:5 [NONE] debug: field `pair` generic `1` type `Pair<int32, Point>`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:148:5 [NONE] debug: field `kMyList` generic `1` type `list<int8>`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:143:1 [NONE] debug: struct `Holder` fields `5`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:151:24 [NONE] debug: field `value` generic `0` type `K`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:151:1 [NONE] debug: function `identity` K params `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:154:5 [NONE] debug: field `key` generic `0` type `K`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:155:5 [NONE] debug: field `value` generic `0` type `V`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:153:1 [NONE] debug: function `pick` V params `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:158:63 [NONE] debug: field `value` generic `0` type `K`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:158:1 [NONE] debug: function `keep` K params `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:161:5 [NONE] debug: function `ping` void params `0`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:162:23 [NONE] debug: field `key` generic `0` type `T`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:162:5 [NONE] debug: function `agg` void params `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:163:26 [NONE] debug: field `key` generic `0` type `T`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:163:45 [NONE] debug: field `value` generic `0` type `K`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:163:5 [NONE] debug: function `agg` void params `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:160:1 [NONE] debug: servlet `Store` bases `0` functions `3`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:167:24 [NONE] debug: field `key` generic `0` type `int32`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:167:5 [NONE] debug: function `ping` void params `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:166:1 [NONE] debug: servlet `IntStore` bases `1` functions `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:170:1 [NONE] debug: struct `TestConstrain` fields `0`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:174:1 [NONE] debug: field `kMyList` generic `1` type `list<int8>`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:177:5 [NONE] debug: field `ptr` generic `1` type `unique_ptr<int32>`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:176:1 [NONE] debug: struct `Ptr` fields `1`
+1222
+1
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/std.shark:18:1 [NONE] debug: package `"shark"` classify ``
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/std.shark:20:1 [NONE] debug: import `"shark/schema/types.shark"` classify ``
+1222
+1
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:18:1 [NONE] debug: package `"shark.__builtin"` classify ``
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:20:1 [NONE] debug: annotation `include_package` classify `export` type `` value size `1` value `true`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:21:1 [NONE] debug: annotation `exclude_package` classify `export` type `` value size `1` value `true`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:24:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"VOID"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:25:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `1` value `["is_void"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:26:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"void"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:30:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"BOOL"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:31:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `3` value `["is_primitive", "is_pod", "has_hash"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:32:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"bool"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:33:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"bool"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:37:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"INT8"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:38:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `6` value `["is_primitive", "is_integer", "is_signed", "is_numeric", "has_hash", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:39:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"int8_t"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:40:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"cstdint"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:41:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"int8"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:45:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"UINT8"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:46:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `5` value `["is_primitive", "is_integer", "is_numeric", "has_hash", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:47:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"uint8_t"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:48:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"cstdint"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:49:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"uint8"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:53:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"INT16"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:54:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `6` value `["is_primitive", "is_integer", "is_signed", "is_numeric", "has_hash", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:55:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"int16_t"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:56:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"cstdint"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:57:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"int16"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:61:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"UINT16"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:62:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `5` value `["is_primitive", "is_integer", "is_numeric", "has_hash", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:63:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"uint16_t"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:64:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"cstdint"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:65:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"uint16"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:69:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"INT32"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:70:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `6` value `["is_primitive", "is_integer", "is_signed", "is_numeric", "has_hash", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:71:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"int32_t"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:72:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"cstdint"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:73:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"int32"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:77:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"UINT32"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:78:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `5` value `["is_primitive", "is_integer", "is_numeric", "has_hash", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:79:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"uint32_t"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:80:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"cstdint"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:81:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"uint32"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:85:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"INT64"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:86:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `6` value `["is_primitive", "is_integer", "is_signed", "is_numeric", "has_hash", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:87:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"int64_t"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:88:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"cstdint"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:89:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"int64"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:93:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"UINT64"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:94:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `5` value `["is_primitive", "is_integer", "is_numeric", "has_hash", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:95:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"uint64_t"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:96:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"cstdint"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:97:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"uint64"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:102:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"INT128"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:103:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `6` value `["is_primitive", "is_integer", "is_signed", "is_numeric", "has_hash", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:104:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"__int128"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:108:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"UINT128"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:109:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `5` value `["is_primitive", "is_integer", "is_numeric", "has_hash", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:110:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"unsigned __int128"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:114:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"FLOAT32"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:115:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `3` value `["is_primitive", "is_numeric", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:116:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"float"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:117:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"float32"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:121:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"FLOAT64"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:122:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `3` value `["is_primitive", "is_numeric", "is_pod"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:123:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"double"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:124:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"float64"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:128:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"STRING"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:129:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `2` value `["is_primitive", "has_hash"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:130:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"std::string"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:131:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"string"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:132:1 [NONE] debug: annotation `type` classify `go` type `` value size `1` value `"string"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:136:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"LIST"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:137:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `1` value `["is_container"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:138:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"std::vector"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:139:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"vector"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:140:1 [NONE] debug: struct `list` fields `0`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:143:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"SET"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:144:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `1` value `["is_container"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:145:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"std::set"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:146:1 [NONE] debug: struct `set` fields `0`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:149:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"MAP"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:150:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `1` value `["is_container"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:151:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"std::map"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:152:1 [NONE] debug: struct `map` fields `0`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:156:1 [NONE] debug: annotation `phy_type` classify `builtin` type `` value size `1` value `"UINT64"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:157:1 [NONE] debug: annotation `traits` classify `builtin` type `` value size `1` value `["is_pointer"]`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:158:1 [NONE] debug: annotation `type` classify `cpp` type `` value size `1` value `"std::unique_ptr"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:159:1 [NONE] debug: annotation `include` classify `cpp` type `` value size `1` value `"memory"`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:160:1 [NONE] debug: struct `unique_ptr` fields `0`
+1222
+1
+/Users/cyclone/github/kumo-rpc/shark/shark/cpp.shark:2:1 [NONE] debug: package `"shark.io"` classify ``
+/Users/cyclone/github/kumo-rpc/shark/shark/cpp.shark:5:24 [NONE] debug: field `key` generic `0` type `string`
+/Users/cyclone/github/kumo-rpc/shark/shark/cpp.shark:5:5 [NONE] debug: function `get` int64 params `1`
+/Users/cyclone/github/kumo-rpc/shark/shark/cpp.shark:4:1 [NONE] debug: servlet `Read` bases `0` functions `1`
+/Users/cyclone/github/kumo-rpc/shark/shark/cpp.shark:10:9 [NONE] debug: field `key` generic `0` type `string`
+/Users/cyclone/github/kumo-rpc/shark/shark/cpp.shark:11:9 [NONE] debug: field `value` generic `0` type `string`
+/Users/cyclone/github/kumo-rpc/shark/shark/cpp.shark:9:5 [NONE] debug: function `put` void params `2`
+/Users/cyclone/github/kumo-rpc/shark/shark/cpp.shark:8:1 [NONE] debug: servlet `Write` bases `0` functions `1`
+bind 1 `shark/schema/types.shark`
+bind 2 `shark/schema/std.shark`
+	- `shark/schema/types.shark`
+bind 3 `shark/cpp.shark`
+	- `shark/schema/std.shark`
+bind 4 `data/all.shark`
+	- `shark/cpp.shark`
+	- `shark/schema/std.shark`
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:140:1 [SEMANTIC] debug: generic parameter `T` of `list` is unused
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:146:1 [SEMANTIC] debug: generic parameter `K` of `set` is unused
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:152:1 [SEMANTIC] debug: generic parameter `K` of `map` is unused
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:152:1 [SEMANTIC] debug: generic parameter `V` of `map` is unused
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark:160:1 [SEMANTIC] debug: generic parameter `K` of `unique_ptr` is unused
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark constrain check
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark constrain check success
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/std.shark constrain check
+/Users/cyclone/github/kumo-rpc/shark/shark/schema/std.shark constrain check success
+/Users/cyclone/github/kumo-rpc/shark/shark/cpp.shark constrain check
+/Users/cyclone/github/kumo-rpc/shark/shark/cpp.shark constrain check success
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:0:0 [SEMANTIC] warn: constexpr `kOrigin` type `Point` is downgraded to static const and is not a compile-time constant
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:0:0 [SEMANTIC] warn: constexpr `kPointX` type `PointX` is downgraded to static const and is not a compile-time constant
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:0:0 [SEMANTIC] warn: constexpr `kMyList` type `list` is downgraded to static const and is not a compile-time constant
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:0:0 [SEMANTIC] warn: constexpr `kMyList` type `list` is downgraded to static const and is not a compile-time constant
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:0:0 [SEMANTIC] warn: constexpr `kMyColor` type `Color` is downgraded to static const and is not a compile-time constant
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:137:1 [SEMANTIC] debug: generic parameter `V` of `Pair` is unused
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark constrain check
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:138:5 [SEMANTIC] debug: constrain `list` arguments `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:139:5 [SEMANTIC] debug: constrain `list` arguments `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:140:5 [SEMANTIC] debug: constrain `map` arguments `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:144:5 [SEMANTIC] debug: constrain `Slot` arguments `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:145:5 [SEMANTIC] debug: constrain `list` arguments `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:146:5 [SEMANTIC] debug: constrain `map` arguments `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:147:5 [SEMANTIC] debug: constrain `Pair` arguments `2`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:148:5 [SEMANTIC] debug: constrain `list` arguments `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:177:5 [SEMANTIC] debug: constrain `unique_ptr` arguments `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark:166:1 [SEMANTIC] debug: constrain `Store` arguments `1`
+/Users/cyclone/github/kumo-rpc/shark/data/all.shark constrain check success
+bind success
+./data/all.sk.h exists, replace
+./data/all.sk.cc exists, replace

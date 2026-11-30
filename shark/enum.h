@@ -53,7 +53,6 @@
 #include <type_traits>
 #include <string_view>
 #include <limits>
-#include <shark/schema/schema_pool_api.h>
 
 namespace shark {
 

@@ -16,6 +16,7 @@
 #pragma once
 
 #include <shark/schema/schema_pool.h>
+#include <shark/schema/schema.sk.h>
 
 namespace shark {
 
@@ -65,6 +66,7 @@ namespace shark {
         static const SchemaTypeName* from(const TypeName* node) {
             return static_cast<const SchemaTypeName*>(node);
         }
+        void export_to(::shark::schema::TypeName* out) const;
         [[nodiscard]] const std::string& name() const { return name_; }
         [[nodiscard]] bool is_parameter() const { return is_parameter_; }
         [[nodiscard]] uint32_t argument_size() const { return static_cast<uint32_t>(arguments_.size()); }
@@ -79,6 +81,7 @@ namespace shark {
         static const SchemaTypeConstraint* from(const TypeConstraint* node) {
             return static_cast<const SchemaTypeConstraint*>(node);
         }
+        void export_to(::shark::schema::TypeConstraint* out) const;
         [[nodiscard]] Op op() const { return op_; }
         [[nodiscard]] const std::string& function_name() const { return function_.name_; }
         [[nodiscard]] uint32_t function_argument_size() const {
@@ -121,6 +124,7 @@ namespace shark {
         static const SchemaConstValue* from(const ConstValue* node) {
             return static_cast<const SchemaConstValue*>(node);
         }
+        void export_to(::shark::schema::ConstValue* out) const;
         [[nodiscard]] Kind kind() const;
         [[nodiscard]] bool bool_value() const { return std::get<bool>(value_); }
         [[nodiscard]] int64_t int_value() const { return std::get<int64_t>(value_); }
@@ -170,6 +174,7 @@ namespace shark {
         static const SchemaPackage* from(const PackageBase* node) {
             return static_cast<const SchemaPackage*>(node);
         }
+        void export_to(::shark::schema::Package* out) const;
         [[nodiscard]] const std::string& classify() const { return classify_; }
         [[nodiscard]] const std::string& package() const { return package_; }
         [[nodiscard]] const SchemaComment* leading_comment() const { return SchemaComment::from(leading_comment_); }
@@ -182,6 +187,7 @@ namespace shark {
         static const SchemaAnnotation* from(const AnnotationBase* node) {
             return static_cast<const SchemaAnnotation*>(node);
         }
+        void export_to(::shark::schema::Annotation* out) const;
         [[nodiscard]] uint32_t leading_comment_size() const { return static_cast<uint32_t>(leading_comment_.size()); }
         [[nodiscard]] const SchemaComment* leading_comment(uint32_t index) const {
             return SchemaComment::from(leading_comment_[index]);
@@ -200,6 +206,7 @@ namespace shark {
         static const SchemaImport* from(const ImportBase* node) {
             return static_cast<const SchemaImport*>(node);
         }
+        void export_to(::shark::schema::Import* out) const;
         [[nodiscard]] const SchemaComment* leading_comment() const { return SchemaComment::from(leading_comment_); }
         [[nodiscard]] const SchemaComment* tailing_comment() const { return SchemaComment::from(tailing_comment_); }
         [[nodiscard]] uint32_t annotation_size() const { return static_cast<uint32_t>(annotations_.size()); }
@@ -257,6 +264,7 @@ namespace shark {
         static const SchemaEnum* from(const EnumBase* node) {
             return static_cast<const SchemaEnum*>(node);
         }
+        void export_to(::shark::schema::Enum* out) const;
         [[nodiscard]] const std::string& name() const { return name_; }
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const std::string& full_name_without_package() const { return full_name_without_package_; }
@@ -282,6 +290,7 @@ namespace shark {
         static const SchemaEnumValue* from(const EnumValueBase* node) {
             return static_cast<const SchemaEnumValue*>(node);
         }
+        void export_to(::shark::schema::EnumValue* out) const;
         [[nodiscard]] const std::string& name() const { return name_; }
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const std::string& full_name_without_package() const { return full_name_without_package_; }
@@ -306,6 +315,7 @@ namespace shark {
         static const SchemaField* from(const FieldBase* node) {
             return static_cast<const SchemaField*>(node);
         }
+        void export_to(::shark::schema::Field* out) const;
         [[nodiscard]] const std::string& name() const { return name_; }
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const std::string& full_name_without_package() const { return full_name_without_package_; }
@@ -335,6 +345,7 @@ namespace shark {
         static const SchemaTypeAlias* from(const TypeAlias* node) {
             return static_cast<const SchemaTypeAlias*>(node);
         }
+        void export_to(::shark::schema::TypeAlias* out) const;
         [[nodiscard]] const std::string& name() const { return name_; }
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const std::string& full_name_without_package() const { return full_name_without_package_; }
@@ -358,6 +369,7 @@ namespace shark {
         static const SchemaStruct* from(const StructBase* node) {
             return static_cast<const SchemaStruct*>(node);
         }
+        void export_to(::shark::schema::Struct* out) const;
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const std::string& full_name_without_package() const { return full_name_without_package_; }
         [[nodiscard]] const SchemaTypeName* type_name() const { return SchemaTypeName::from(&name_); }
@@ -394,6 +406,7 @@ namespace shark {
         static const SchemaPrimitive* from(const PrimitiveBase* node) {
             return static_cast<const SchemaPrimitive*>(node);
         }
+        void export_to(::shark::schema::Primitive* out) const;
         [[nodiscard]] const std::string& name() const { return name_; }
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const std::string& full_name_without_package() const { return full_name_without_package_; }
@@ -444,6 +457,7 @@ namespace shark {
         static const SchemaFunction* from(const FunctionBase* node) {
             return static_cast<const SchemaFunction*>(node);
         }
+        void export_to(::shark::schema::Function* out) const;
         [[nodiscard]] const std::string& name() const { return name_; }
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const std::string& full_name_without_package() const { return full_name_without_package_; }
@@ -476,6 +490,7 @@ namespace shark {
         static const SchemaServlet* from(const ServletBase* node) {
             return static_cast<const SchemaServlet*>(node);
         }
+        void export_to(::shark::schema::Servlet* out) const;
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const std::string& full_name_without_package() const { return full_name_without_package_; }
         [[nodiscard]] const SchemaTypeName* type_name() const { return SchemaTypeName::from(&name_); }
@@ -505,6 +520,7 @@ namespace shark {
         static const SchemaFunctionAlias* from(const FunctionAlias* node) {
             return static_cast<const SchemaFunctionAlias*>(node);
         }
+        void export_to(::shark::schema::FunctionAlias* out) const;
         [[nodiscard]] const std::string& name() const { return name_; }
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const SchemaFunction* target() const { return SchemaFunction::from(target_); }
@@ -517,6 +533,7 @@ namespace shark {
         static const SchemaServletAlias* from(const ServletAlias* node) {
             return static_cast<const SchemaServletAlias*>(node);
         }
+        void export_to(::shark::schema::ServletAlias* out) const;
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const SchemaServlet* target() const { return SchemaServlet::from(target_); }
         [[nodiscard]] bool is_using() const { return is_using_; }
@@ -528,6 +545,7 @@ namespace shark {
         static const SchemaFile* from(const FileBase* node) {
             return static_cast<const SchemaFile*>(node);
         }
+        void export_to(::shark::schema::File* out) const;
         [[nodiscard]] const std::string& name() const { return name_; }
         [[nodiscard]] const std::string& full_name() const { return full_name_; }
         [[nodiscard]] const std::string& full_name_without_package() const { return full_name_without_package_; }
@@ -561,8 +579,16 @@ namespace shark {
         [[nodiscard]] const SchemaTypeAlias* alias(uint32_t index) const { return SchemaTypeAlias::from(aliases_[index]); }
         [[nodiscard]] uint32_t constexpr_size() const { return static_cast<uint32_t>(constexprs_.size()); }
         [[nodiscard]] const SchemaField* constexpr_at(uint32_t index) const { return SchemaField::from(constexprs_[index]); }
+        [[nodiscard]] bool is_bind() const { return is_bind_; }
         [[nodiscard]] uint32_t dependency_size() const { return static_cast<uint32_t>(dependencies_.size()); }
-        [[nodiscard]] const SchemaFile* dependency(uint32_t index) const { return from(dependencies_[index]); }
+        [[nodiscard]] const std::string& dependency_path(uint32_t index) const { return dependencies_[index].path_; }
+        [[nodiscard]] const SchemaFile* dependency(uint32_t index) const {
+            const SchemaFile* file = from(dependencies_[index].file_);
+            if (file == nullptr || !file->is_bind()) {
+                return nullptr;
+            }
+            return file;
+        }
     };
 
     inline const SchemaFile* SchemaField::file() const {
@@ -630,5 +656,8 @@ namespace shark {
     inline const SchemaServlet* SchemaFunction::servlet() const {
         return SchemaServlet::from(servlet_);
     }
+
+    SchemaPoolBase& generated_pool();
+    FileBase* load_generated_file(const ::shark::schema::File* file);
 
 }  // namespace shark

@@ -21,6 +21,7 @@
 #include <memory>
 #include <utility>
 #include <shark/schema/types.sk.h>
+#include <shark/schema/schema.sk.h>
 
 namespace shark::__builtin{
 
@@ -36,3 +37,2989 @@ namespace shark {
     /// enum scope
 }  // namespace shark 
 
+namespace shark {
+    static const ::shark::schema::File shark_schema_shark_schema_types_shark_shark___builtin = [] {
+        ::shark::schema::File out;
+        out.name = "";
+        out.mark_name();
+        out.full_name = "";
+        out.mark_full_name();
+        out.full_name_without_package = "";
+        out.mark_full_name_without_package();
+        out.path = "shark/schema/types.shark";
+        out.mark_path();
+        out.absolute_path = "/Users/cyclone/github/kumo-rpc/shark/shark/schema/types.shark";
+        out.mark_absolute_path();
+        out.package = "shark.__builtin";
+        out.mark_package();
+        out.edition = "\"sk2026\"";
+        out.mark_edition();
+        {
+            ::shark::schema::Package shark_schema_value_0;
+            shark_schema_value_0.classify = "";
+            shark_schema_value_0.mark_classify();
+            shark_schema_value_0.package = "\"shark.__builtin\"";
+            shark_schema_value_0.mark_package();
+            shark_schema_value_0.tailing_comment = "";
+            shark_schema_value_0.mark_tailing_comment();
+            out.packages.push_back(std::move(shark_schema_value_0));
+        }
+        out.mark_packages();
+        out.mark_imports();
+        out.mark_leading_comments();
+        {
+            ::shark::schema::Annotation shark_schema_value_0;
+            shark_schema_value_0.classify = "export";
+            shark_schema_value_0.mark_classify();
+            shark_schema_value_0.key = "include_package";
+            shark_schema_value_0.mark_key();
+            shark_schema_value_0.type_name.name = "";
+            shark_schema_value_0.type_name.mark_name();
+            shark_schema_value_0.type_name.is_parameter = false;
+            shark_schema_value_0.type_name.mark_is_parameter();
+            shark_schema_value_0.type_name.mark_arguments();
+            shark_schema_value_0.mark_type_name();
+            shark_schema_value_0.value.kind = ::shark::schema::ConstKind::BOOL;
+            shark_schema_value_0.value.mark_kind();
+            shark_schema_value_0.value.bool_value = true;
+            shark_schema_value_0.value.mark_bool_value();
+            shark_schema_value_0.mark_value();
+            shark_schema_value_0.file_level = true;
+            shark_schema_value_0.mark_file_level();
+            shark_schema_value_0.mark_leading_comments();
+            shark_schema_value_0.tailing_comment = "";
+            shark_schema_value_0.mark_tailing_comment();
+            out.annotations.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Annotation shark_schema_value_0;
+            shark_schema_value_0.classify = "export";
+            shark_schema_value_0.mark_classify();
+            shark_schema_value_0.key = "exclude_package";
+            shark_schema_value_0.mark_key();
+            shark_schema_value_0.type_name.name = "";
+            shark_schema_value_0.type_name.mark_name();
+            shark_schema_value_0.type_name.is_parameter = false;
+            shark_schema_value_0.type_name.mark_is_parameter();
+            shark_schema_value_0.type_name.mark_arguments();
+            shark_schema_value_0.mark_type_name();
+            shark_schema_value_0.value.kind = ::shark::schema::ConstKind::BOOL;
+            shark_schema_value_0.value.mark_kind();
+            shark_schema_value_0.value.bool_value = true;
+            shark_schema_value_0.value.mark_bool_value();
+            shark_schema_value_0.mark_value();
+            shark_schema_value_0.file_level = true;
+            shark_schema_value_0.mark_file_level();
+            shark_schema_value_0.mark_leading_comments();
+            shark_schema_value_0.tailing_comment = "";
+            shark_schema_value_0.mark_tailing_comment();
+            out.annotations.push_back(std::move(shark_schema_value_0));
+        }
+        out.mark_annotations();
+        out.mark_enums();
+        {
+            ::shark::schema::Struct shark_schema_value_0;
+            shark_schema_value_0.name.name = "list";
+            shark_schema_value_0.name.mark_name();
+            shark_schema_value_0.name.is_parameter = false;
+            shark_schema_value_0.name.mark_is_parameter();
+            {
+                ::shark::schema::TypeName shark_schema_value_1;
+                shark_schema_value_1.name = "T";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.is_parameter = false;
+                shark_schema_value_1.mark_is_parameter();
+                shark_schema_value_1.mark_arguments();
+                shark_schema_value_0.name.arguments.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.name.mark_arguments();
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.list";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "list";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.is_union = false;
+            shark_schema_value_0.mark_is_union();
+            shark_schema_value_0.generic = true;
+            shark_schema_value_0.mark_generic();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::LIST;
+            shark_schema_value_0.mark_phy_type();
+            shark_schema_value_0.mark_fields();
+            shark_schema_value_0.mark_nested_types();
+            shark_schema_value_0.mark_nested_enums();
+            shark_schema_value_0.mark_aliases();
+            shark_schema_value_0.mark_function_aliases();
+            shark_schema_value_0.mark_servlet_aliases();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "LIST";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_container";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "std::vector";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "vector";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// Ordered list. One type parameter.");
+            shark_schema_value_0.mark_leading_comments();
+            shark_schema_value_0.tailing_comment = "";
+            shark_schema_value_0.mark_tailing_comment();
+            out.structs.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Struct shark_schema_value_0;
+            shark_schema_value_0.name.name = "set";
+            shark_schema_value_0.name.mark_name();
+            shark_schema_value_0.name.is_parameter = false;
+            shark_schema_value_0.name.mark_is_parameter();
+            {
+                ::shark::schema::TypeName shark_schema_value_1;
+                shark_schema_value_1.name = "K";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.is_parameter = false;
+                shark_schema_value_1.mark_is_parameter();
+                shark_schema_value_1.mark_arguments();
+                shark_schema_value_0.name.arguments.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.name.mark_arguments();
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.set";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "set";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.is_union = false;
+            shark_schema_value_0.mark_is_union();
+            shark_schema_value_0.generic = true;
+            shark_schema_value_0.mark_generic();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::SET;
+            shark_schema_value_0.mark_phy_type();
+            shark_schema_value_0.mark_fields();
+            shark_schema_value_0.mark_nested_types();
+            shark_schema_value_0.mark_nested_enums();
+            shark_schema_value_0.mark_aliases();
+            shark_schema_value_0.mark_function_aliases();
+            shark_schema_value_0.mark_servlet_aliases();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "SET";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_container";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "std::set";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// Unique keys. One type parameter.");
+            shark_schema_value_0.mark_leading_comments();
+            shark_schema_value_0.tailing_comment = "";
+            shark_schema_value_0.mark_tailing_comment();
+            out.structs.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Struct shark_schema_value_0;
+            shark_schema_value_0.name.name = "map";
+            shark_schema_value_0.name.mark_name();
+            shark_schema_value_0.name.is_parameter = false;
+            shark_schema_value_0.name.mark_is_parameter();
+            {
+                ::shark::schema::TypeName shark_schema_value_1;
+                shark_schema_value_1.name = "K";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.is_parameter = false;
+                shark_schema_value_1.mark_is_parameter();
+                shark_schema_value_1.mark_arguments();
+                shark_schema_value_1.constraint.op = ::shark::schema::ConstraintOp::OR;
+                shark_schema_value_1.constraint.mark_op();
+                {
+                    ::shark::schema::TypeConstraint shark_schema_value_2;
+                    shark_schema_value_2.op = ::shark::schema::ConstraintOp::CALL;
+                    shark_schema_value_2.mark_op();
+                    shark_schema_value_2.function.name = "is_integer";
+                    shark_schema_value_2.function.mark_name();
+                    shark_schema_value_2.function.mark_arguments();
+                    shark_schema_value_2.mark_function();
+                    shark_schema_value_2.mark_operands();
+                    shark_schema_value_1.constraint.operands.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::TypeConstraint shark_schema_value_2;
+                    shark_schema_value_2.op = ::shark::schema::ConstraintOp::CALL;
+                    shark_schema_value_2.mark_op();
+                    shark_schema_value_2.function.name = "is_string";
+                    shark_schema_value_2.function.mark_name();
+                    shark_schema_value_2.function.mark_arguments();
+                    shark_schema_value_2.mark_function();
+                    shark_schema_value_2.mark_operands();
+                    shark_schema_value_1.constraint.operands.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.constraint.mark_operands();
+                shark_schema_value_1.mark_constraint();
+                shark_schema_value_0.name.arguments.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::TypeName shark_schema_value_1;
+                shark_schema_value_1.name = "V";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.is_parameter = false;
+                shark_schema_value_1.mark_is_parameter();
+                shark_schema_value_1.mark_arguments();
+                shark_schema_value_0.name.arguments.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.name.mark_arguments();
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.map";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "map";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.is_union = false;
+            shark_schema_value_0.mark_is_union();
+            shark_schema_value_0.generic = true;
+            shark_schema_value_0.mark_generic();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::MAP;
+            shark_schema_value_0.mark_phy_type();
+            shark_schema_value_0.mark_fields();
+            shark_schema_value_0.mark_nested_types();
+            shark_schema_value_0.mark_nested_enums();
+            shark_schema_value_0.mark_aliases();
+            shark_schema_value_0.mark_function_aliases();
+            shark_schema_value_0.mark_servlet_aliases();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "MAP";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_container";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "std::map";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// Key to value mapping. Two type parameters.");
+            shark_schema_value_0.mark_leading_comments();
+            shark_schema_value_0.tailing_comment = "";
+            shark_schema_value_0.mark_tailing_comment();
+            out.structs.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Struct shark_schema_value_0;
+            shark_schema_value_0.name.name = "unique_ptr";
+            shark_schema_value_0.name.mark_name();
+            shark_schema_value_0.name.is_parameter = false;
+            shark_schema_value_0.name.mark_is_parameter();
+            {
+                ::shark::schema::TypeName shark_schema_value_1;
+                shark_schema_value_1.name = "K";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.is_parameter = false;
+                shark_schema_value_1.mark_is_parameter();
+                shark_schema_value_1.mark_arguments();
+                shark_schema_value_0.name.arguments.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.name.mark_arguments();
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.unique_ptr";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "unique_ptr";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.is_union = false;
+            shark_schema_value_0.mark_is_union();
+            shark_schema_value_0.generic = true;
+            shark_schema_value_0.mark_generic();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::UINT64;
+            shark_schema_value_0.mark_phy_type();
+            shark_schema_value_0.mark_fields();
+            shark_schema_value_0.mark_nested_types();
+            shark_schema_value_0.mark_nested_enums();
+            shark_schema_value_0.mark_aliases();
+            shark_schema_value_0.mark_function_aliases();
+            shark_schema_value_0.mark_servlet_aliases();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "UINT64";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pointer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "std::unique_ptr";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "memory";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/////////////////////////////////////////////////////////////////");
+            shark_schema_value_0.leading_comments.push_back("/// memory types");
+            shark_schema_value_0.mark_leading_comments();
+            shark_schema_value_0.tailing_comment = "";
+            shark_schema_value_0.mark_tailing_comment();
+            out.structs.push_back(std::move(shark_schema_value_0));
+        }
+        out.mark_structs();
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "void";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.void";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "void";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::VOID;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "VOID";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_void";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "void";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// No value. Function return only.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "bool";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.bool";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "bool";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::BOOL;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "BOOL";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "bool";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "bool";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// Boolean.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "int8";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.int8";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "int8";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::INT8;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "INT8";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_integer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_signed";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "int8_t";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "cstdint";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "int8";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 8-bit signed integer.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "uint8";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.uint8";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "uint8";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::UINT8;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "UINT8";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_integer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "uint8_t";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "cstdint";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "uint8";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 8-bit unsigned integer.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "int16";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.int16";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "int16";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::INT16;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "INT16";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_integer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_signed";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "int16_t";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "cstdint";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "int16";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 16-bit signed integer.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "uint16";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.uint16";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "uint16";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::UINT16;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "UINT16";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_integer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "uint16_t";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "cstdint";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "uint16";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 16-bit unsigned integer.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "int32";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.int32";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "int32";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::INT32;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "INT32";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_integer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_signed";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "int32_t";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "cstdint";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "int32";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 32-bit signed integer.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "uint32";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.uint32";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "uint32";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::UINT32;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "UINT32";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_integer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "uint32_t";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "cstdint";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "uint32";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 32-bit unsigned integer.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "int64";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.int64";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "int64";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::INT64;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "INT64";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_integer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_signed";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "int64_t";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "cstdint";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "int64";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 64-bit signed integer.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "uint64";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.uint64";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "uint64";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::UINT64;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "UINT64";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_integer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "uint64_t";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "cstdint";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "uint64";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 64-bit unsigned integer.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "int128";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.int128";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "int128";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::INT128;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "INT128";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_integer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_signed";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "__int128";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 128-bit signed integer.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "uint128";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.uint128";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "uint128";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::UINT128;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "UINT128";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_integer";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "unsigned __int128";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 128-bit unsigned integer.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "float32";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.float32";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "float32";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::FLOAT32;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "FLOAT32";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "float";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "float32";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 32-bit float.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "float64";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.float64";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "float64";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::FLOAT64;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "FLOAT64";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_numeric";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_pod";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "double";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "float64";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// 64-bit float.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        {
+            ::shark::schema::Primitive shark_schema_value_0;
+            shark_schema_value_0.name = "string";
+            shark_schema_value_0.mark_name();
+            shark_schema_value_0.full_name = "shark.__builtin.string";
+            shark_schema_value_0.mark_full_name();
+            shark_schema_value_0.full_name_without_package = "string";
+            shark_schema_value_0.mark_full_name_without_package();
+            shark_schema_value_0.phy_type = ::shark::schema::PhysicalType::STRING;
+            shark_schema_value_0.mark_phy_type();
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "phy_type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "STRING";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "builtin";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "traits";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::LIST;
+                shark_schema_value_1.value.mark_kind();
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "is_primitive";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::ConstValue shark_schema_value_2;
+                    shark_schema_value_2.kind = ::shark::schema::ConstKind::STRING;
+                    shark_schema_value_2.mark_kind();
+                    shark_schema_value_2.string_value = "has_hash";
+                    shark_schema_value_2.mark_string_value();
+                    shark_schema_value_1.value.elements.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.value.mark_elements();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "std::string";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "cpp";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "include";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "string";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::Annotation shark_schema_value_1;
+                shark_schema_value_1.classify = "go";
+                shark_schema_value_1.mark_classify();
+                shark_schema_value_1.key = "type";
+                shark_schema_value_1.mark_key();
+                shark_schema_value_1.type_name.name = "";
+                shark_schema_value_1.type_name.mark_name();
+                shark_schema_value_1.type_name.is_parameter = false;
+                shark_schema_value_1.type_name.mark_is_parameter();
+                shark_schema_value_1.type_name.mark_arguments();
+                shark_schema_value_1.mark_type_name();
+                shark_schema_value_1.value.kind = ::shark::schema::ConstKind::STRING;
+                shark_schema_value_1.value.mark_kind();
+                shark_schema_value_1.value.string_value = "string";
+                shark_schema_value_1.value.mark_string_value();
+                shark_schema_value_1.mark_value();
+                shark_schema_value_1.file_level = false;
+                shark_schema_value_1.mark_file_level();
+                shark_schema_value_1.mark_leading_comments();
+                shark_schema_value_1.tailing_comment = "";
+                shark_schema_value_1.mark_tailing_comment();
+                shark_schema_value_0.annotations.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.leading_comments.push_back("/// UTF-8 string.");
+            shark_schema_value_0.mark_leading_comments();
+            out.primitives.push_back(std::move(shark_schema_value_0));
+        }
+        out.mark_primitives();
+        out.mark_servlets();
+        out.mark_functions();
+        out.mark_constexprs();
+        out.mark_aliases();
+        out.mark_dependencies();
+        return out;
+    }();
+    const ::shark::schema::File* shark_schema_types_shark_shark___builtin() {
+        return &shark_schema_shark_schema_types_shark_shark___builtin;
+    }
+    class FileBase;
+    FileBase* load_generated_file(const ::shark::schema::File* file);
+    static const FileBase* shark_schema_load_shark_schema_types_shark_shark___builtin = load_generated_file(&shark_schema_shark_schema_types_shark_shark___builtin);
+}  // namespace shark

@@ -60,6 +60,7 @@ kmcmake_cc_library(
         parser/export.cc
         schema/schema_pool.cc
         schema/schema_pool_api.cc
+        schema/generated_pool.cc
         schema/constrain.cc
         schema/pass_check.cc
         schema/uri.cc
@@ -76,6 +77,7 @@ kmcmake_cc_library(
         compiler/cpp/function.cc
         compiler/cpp/servlet.cc
         compiler/cpp/file.cc
+        compiler/cpp/metadata.cc
         compiler/cpp/constexpr.cc
         compiler/cpp/keyword.cc
         schema/schema.sk.cc
@@ -113,6 +115,7 @@ kmcmake_cc_library(
         common/clog.cc
         schema/schema_pool.cc
         schema/schema_pool_api.cc
+        schema/generated_pool.cc
         schema/constrain.cc
         schema/pass_check.cc
         schema/uri.cc

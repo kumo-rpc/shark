@@ -86,5 +86,9 @@ namespace shark {
 
     //////////////////////////////////////////////////////////////////////////////
     /// enum scope
+    namespace schema {
+    class File;
+    }
+    const schema::File* shark_schema_types_shark_shark___builtin();
 }  // namespace shark 
 

@@ -128,8 +128,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/common/filepath.cc.o: CXX_COMPILE
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/common
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/common/clog.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/common/clog.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -140,8 +138,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/common/clog.cc.o: CXX_COMPILER__s
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/common
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/io/lexer.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/io/lexer.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -152,8 +148,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/io/lexer.cc.o: CXX_COMPILER__shar
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/io
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/parser.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/parser.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -164,8 +158,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/parser.cc.o: CXX_COMPILER_
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/comment.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/comment.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -176,8 +168,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/comment.cc.o: CXX_COMPILER
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/edition.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/edition.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -188,8 +178,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/edition.cc.o: CXX_COMPILER
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/import.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -200,8 +188,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import.cc.o: CXX_COMPILER_
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import_graph.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/import_graph.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -212,8 +198,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import_graph.cc.o: CXX_COM
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/package.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/package.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -224,8 +208,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/package.cc.o: CXX_COMPILER
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/annotation.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/annotation.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -236,8 +218,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/annotation.cc.o: CXX_COMPI
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/builtin.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/builtin.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -248,8 +228,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/builtin.cc.o: CXX_COMPILER
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum_value.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/enum_value.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -260,8 +238,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum_value.cc.o: CXX_COMPI
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/enum.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -272,8 +248,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum.cc.o: CXX_COMPILER__s
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/primitive.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/primitive.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -284,8 +258,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/primitive.cc.o: CXX_COMPIL
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/symbol.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/symbol.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -296,8 +268,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/symbol.cc.o: CXX_COMPILER_
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/file.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/file.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -308,8 +278,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/file.cc.o: CXX_COMPILER__s
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/pool.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/pool.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -320,8 +288,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/pool.cc.o: CXX_COMPILER__s
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/node.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/node.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -332,8 +298,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/node.cc.o: CXX_COMPILER__s
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/const_value.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/const_value.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -344,8 +308,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/const_value.cc.o: CXX_COMP
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/field.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/field.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -356,8 +318,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/field.cc.o: CXX_COMPILER__
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/type_name.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/type_name.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -368,8 +328,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/type_name.cc.o: CXX_COMPIL
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/struct.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/struct.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -380,8 +338,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/struct.cc.o: CXX_COMPILER_
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/function.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/function.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -392,8 +348,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/function.cc.o: CXX_COMPILE
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/alias.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/alias.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -404,8 +358,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/alias.cc.o: CXX_COMPILER__
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/servlet.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/servlet.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -416,8 +368,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/servlet.cc.o: CXX_COMPILER
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/export.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/parser/export.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -428,8 +378,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/parser/export.cc.o: CXX_COMPILER_
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/parser
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/schema_pool.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -440,8 +388,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool.cc.o: CXX_COMP
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool_api.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/schema_pool_api.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -452,8 +398,16 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool_api.cc.o: CXX_
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
+  TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
+
+build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/generated_pool.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/generated_pool.cc || cmake_object_order_depends_target_shark-parser_OBJECT
+  CONFIG = Release
+  DEFINES = -D_GLIBCXX_USE_CXX11_ABI=1
+  DEP_FILE = shark/CMakeFiles/shark-parser_OBJECT.dir/schema/generated_pool.cc.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC -Wall -Wextra -Wno-cast-qual -Wno-conversion -Wno-sign-compare -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wno-shadow -Wstring-conversion -Wtautological-overlap-compare -Wno-undef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wno-vla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-implicit-int-conversion -Wno-shorten-64-to-32 -Wno-sign-conversion -Wno-unused-parameter -Wno-unused-function -DNOMINMAX -march=armv8.1-a -march=armv8-a+crypto
+  INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
+  OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
+  OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/schema
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/constrain.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/constrain.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -464,8 +418,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/constrain.cc.o: CXX_COMPIL
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/pass_check.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/pass_check.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -476,8 +428,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/pass_check.cc.o: CXX_COMPI
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/uri.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/uri.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -488,8 +438,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/uri.cc.o: CXX_COMPILER__sh
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/annotation.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/annotation.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -500,8 +448,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/annotation.cc.o: CXX_COMPI
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/io/printer.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/io/printer.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -512,8 +458,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/io/printer.cc.o: CXX_COMPILER__sh
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/io
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/io/zero_copy_stream.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/io/zero_copy_stream.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -524,8 +468,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/io/zero_copy_stream.cc.o: CXX_COM
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/io
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/io/memory_zero_copy_stream.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/io/memory_zero_copy_stream.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -536,8 +478,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/io/memory_zero_copy_stream.cc.o: 
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/io
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/io/file_zero_copy_stream.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/io/file_zero_copy_stream.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -548,8 +488,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/io/file_zero_copy_stream.cc.o: CX
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/io
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/generator.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/generator.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -560,8 +498,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/generator.cc.o: CXX_COMP
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/generator.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/cpp/generator.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -572,8 +508,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/generator.cc.o: CXX_
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/enum.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/cpp/enum.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -584,8 +518,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/enum.cc.o: CXX_COMPI
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/struct.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/cpp/struct.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -596,8 +528,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/struct.cc.o: CXX_COM
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/field.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/cpp/field.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -608,8 +538,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/field.cc.o: CXX_COMP
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/function.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/cpp/function.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -620,8 +548,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/function.cc.o: CXX_C
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/servlet.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/cpp/servlet.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -632,8 +558,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/servlet.cc.o: CXX_CO
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/file.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/cpp/file.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -644,8 +568,16 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/file.cc.o: CXX_COMPI
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
+  TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
+
+build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/metadata.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/cpp/metadata.cc || cmake_object_order_depends_target_shark-parser_OBJECT
+  CONFIG = Release
+  DEFINES = -D_GLIBCXX_USE_CXX11_ABI=1
+  DEP_FILE = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/metadata.cc.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC -Wall -Wextra -Wno-cast-qual -Wno-conversion -Wno-sign-compare -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wno-shadow -Wstring-conversion -Wtautological-overlap-compare -Wno-undef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wno-vla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-implicit-int-conversion -Wno-shorten-64-to-32 -Wno-sign-conversion -Wno-unused-parameter -Wno-unused-function -DNOMINMAX -march=armv8.1-a -march=armv8-a+crypto
+  INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
+  OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
+  OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/constexpr.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/cpp/constexpr.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -656,8 +588,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/constexpr.cc.o: CXX_
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/keyword.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/compiler/cpp/keyword.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -668,8 +598,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/keyword.cc.o: CXX_CO
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema.sk.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/schema.sk.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -680,8 +608,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema.sk.cc.o: CXX_COMPIL
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/std.sk.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/std.sk.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -692,8 +618,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/std.sk.cc.o: CXX_COMPILER_
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/types.sk.cc.o: CXX_COMPILER__shark-parser_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/types.sk.cc || cmake_object_order_depends_target_shark-parser_OBJECT
@@ -704,8 +628,6 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/types.sk.cc.o: CXX_COMPILE
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_OBJECT.dir
 
 
@@ -713,7 +635,7 @@ build shark/CMakeFiles/shark-parser_OBJECT.dir/schema/types.sk.cc.o: CXX_COMPILE
 #############################################
 # Object library shark-parser_OBJECT
 
-build shark/shark-parser_OBJECT: phony shark/CMakeFiles/shark-parser_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/lexer.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/parser.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/comment.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/edition.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import_graph.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/package.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/annotation.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/builtin.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum_value.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/primitive.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/symbol.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/file.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/pool.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/node.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/const_value.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/field.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/type_name.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/struct.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/function.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/alias.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/servlet.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/export.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/generator.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/generator.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/enum.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/struct.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/field.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/function.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/servlet.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/file.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/constexpr.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/keyword.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/types.sk.cc.o
+build shark/shark-parser_OBJECT: phony shark/CMakeFiles/shark-parser_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/lexer.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/parser.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/comment.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/edition.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import_graph.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/package.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/annotation.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/builtin.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum_value.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/primitive.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/symbol.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/file.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/pool.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/node.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/const_value.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/field.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/type_name.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/struct.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/function.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/alias.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/servlet.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/export.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/generated_pool.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/generator.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/generator.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/enum.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/struct.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/field.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/function.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/servlet.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/file.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/metadata.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/constexpr.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/keyword.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/types.sk.cc.o
 
 # =============================================================================
 # Object build statements for STATIC_LIBRARY target shark-parser_static
@@ -732,16 +654,15 @@ build cmake_object_order_depends_target_shark-parser_static: phony || cmake_obje
 #############################################
 # Link the static library shark/libshark-parser.a
 
-build shark/libshark-parser.a: CXX_STATIC_LIBRARY_LINKER__shark-parser_static_Release shark/CMakeFiles/shark-parser_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/lexer.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/parser.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/comment.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/edition.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import_graph.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/package.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/annotation.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/builtin.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum_value.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/primitive.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/symbol.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/file.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/pool.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/node.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/const_value.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/field.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/type_name.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/struct.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/function.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/alias.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/servlet.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/export.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/generator.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/generator.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/enum.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/struct.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/field.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/function.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/servlet.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/file.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/constexpr.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/keyword.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/types.sk.cc.o || shark/shark-parser_OBJECT
+build shark/libshark-parser.a: CXX_STATIC_LIBRARY_LINKER__shark-parser_static_Release shark/CMakeFiles/shark-parser_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/lexer.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/parser.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/comment.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/edition.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/import_graph.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/package.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/annotation.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/builtin.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum_value.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/enum.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/primitive.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/symbol.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/file.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/pool.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/node.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/const_value.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/field.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/type_name.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/struct.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/function.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/alias.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/servlet.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/parser/export.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/generated_pool.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/generator.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/generator.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/enum.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/struct.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/field.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/function.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/servlet.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/file.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/metadata.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/constexpr.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/compiler/cpp/keyword.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark-parser_OBJECT.dir/schema/types.sk.cc.o || shark/shark-parser_OBJECT
   ARCH_FLAGS = -arch arm64
   CONFIG = Release
   LANGUAGE_COMPILE_FLAGS = -O3 -DNDEBUG
   OBJECT_DIR = shark/CMakeFiles/shark-parser_static.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark-parser_static.dir/shark-parser_static.pdb
   TARGET_FILE = shark/libshark-parser.a
-  TARGET_PDB = shark/libshark-parser.pdb
+  TARGET_PDB = shark-parser.a.dbg
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark-parser_static.dir
 
 # =============================================================================
@@ -761,8 +682,6 @@ build shark/CMakeFiles/sharkc.dir/compiler/main.cc.o: CXX_COMPILER__sharkc_unsca
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/sharkc.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/sharkc.dir/compiler
-  TARGET_COMPILE_PDB = shark/CMakeFiles/sharkc.dir/
-  TARGET_PDB = shark/sharkc.pdb
   TARGET_SUPPORT_DIR = shark/CMakeFiles/sharkc.dir
 
 
@@ -781,9 +700,8 @@ build shark/sharkc: CXX_EXECUTABLE_LINKER__sharkc_Release shark/CMakeFiles/shark
   OBJECT_DIR = shark/CMakeFiles/sharkc.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = shark/CMakeFiles/sharkc.dir/
   TARGET_FILE = shark/sharkc
-  TARGET_PDB = shark/sharkc.pdb
+  TARGET_PDB = sharkc.dbg
   TARGET_SUPPORT_DIR = shark/CMakeFiles/sharkc.dir
 
 # =============================================================================
@@ -803,8 +721,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/common/filepath.cc.o: CXX_COMPILER__shar
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/common
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/common/clog.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/common/clog.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -815,8 +731,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/common/clog.cc.o: CXX_COMPILER__shark_OB
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/common
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/schema_pool.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -827,8 +741,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool.cc.o: CXX_COMPILER__s
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool_api.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/schema_pool_api.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -839,8 +751,16 @@ build shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool_api.cc.o: CXX_COMPILE
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
+  TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
+
+build shark/CMakeFiles/shark_OBJECT.dir/schema/generated_pool.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/generated_pool.cc || cmake_object_order_depends_target_shark_OBJECT
+  CONFIG = Release
+  DEFINES = -D_GLIBCXX_USE_CXX11_ABI=1
+  DEP_FILE = shark/CMakeFiles/shark_OBJECT.dir/schema/generated_pool.cc.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC -Wall -Wextra -Wno-cast-qual -Wno-conversion -Wno-sign-compare -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wno-shadow -Wstring-conversion -Wtautological-overlap-compare -Wno-undef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wno-vla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-implicit-int-conversion -Wno-shorten-64-to-32 -Wno-sign-conversion -Wno-unused-parameter -Wno-unused-function -DNOMINMAX -march=armv8.1-a -march=armv8-a+crypto
+  INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
+  OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
+  OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/schema
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/schema/constrain.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/constrain.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -851,8 +771,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/schema/constrain.cc.o: CXX_COMPILER__sha
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/schema/pass_check.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/pass_check.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -863,8 +781,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/schema/pass_check.cc.o: CXX_COMPILER__sh
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/schema/uri.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/uri.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -875,8 +791,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/schema/uri.cc.o: CXX_COMPILER__shark_OBJ
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/schema/annotation.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/annotation.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -887,8 +801,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/schema/annotation.cc.o: CXX_COMPILER__sh
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/schema/schema.sk.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/schema.sk.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -899,8 +811,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/schema/schema.sk.cc.o: CXX_COMPILER__sha
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/schema/std.sk.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/std.sk.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -911,8 +821,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/schema/std.sk.cc.o: CXX_COMPILER__shark_
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/schema/types.sk.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/schema/types.sk.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -923,8 +831,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/schema/types.sk.cc.o: CXX_COMPILER__shar
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/schema
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/io/printer.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/io/printer.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -935,8 +841,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/io/printer.cc.o: CXX_COMPILER__shark_OBJ
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/io
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/io/zero_copy_stream.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/io/zero_copy_stream.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -947,8 +851,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/io/zero_copy_stream.cc.o: CXX_COMPILER__
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/io
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/io/memory_zero_copy_stream.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/io/memory_zero_copy_stream.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -959,8 +861,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/io/memory_zero_copy_stream.cc.o: CXX_COM
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/io
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/io/file_zero_copy_stream.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -971,8 +871,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o: CXX_COMPI
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir/io
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 build shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o: CXX_COMPILER__shark_OBJECT_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/shark/runtime.cc || cmake_object_order_depends_target_shark_OBJECT
@@ -983,8 +881,6 @@ build shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o: CXX_COMPILER__shark_OBJECT
   INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-upgrade -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-upgrade/vcpkg_installed/arm64-osx/include
   OBJECT_DIR = shark/CMakeFiles/shark_OBJECT.dir
   OBJECT_FILE_DIR = shark/CMakeFiles/shark_OBJECT.dir
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_OBJECT.dir/
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_OBJECT.dir
 
 
@@ -992,7 +888,7 @@ build shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o: CXX_COMPILER__shark_OBJECT
 #############################################
 # Object library shark_OBJECT
 
-build shark/shark_OBJECT: phony shark/CMakeFiles/shark_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/types.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o
+build shark/shark_OBJECT: phony shark/CMakeFiles/shark_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/generated_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/types.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o
 
 # =============================================================================
 # Object build statements for STATIC_LIBRARY target shark_static
@@ -1011,16 +907,15 @@ build cmake_object_order_depends_target_shark_static: phony || cmake_object_orde
 #############################################
 # Link the static library shark/libshark.a
 
-build shark/libshark.a: CXX_STATIC_LIBRARY_LINKER__shark_static_Release shark/CMakeFiles/shark_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/types.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o || shark/shark_OBJECT
+build shark/libshark.a: CXX_STATIC_LIBRARY_LINKER__shark_static_Release shark/CMakeFiles/shark_OBJECT.dir/common/filepath.cc.o shark/CMakeFiles/shark_OBJECT.dir/common/clog.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema_pool_api.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/generated_pool.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/constrain.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/pass_check.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/uri.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/annotation.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/schema.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/std.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/schema/types.sk.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/printer.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/memory_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/io/file_zero_copy_stream.cc.o shark/CMakeFiles/shark_OBJECT.dir/runtime.cc.o || shark/shark_OBJECT
   ARCH_FLAGS = -arch arm64
   CONFIG = Release
   LANGUAGE_COMPILE_FLAGS = -O3 -DNDEBUG
   OBJECT_DIR = shark/CMakeFiles/shark_static.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = shark/CMakeFiles/shark_static.dir/shark_static.pdb
   TARGET_FILE = shark/libshark.a
-  TARGET_PDB = shark/libshark.pdb
+  TARGET_PDB = shark.a.dbg
   TARGET_SUPPORT_DIR = shark/CMakeFiles/shark_static.dir
 
 
@@ -1144,14 +1039,14 @@ build shark/all: phony shark/shark-parser_OBJECT shark/libshark-parser.a shark/s
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /Users/cyclone/github/kumo-rpc/shark/build-upgrade/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/cmake_install.cmake: RERUN_CMAKE | /Applications/CMake.app/Contents/share/cmake-4.4/Modules/BasicConfigVersion-SameMajorVersion.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXCompiler.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCompilerIdDetection.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDependentOption.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineCompilerSupport.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeFindDependencyMacro.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeGenericSystem.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeNinjaFindMake.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeParseImplicitIncludeInfo.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeParseImplicitLinkInfo.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeParseLibraryArchitecture.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystem.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeTestCompilerCommon.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckCXXSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckIncludeFileCXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckLibraryExists.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/ADSP-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/ARMCC-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/ARMClang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/AppleClang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Borland-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Cray-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/CrayClang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Diab-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GHS-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GNU.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/IAR-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Intel-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/MSVC-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/NVHPC-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/OrangeC-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/PGI-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/PathScale-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/PellesC-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Renesas-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/SCO-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/TI-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/TIClang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Tasking-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Watcom-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGit.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageMessage.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindThreads.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GNUInstallDirs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeDetermineLinkerId.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeInspectCXXLinker.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckCommon.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/FeatureTesting.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin-Determine-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin-Initialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/UnixPaths.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake /Users/cyclone/github/kumo-rpc/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/cmake/shark_config.cmake.in /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cxx_config.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_deps.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_install_header.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_user_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_detect.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_level.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/kmcmake_arch.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_module.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/package/pkg_dump_template.pc.in /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/default_setting.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/git_commit.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_shared.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_static.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_benchmark.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_binary.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_interface.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_library.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_test.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_xxd.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_compiler_flags.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_product_interface.cmake /Users/cyclone/github/kumo-rpc/shark/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/shark/version.h.in /Users/cyclone/github/kumo-rpc/shark/vcpkg-configuration.json /Users/cyclone/github/kumo-rpc/shark/vcpkg.json /Users/cyclone/kumo-vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.4.2/CMakeCXXCompiler.cmake CMakeFiles/4.4.2/CMakeSystem.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfig.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfigVersion.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-debug.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-release.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfig.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-debug.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-release.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets.cmake
+build build.ninja /Users/cyclone/github/kumo-rpc/shark/build-upgrade/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-upgrade/shark/cmake_install.cmake: RERUN_CMAKE | /Applications/CMake.app/Contents/share/cmake-4.4/Modules/BasicConfigVersion-SameMajorVersion.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDependentOption.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeFindDependencyMacro.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeGenericSystem.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckCXXSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckIncludeFileCXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckLibraryExists.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GNU.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGit.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageMessage.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindThreads.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GNUInstallDirs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckCommon.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin-Initialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/UnixPaths.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake /Users/cyclone/github/kumo-rpc/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/cmake/shark_config.cmake.in /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cxx_config.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_deps.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_install_header.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_user_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_detect.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_level.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/kmcmake_arch.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_module.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/package/pkg_dump_template.pc.in /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/default_setting.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/git_commit.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_shared.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_static.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_benchmark.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_binary.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_interface.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_library.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_test.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_xxd.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_compiler_flags.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_product_interface.cmake /Users/cyclone/github/kumo-rpc/shark/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/shark/version.h.in /Users/cyclone/github/kumo-rpc/shark/vcpkg-configuration.json /Users/cyclone/github/kumo-rpc/shark/vcpkg.json /Users/cyclone/kumo-vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.4.2/CMakeCXXCompiler.cmake CMakeFiles/4.4.2/CMakeSystem.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfig.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfigVersion.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-debug.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-release.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfig.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-debug.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-release.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /Applications/CMake.app/Contents/share/cmake-4.4/Modules/BasicConfigVersion-SameMajorVersion.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXCompiler.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCompilerIdDetection.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDependentOption.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineCompilerSupport.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeFindDependencyMacro.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeGenericSystem.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeNinjaFindMake.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeParseImplicitIncludeInfo.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeParseImplicitLinkInfo.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeParseLibraryArchitecture.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystem.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeTestCompilerCommon.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckCXXSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckIncludeFileCXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckLibraryExists.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/ADSP-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/ARMCC-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/ARMClang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/AppleClang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Borland-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Cray-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/CrayClang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Diab-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GHS-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GNU.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/IAR-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Intel-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/MSVC-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/NVHPC-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/OrangeC-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/PGI-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/PathScale-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/PellesC-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Renesas-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/SCO-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/TI-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/TIClang-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Tasking-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Watcom-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGit.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageMessage.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindThreads.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GNUInstallDirs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeDetermineLinkerId.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeInspectCXXLinker.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckCommon.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/FeatureTesting.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin-Determine-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin-Initialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/UnixPaths.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake /Users/cyclone/github/kumo-rpc/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/cmake/shark_config.cmake.in /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cxx_config.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_deps.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_install_header.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_user_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_detect.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_level.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/kmcmake_arch.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_module.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/package/pkg_dump_template.pc.in /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/default_setting.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/git_commit.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_shared.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_static.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_benchmark.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_binary.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_interface.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_library.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_test.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_xxd.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_compiler_flags.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_product_interface.cmake /Users/cyclone/github/kumo-rpc/shark/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/shark/version.h.in /Users/cyclone/github/kumo-rpc/shark/vcpkg-configuration.json /Users/cyclone/github/kumo-rpc/shark/vcpkg.json /Users/cyclone/kumo-vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.4.2/CMakeCXXCompiler.cmake CMakeFiles/4.4.2/CMakeSystem.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfig.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfigVersion.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-debug.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-release.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfig.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-debug.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-release.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets.cmake: phony
+build /Applications/CMake.app/Contents/share/cmake-4.4/Modules/BasicConfigVersion-SameMajorVersion.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDependentOption.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeFindDependencyMacro.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeGenericSystem.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckCXXSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckIncludeFileCXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckLibraryExists.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GNU.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGit.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageMessage.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindThreads.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GNUInstallDirs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckCommon.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin-Initialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/UnixPaths.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake /Users/cyclone/github/kumo-rpc/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/cmake/shark_config.cmake.in /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cxx_config.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_deps.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_install_header.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_user_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_detect.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_level.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/kmcmake_arch.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_module.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/package/pkg_dump_template.pc.in /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/default_setting.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/git_commit.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_shared.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_static.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_benchmark.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_binary.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_interface.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_library.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_test.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_xxd.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_compiler_flags.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_product_interface.cmake /Users/cyclone/github/kumo-rpc/shark/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/shark/version.h.in /Users/cyclone/github/kumo-rpc/shark/vcpkg-configuration.json /Users/cyclone/github/kumo-rpc/shark/vcpkg.json /Users/cyclone/kumo-vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.4.2/CMakeCXXCompiler.cmake CMakeFiles/4.4.2/CMakeSystem.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfig.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfigVersion.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-debug.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-release.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfig.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-debug.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-release.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets.cmake: phony
 
 
 #############################################

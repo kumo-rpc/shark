@@ -22,6 +22,7 @@
 #include <utility>
 #include <shark/schema/types.sk.h>
 #include <shark/schema/std.sk.h>
+#include <shark/schema/schema.sk.h>
 
 namespace shark{
 
@@ -37,3 +38,62 @@ namespace shark {
     /// enum scope
 }  // namespace shark 
 
+namespace shark {
+    static const ::shark::schema::File shark_schema_shark_schema_std_shark_shark = [] {
+        ::shark::schema::File out;
+        out.name = "";
+        out.mark_name();
+        out.full_name = "";
+        out.mark_full_name();
+        out.full_name_without_package = "";
+        out.mark_full_name_without_package();
+        out.path = "shark/schema/std.shark";
+        out.mark_path();
+        out.absolute_path = "/Users/cyclone/github/kumo-rpc/shark/shark/schema/std.shark";
+        out.mark_absolute_path();
+        out.package = "shark";
+        out.mark_package();
+        out.edition = "\"sk2026\"";
+        out.mark_edition();
+        {
+            ::shark::schema::Package shark_schema_value_0;
+            shark_schema_value_0.classify = "";
+            shark_schema_value_0.mark_classify();
+            shark_schema_value_0.package = "\"shark\"";
+            shark_schema_value_0.mark_package();
+            shark_schema_value_0.tailing_comment = "";
+            shark_schema_value_0.mark_tailing_comment();
+            out.packages.push_back(std::move(shark_schema_value_0));
+        }
+        out.mark_packages();
+        {
+            ::shark::schema::Import shark_schema_value_0;
+            shark_schema_value_0.classify = "";
+            shark_schema_value_0.mark_classify();
+            shark_schema_value_0.path = "shark/schema/types.shark";
+            shark_schema_value_0.mark_path();
+            shark_schema_value_0.mark_annotations();
+            shark_schema_value_0.tailing_comment = "";
+            shark_schema_value_0.mark_tailing_comment();
+            out.imports.push_back(std::move(shark_schema_value_0));
+        }
+        out.mark_imports();
+        out.mark_leading_comments();
+        out.mark_annotations();
+        out.mark_enums();
+        out.mark_structs();
+        out.mark_primitives();
+        out.mark_servlets();
+        out.mark_functions();
+        out.mark_constexprs();
+        out.mark_aliases();
+        out.mark_dependencies();
+        return out;
+    }();
+    const ::shark::schema::File* shark_schema_std_shark_shark() {
+        return &shark_schema_shark_schema_std_shark_shark;
+    }
+    class FileBase;
+    FileBase* load_generated_file(const ::shark::schema::File* file);
+    static const FileBase* shark_schema_load_shark_schema_std_shark_shark = load_generated_file(&shark_schema_shark_schema_std_shark_shark);
+}  // namespace shark

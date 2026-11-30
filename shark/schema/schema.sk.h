@@ -1178,5 +1178,9 @@ namespace shark {
 
     template <>
     struct IsSharkEnum<shark::schema::ConstKind> : ::std::true_type {};
+    namespace schema {
+    class File;
+    }
+    const schema::File* shark_schema_schema_shark_shark_schema();
 }  // namespace shark 
 

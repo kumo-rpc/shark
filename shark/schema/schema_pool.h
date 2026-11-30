@@ -417,7 +417,12 @@ namespace shark {
         std::vector<FunctionBase*>        functions_;
         std::vector<FieldBase*>           constexprs_;
         std::vector<TypeAlias*>           aliases_;
-        std::vector<FileBase*>            dependencies_;
+        struct Dependency {
+            std::string path_;
+            FileBase* file_{nullptr};
+        };
+        std::vector<Dependency>           dependencies_;
+        bool                              is_bind_{false};
 
     private:
         FileBase() = default;
@@ -447,6 +452,13 @@ namespace shark {
         bool add_file(FileBase* file);
         FileBase* get_file(std::string_view path);
         const FileBase* get_file(std::string_view path) const;
+
+        template <typename Fn>
+        void for_each_file(Fn&& fn) {
+            for (auto& entry : files_) {
+                fn(entry.second);
+            }
+        }
 
         bool add_constrain(std::string_view name, constrain_func func);
         constrain_func* get_constrain(std::string_view name);
