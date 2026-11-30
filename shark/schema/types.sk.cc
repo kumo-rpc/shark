@@ -312,6 +312,17 @@ namespace shark {
             shark_schema_value_0.mark_leading_comments();
             shark_schema_value_0.tailing_comment = "";
             shark_schema_value_0.mark_tailing_comment();
+            shark_schema_value_0.is_type = true;
+            shark_schema_value_0.mark_is_type();
+            {
+                ::shark::schema::GenericParam shark_schema_value_1;
+                shark_schema_value_1.name = "T";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.type = "shark.__builtin.list.T";
+                shark_schema_value_1.mark_type();
+                shark_schema_value_0.parameters.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_parameters();
             out.structs.push_back(std::move(shark_schema_value_0));
         }
         {
@@ -446,6 +457,17 @@ namespace shark {
             shark_schema_value_0.mark_leading_comments();
             shark_schema_value_0.tailing_comment = "";
             shark_schema_value_0.mark_tailing_comment();
+            shark_schema_value_0.is_type = true;
+            shark_schema_value_0.mark_is_type();
+            {
+                ::shark::schema::GenericParam shark_schema_value_1;
+                shark_schema_value_1.name = "K";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.type = "shark.__builtin.set.K";
+                shark_schema_value_1.mark_type();
+                shark_schema_value_0.parameters.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_parameters();
             out.structs.push_back(std::move(shark_schema_value_0));
         }
         {
@@ -580,6 +602,51 @@ namespace shark {
             shark_schema_value_0.mark_leading_comments();
             shark_schema_value_0.tailing_comment = "";
             shark_schema_value_0.mark_tailing_comment();
+            shark_schema_value_0.is_type = true;
+            shark_schema_value_0.mark_is_type();
+            {
+                ::shark::schema::GenericParam shark_schema_value_1;
+                shark_schema_value_1.name = "K";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.type = "shark.__builtin.map.K";
+                shark_schema_value_1.mark_type();
+                shark_schema_value_1.constraint.op = ::shark::schema::ConstraintOp::OR;
+                shark_schema_value_1.constraint.mark_op();
+                {
+                    ::shark::schema::TypeConstraint shark_schema_value_2;
+                    shark_schema_value_2.op = ::shark::schema::ConstraintOp::CALL;
+                    shark_schema_value_2.mark_op();
+                    shark_schema_value_2.function.name = "is_integer";
+                    shark_schema_value_2.function.mark_name();
+                    shark_schema_value_2.function.mark_arguments();
+                    shark_schema_value_2.mark_function();
+                    shark_schema_value_2.mark_operands();
+                    shark_schema_value_1.constraint.operands.push_back(std::move(shark_schema_value_2));
+                }
+                {
+                    ::shark::schema::TypeConstraint shark_schema_value_2;
+                    shark_schema_value_2.op = ::shark::schema::ConstraintOp::CALL;
+                    shark_schema_value_2.mark_op();
+                    shark_schema_value_2.function.name = "is_string";
+                    shark_schema_value_2.function.mark_name();
+                    shark_schema_value_2.function.mark_arguments();
+                    shark_schema_value_2.mark_function();
+                    shark_schema_value_2.mark_operands();
+                    shark_schema_value_1.constraint.operands.push_back(std::move(shark_schema_value_2));
+                }
+                shark_schema_value_1.constraint.mark_operands();
+                shark_schema_value_1.mark_constraint();
+                shark_schema_value_0.parameters.push_back(std::move(shark_schema_value_1));
+            }
+            {
+                ::shark::schema::GenericParam shark_schema_value_1;
+                shark_schema_value_1.name = "V";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.type = "shark.__builtin.map.V";
+                shark_schema_value_1.mark_type();
+                shark_schema_value_0.parameters.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_parameters();
             out.structs.push_back(std::move(shark_schema_value_0));
         }
         {
@@ -715,6 +782,17 @@ namespace shark {
             shark_schema_value_0.mark_leading_comments();
             shark_schema_value_0.tailing_comment = "";
             shark_schema_value_0.mark_tailing_comment();
+            shark_schema_value_0.is_type = true;
+            shark_schema_value_0.mark_is_type();
+            {
+                ::shark::schema::GenericParam shark_schema_value_1;
+                shark_schema_value_1.name = "K";
+                shark_schema_value_1.mark_name();
+                shark_schema_value_1.type = "shark.__builtin.unique_ptr.K";
+                shark_schema_value_1.mark_type();
+                shark_schema_value_0.parameters.push_back(std::move(shark_schema_value_1));
+            }
+            shark_schema_value_0.mark_parameters();
             out.structs.push_back(std::move(shark_schema_value_0));
         }
         out.mark_structs();

@@ -996,6 +996,8 @@ namespace shark::schema{
         std::string tailing_comment;
         /// @16
         std::vector<GenericParam> parameters;
+        /// @17
+        bool is_type;
         bool has_name() const { return _presence.test(0); }
         void mark_name() { _presence.set(0); }
         void unmark_name() { _presence.reset(0); }
@@ -1044,8 +1046,11 @@ namespace shark::schema{
         bool has_parameters() const { return _presence.test(15); }
         void mark_parameters() { _presence.set(15); }
         void unmark_parameters() { _presence.reset(15); }
+        bool has_is_type() const { return _presence.test(16); }
+        void mark_is_type() { _presence.set(16); }
+        void unmark_is_type() { _presence.reset(16); }
     private:
-        std::bitset<16> _presence;
+        std::bitset<17> _presence;
     };
     class File {
     public:

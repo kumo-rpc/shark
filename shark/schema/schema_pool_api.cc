@@ -130,6 +130,29 @@ namespace shark {
             out->mark_resolved_type();
         }
 
+        void export_generic_param(const GenericParam& in, ::shark::schema::GenericParam* out) {
+            if (out == nullptr) {
+                return;
+            }
+            out->name = in.name_;
+            out->mark_name();
+            if (in.type_ != nullptr && !in.type_->full_name_.empty()) {
+                out->type = in.type_->full_name_;
+                out->mark_type();
+            }
+            if (in.constraint_.has_value()) {
+                SchemaTypeConstraint::from(&*in.constraint_)->export_to(&out->constraint);
+                out->mark_constraint();
+            }
+            if (!in.subs_.empty()) {
+                out->subs.resize(in.subs_.size());
+                for (size_t i = 0; i < in.subs_.size(); ++i) {
+                    export_generic_param(in.subs_[i], &out->subs[i]);
+                }
+                out->mark_subs();
+            }
+        }
+
     }  // namespace
 
     void SchemaTypeName::export_to(::shark::schema::TypeName* out) const {
@@ -656,6 +679,15 @@ namespace shark {
         if (tailing_comment_ != nullptr) {
             out->tailing_comment = comment_text(tailing_comment_);
             out->mark_tailing_comment();
+        }
+        out->is_type = is_type_;
+        out->mark_is_type();
+        if (!parameters_.empty()) {
+            out->parameters.resize(parameters_.size());
+            for (size_t i = 0; i < parameters_.size(); ++i) {
+                export_generic_param(parameters_[i], &out->parameters[i]);
+            }
+            out->mark_parameters();
         }
     }
 

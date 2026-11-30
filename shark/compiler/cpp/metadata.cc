@@ -48,6 +48,7 @@ namespace shark::compiler::cpp {
         using ::shark::schema::File;
         using ::shark::schema::Function;
         using ::shark::schema::FunctionAlias;
+        using ::shark::schema::GenericParam;
         using ::shark::schema::Import;
         using ::shark::schema::Package;
         using ::shark::schema::PhysicalType;
@@ -225,6 +226,9 @@ namespace shark::compiler::cpp {
                 line("}");
                 line("class FileBase;");
                 line("FileBase* load_generated_file(const ::shark::schema::File* file);");
+                for (const std::string& dependency : dependencies) {
+                    line("FileBase* shark_schema_load_" + dependency + "();");
+                }
                 line("FileBase* shark_schema_load_" + symbol + "() {");
                 indent();
                 line("static FileBase* loaded = nullptr;");
@@ -236,7 +240,6 @@ namespace shark::compiler::cpp {
                 line("}");
                 line("once = true;");
                 for (const std::string& dependency : dependencies) {
-                    line("FileBase* shark_schema_load_" + dependency + "();");
                     line("shark_schema_load_" + dependency + "();");
                 }
                 line("loaded = load_generated_file(&" + variable + ");");
@@ -313,6 +316,7 @@ namespace shark::compiler::cpp {
 
             void emit_type_name(const std::string& expr, const TypeName& value);
             void emit_constraint(const std::string& expr, const TypeConstraint& value);
+            void emit_generic_param(const std::string& expr, const GenericParam& value);
             void emit_const(const std::string& expr, const ConstValue& value);
             void emit_annotation(const std::string& expr, const Annotation& value);
             void emit_package(const std::string& expr, const Package& value);
@@ -838,6 +842,24 @@ namespace shark::compiler::cpp {
             }
         }
 
+        void Emitter::emit_generic_param(const std::string& expr, const GenericParam& value) {
+            if (value.has_name()) {
+                assign_string(expr, "name", value.name);
+            }
+            if (value.has_type()) {
+                assign_string(expr, "type", value.type);
+            }
+            if (value.has_constraint()) {
+                emit_constraint(expr + ".constraint", value.constraint);
+                line(expr + ".mark_constraint();");
+            }
+            if (value.has_subs()) {
+                emit_vec(expr, "subs", "::shark::schema::GenericParam", value.subs, [this](const std::string& item, const GenericParam& nested) {
+                    emit_generic_param(item, nested);
+                });
+            }
+        }
+
         void Emitter::emit_struct(const std::string& expr, const Struct& value) {
             if (value.has_name()) {
                 emit_type_name(expr + ".name", value.name);
@@ -898,6 +920,14 @@ namespace shark::compiler::cpp {
             }
             if (value.has_tailing_comment()) {
                 assign_string(expr, "tailing_comment", value.tailing_comment);
+            }
+            if (value.has_is_type()) {
+                assign_bool(expr, "is_type", value.is_type);
+            }
+            if (value.has_parameters()) {
+                emit_vec(expr, "parameters", "::shark::schema::GenericParam", value.parameters, [this](const std::string& item, const GenericParam& nested) {
+                    emit_generic_param(item, nested);
+                });
             }
         }
 

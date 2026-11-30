@@ -150,6 +150,7 @@ namespace shark {
 
         void load_type_name(shark::TypeName& out, const ::shark::schema::TypeName& in);
         void load_constraint(shark::TypeConstraint& out, const ::shark::schema::TypeConstraint& in);
+        void load_generic_param(SchemaPoolBase& pool, GenericParam& out, const ::shark::schema::GenericParam& in);
         shark::ConstValue* load_const(SchemaPoolBase& pool, const ::shark::schema::ConstValue& in);
         AnnotationBase* load_annotation(SchemaPoolBase& pool, const ::shark::schema::Annotation& in);
         FieldBase* load_field(SchemaPoolBase& pool, const ::shark::schema::Field& in);
@@ -618,6 +619,29 @@ namespace shark {
             return out;
         }
 
+        void load_generic_param(SchemaPoolBase& pool, GenericParam& out, const ::shark::schema::GenericParam& in) {
+            if (in.has_name()) {
+                out.name_ = in.name;
+            }
+            if (in.has_type()) {
+                TypeInfo* placeholder = pool.create<TypeInfo>();
+                placeholder->symbol_type_ = SymbolType::PLACEHOLDER;
+                placeholder->full_name_ = in.type;
+                placeholder->full_name_without_package_ = in.type;
+                out.type_ = placeholder;
+            }
+            if (in.has_constraint()) {
+                out.constraint_ = shark::TypeConstraint{};
+                load_constraint(*out.constraint_, in.constraint);
+            }
+            if (in.has_subs()) {
+                out.subs_.resize(in.subs.size());
+                for (size_t i = 0; i < in.subs.size(); ++i) {
+                    load_generic_param(pool, out.subs_[i], in.subs[i]);
+                }
+            }
+        }
+
         StructBase* load_struct(SchemaPoolBase& pool, const ::shark::schema::Struct& in) {
             StructBase* out = pool.create<StructBase>();
             out->symbol_type_ = SymbolType::STRUCT;
@@ -635,6 +659,15 @@ namespace shark {
             }
             if (in.has_generic()) {
                 out->generic_ = in.generic;
+            }
+            if (in.has_is_type()) {
+                out->is_type_ = in.is_type;
+            }
+            if (in.has_parameters()) {
+                out->parameters_.resize(in.parameters.size());
+                for (size_t i = 0; i < in.parameters.size(); ++i) {
+                    load_generic_param(pool, out->parameters_[i], in.parameters[i]);
+                }
             }
             if (in.has_phy_type()) {
                 out->phy_type_ = cast_phy(in.phy_type);

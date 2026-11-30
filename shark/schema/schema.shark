@@ -293,6 +293,7 @@ struct Struct {
     optional list<string> leading_comments @ 14;
     optional string tailing_comment @ 15;
     optional list<GenericParam> parameters @ 16;
+    optional bool is_type @ 17;
 }
 
 struct File {
