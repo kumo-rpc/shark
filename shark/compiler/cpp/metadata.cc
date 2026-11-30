@@ -14,14 +14,24 @@
 //
 
 #include <shark/compiler/cpp/metadata.h>
+#include <shark/common/clog.h>
 #include <turbo/strings/str_replace.h>
 
 #include <charconv>
 #include <map>
 #include <string>
 #include <utility>
+#include <vector>
 
 namespace shark::compiler::cpp {
+
+    std::string metadata_symbol(const SchemaFile* file) {
+        if (file == nullptr) {
+            return {};
+        }
+        return turbo::StrReplaceAll(file->path() + "_" + file->package(), {{"/", "_"}, {".", "_"}});
+    }
+
     namespace {
 
         using ::shark::schema::Annotation;
@@ -48,10 +58,6 @@ namespace shark::compiler::cpp {
         using ::shark::schema::TypeAlias;
         using ::shark::schema::TypeConstraint;
         using ::shark::schema::TypeName;
-
-        std::string metadata_symbol(const SchemaFile* file) {
-            return turbo::StrReplaceAll(file->path() + "_" + file->package(), {{"/", "_"}, {".", "_"}});
-        }
 
         std::string escape_cpp(const std::string& text) {
             std::string out;
@@ -201,7 +207,7 @@ namespace shark::compiler::cpp {
         public:
             explicit Emitter(io::Printer& printer) : _printer(printer) {}
 
-            void emit_file(const std::string& symbol, const File& file) {
+            void emit_file(const std::string& symbol, const File& file, const std::vector<std::string>& dependencies) {
                 const std::string variable = "shark_schema_" + symbol;
                 line("namespace shark {");
                 indent();
@@ -219,7 +225,24 @@ namespace shark::compiler::cpp {
                 line("}");
                 line("class FileBase;");
                 line("FileBase* load_generated_file(const ::shark::schema::File* file);");
-                line("static const FileBase* shark_schema_load_" + symbol + " = load_generated_file(&" + variable + ");");
+                line("FileBase* shark_schema_load_" + symbol + "() {");
+                indent();
+                line("static FileBase* loaded = nullptr;");
+                line("static bool once = false;");
+                line("if (once) {");
+                indent();
+                line("return loaded;");
+                outdent();
+                line("}");
+                line("once = true;");
+                for (const std::string& dependency : dependencies) {
+                    line("FileBase* shark_schema_load_" + dependency + "();");
+                    line("shark_schema_load_" + dependency + "();");
+                }
+                line("loaded = load_generated_file(&" + variable + ");");
+                line("return loaded;");
+                outdent();
+                line("}");
                 outdent();
                 line("}  // namespace shark");
             }
@@ -973,7 +996,9 @@ namespace shark::compiler::cpp {
             "namespace schema {\n"
             "class File;\n"
             "}\n"
-            "const schema::File* $symbol$();\n");
+            "const schema::File* $symbol$();\n"
+            "class FileBase;\n"
+            "FileBase* shark_schema_load_$symbol$();\n");
     }
 
     void generate_file_metadata(io::Printer& printer, const SchemaFile* file) {
@@ -982,8 +1007,24 @@ namespace shark::compiler::cpp {
         }
         ::shark::schema::File metadata;
         file->export_to(&metadata);
+        std::vector<std::string> dependencies;
+        for (uint32_t i = 0; i < file->import_size(); ++i) {
+            const SchemaImport* import = file->import(i);
+            if (import == nullptr || !import->classify().empty()) {
+                continue;
+            }
+            const SchemaFile* imported = file->imported_file(i);
+            if (imported == nullptr) {
+                shark::common::report_error(file->path() + " import `" + import->path() + "` was not loaded");
+                continue;
+            }
+            const std::string dependency = metadata_symbol(imported);
+            if (!dependency.empty()) {
+                dependencies.push_back(dependency);
+            }
+        }
         Emitter emitter(printer);
-        emitter.emit_file(metadata_symbol(file), metadata);
+        emitter.emit_file(metadata_symbol(file), metadata, dependencies);
     }
 
 }  // namespace shark::compiler::cpp

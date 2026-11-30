@@ -67,6 +67,8 @@ namespace shark {
     class File;
     }
     const schema::File* shark_schema_std_shark_shark();
+    class FileBase;
+    FileBase* shark_schema_load_shark_schema_std_shark_shark();
 }  // namespace shark 
 
 namespace shark{

@@ -65,6 +65,12 @@ namespace shark {
 
     //////////////////////////////////////////////////////////////////////////////
     /// enum scope
+    namespace schema {
+    class File;
+    }
+    const schema::File* shark_schema_types_shark_shark___builtin();
+    class FileBase;
+    FileBase* shark_schema_load_shark_schema_types_shark_shark___builtin();
     template <>
     struct TypeInfoTraitImpl<void> {
         static const TypeInfo* schema();
@@ -128,31 +134,31 @@ namespace shark {
     template <typename T>
     struct TypeInfoTraitImpl<std::vector<T>> {
         static const TypeInfo* schema() {
+            shark_schema_load_shark_schema_types_shark_shark___builtin();
             return generated_type_info("shark.__builtin.list");
         }
     };
     template <typename K>
     struct TypeInfoTraitImpl<std::set<K>> {
         static const TypeInfo* schema() {
+            shark_schema_load_shark_schema_types_shark_shark___builtin();
             return generated_type_info("shark.__builtin.set");
         }
     };
     template <typename K, typename V>
     struct TypeInfoTraitImpl<std::map<K, V>> {
         static const TypeInfo* schema() {
+            shark_schema_load_shark_schema_types_shark_shark___builtin();
             return generated_type_info("shark.__builtin.map");
         }
     };
     template <typename K>
     struct TypeInfoTraitImpl<std::unique_ptr<K>> {
         static const TypeInfo* schema() {
+            shark_schema_load_shark_schema_types_shark_shark___builtin();
             return generated_type_info("shark.__builtin.unique_ptr");
         }
     };
-    namespace schema {
-    class File;
-    }
-    const schema::File* shark_schema_types_shark_shark___builtin();
 }  // namespace shark 
 
 namespace shark::__builtin{

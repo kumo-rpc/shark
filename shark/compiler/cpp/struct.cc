@@ -862,13 +862,15 @@ std::string place_new(const SchemaField* field, const std::string& source) {
         }
     }
 
-    void StructGenerator::generate_traits_define(io::Printer& printer) {
+    void StructGenerator::generate_traits_define(io::Printer& printer, const std::string& load_symbol) {
         if (_struct != nullptr && !_struct->is_type() && !_struct->generic() && !_struct->full_name().empty()) {
             std::map<std::string, std::string> vars;
             vars["type"] = turbo::StrReplaceAll(_struct->full_name(), {{".", "::"}});
             vars["full_name"] = escape_printer_text(_struct->full_name());
+            vars["load"] = load_symbol;
             printer.print(vars,
                 "const TypeInfo* TypeInfoTraitImpl<$type$>::schema() {\n"
+                "    shark_schema_load_$load$();\n"
                 "    return generated_type_info(\"$full_name$\");\n"
                 "}\n");
         }
@@ -881,7 +883,7 @@ std::string place_new(const SchemaField* field, const std::string& source) {
                 continue;
             }
             StructGenerator generator(nested);
-            generator.generate_traits_define(printer);
+            generator.generate_traits_define(printer, load_symbol);
         }
     }
 

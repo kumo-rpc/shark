@@ -39,48 +39,63 @@ namespace shark {
     //////////////////////////////////////////////////////////////////////////////
     /// enum scope
     const TypeInfo* TypeInfoTraitImpl<void>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.void");
     }
     const TypeInfo* TypeInfoTraitImpl<bool>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.bool");
     }
     const TypeInfo* TypeInfoTraitImpl<int8_t>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.int8");
     }
     const TypeInfo* TypeInfoTraitImpl<uint8_t>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.uint8");
     }
     const TypeInfo* TypeInfoTraitImpl<int16_t>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.int16");
     }
     const TypeInfo* TypeInfoTraitImpl<uint16_t>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.uint16");
     }
     const TypeInfo* TypeInfoTraitImpl<int32_t>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.int32");
     }
     const TypeInfo* TypeInfoTraitImpl<uint32_t>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.uint32");
     }
     const TypeInfo* TypeInfoTraitImpl<int64_t>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.int64");
     }
     const TypeInfo* TypeInfoTraitImpl<uint64_t>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.uint64");
     }
     const TypeInfo* TypeInfoTraitImpl<__int128>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.int128");
     }
     const TypeInfo* TypeInfoTraitImpl<unsigned __int128>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.uint128");
     }
     const TypeInfo* TypeInfoTraitImpl<float>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.float32");
     }
     const TypeInfo* TypeInfoTraitImpl<double>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.float64");
     }
     const TypeInfo* TypeInfoTraitImpl<std::string>::schema() {
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
         return generated_type_info("shark.__builtin.string");
     }
 }  // namespace shark 
@@ -3046,5 +3061,14 @@ namespace shark {
     }
     class FileBase;
     FileBase* load_generated_file(const ::shark::schema::File* file);
-    static const FileBase* shark_schema_load_shark_schema_types_shark_shark___builtin = load_generated_file(&shark_schema_shark_schema_types_shark_shark___builtin);
+    FileBase* shark_schema_load_shark_schema_types_shark_shark___builtin() {
+        static FileBase* loaded = nullptr;
+        static bool once = false;
+        if (once) {
+            return loaded;
+        }
+        once = true;
+        loaded = load_generated_file(&shark_schema_shark_schema_types_shark_shark___builtin);
+        return loaded;
+    }
 }  // namespace shark

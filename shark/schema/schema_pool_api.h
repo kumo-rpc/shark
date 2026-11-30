@@ -595,6 +595,13 @@ namespace shark {
             }
             return file;
         }
+        [[nodiscard]] const SchemaFile* imported_file(uint32_t index) const {
+            const SchemaImport* node = import(index);
+            if (node == nullptr || pool_ == nullptr || node->path().empty()) {
+                return nullptr;
+            }
+            return from(pool_->get_file(node->path()));
+        }
     };
 
     inline const SchemaFile* SchemaField::file() const {

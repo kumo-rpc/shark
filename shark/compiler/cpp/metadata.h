@@ -22,5 +22,6 @@ namespace shark::compiler::cpp {
 
     void generate_file_metadata_declare(io::Printer& printer, const SchemaFile* file);
     void generate_file_metadata(io::Printer& printer, const SchemaFile* file);
+    std::string metadata_symbol(const SchemaFile* file);
 
 }  // namespace shark::compiler::cpp

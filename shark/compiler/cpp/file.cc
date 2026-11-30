@@ -239,8 +239,10 @@ void generate_type_trait_define(io::Printer& printer, const SchemaFile* file) {
         std::map<std::string, std::string> vars;
         vars["cpp_type"] = escape_printer_text(cpp_type);
         vars["full_name"] = escape_printer_text(primitive->full_name());
+        vars["load"] = metadata_symbol(file);
         printer.print(vars,
             "const TypeInfo* TypeInfoTraitImpl<$cpp_type$>::schema() {\n"
+            "    shark_schema_load_$load$();\n"
             "    return generated_type_info(\"$full_name$\");\n"
             "}\n");
     }
@@ -316,6 +318,7 @@ void generate_type_struct_trait_declare(io::Printer& printer, const SchemaFile* 
         std::map<std::string, std::string> vars;
         vars["cpp_type"] = escape_printer_text(cpp_type);
         vars["full_name"] = escape_printer_text(item->full_name());
+        vars["load"] = metadata_symbol(file);
         if (item->parameter_size() == 0) {
             printer.print(vars,
                 "template <>\n"
@@ -336,6 +339,7 @@ void generate_type_struct_trait_declare(io::Printer& printer, const SchemaFile* 
             "template <$params$>\n"
             "struct TypeInfoTraitImpl<$cpp_type$<$args$>> {\n"
             "    static const TypeInfo* schema() {\n"
+            "        shark_schema_load_$load$();\n"
             "        return generated_type_info(\"$full_name$\");\n"
             "    }\n"
             "};\n");
@@ -358,8 +362,10 @@ void generate_type_struct_trait_define(io::Printer& printer, const SchemaFile* f
         std::map<std::string, std::string> vars;
         vars["cpp_type"] = escape_printer_text(cpp_type);
         vars["full_name"] = escape_printer_text(item->full_name());
+        vars["load"] = metadata_symbol(file);
         printer.print(vars,
             "const TypeInfo* TypeInfoTraitImpl<$cpp_type$>::schema() {\n"
+            "    shark_schema_load_$load$();\n"
             "    return generated_type_info(\"$full_name$\");\n"
             "}\n");
     }
@@ -646,9 +652,9 @@ void FileGenerator::generate_header(io::Printer& printer) {
         for (auto &it : _struct_generators) {
             it.generate_traits_declare(printer);
         }
+        generate_file_metadata_declare(printer, _file);
         generate_type_trait_declare(printer, _file);
         generate_type_struct_trait_declare(printer, _file);
-        generate_file_metadata_declare(printer, _file);
 
     }
     printer.outdent();
@@ -702,10 +708,10 @@ void FileGenerator::generate_source(io::Printer& printer) {
         printer.print("//////////////////////////////////////////////////////////////////////////////\n");
         printer.print("/// enum scope\n");
         for (auto &it : _enum_generators) {
-            it.generate_traits_define(printer);
+            it.generate_traits_define(printer, metadata_symbol(_file));
         }
         for (auto &it : _struct_generators) {
-            it.generate_traits_define(printer);
+            it.generate_traits_define(printer, metadata_symbol(_file));
         }
         generate_type_trait_define(printer, _file);
         generate_type_struct_trait_define(printer, _file);

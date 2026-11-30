@@ -214,7 +214,7 @@ namespace shark::compiler::cpp {
             "};\n");
     }
 
-    void EnumGenerator::generate_traits_define(io::Printer& printer) {
+    void EnumGenerator::generate_traits_define(io::Printer& printer, const std::string& load_symbol) {
         if (!global_enum(_enum)) {
             return;
         }
@@ -222,8 +222,10 @@ namespace shark::compiler::cpp {
         std::map<std::string, std::string> vars;
         vars["type"] = type;
         vars["full_name"] = escape_printer_text(_enum->full_name());
+        vars["load"] = load_symbol;
         printer.print(vars,
             "const TypeInfo* TypeInfoTraitImpl<$type$>::schema() {\n"
+            "    shark_schema_load_$load$();\n"
             "    return generated_type_info(\"$full_name$\");\n"
             "}\n"
             "\n"

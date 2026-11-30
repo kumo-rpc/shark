@@ -95,5 +95,16 @@ namespace shark {
     }
     class FileBase;
     FileBase* load_generated_file(const ::shark::schema::File* file);
-    static const FileBase* shark_schema_load_shark_schema_std_shark_shark = load_generated_file(&shark_schema_shark_schema_std_shark_shark);
+    FileBase* shark_schema_load_shark_schema_std_shark_shark() {
+        static FileBase* loaded = nullptr;
+        static bool once = false;
+        if (once) {
+            return loaded;
+        }
+        once = true;
+        FileBase* shark_schema_load_shark_schema_types_shark_shark___builtin();
+        shark_schema_load_shark_schema_types_shark_shark___builtin();
+        loaded = load_generated_file(&shark_schema_shark_schema_std_shark_shark);
+        return loaded;
+    }
 }  // namespace shark

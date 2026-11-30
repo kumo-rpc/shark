@@ -36,6 +36,7 @@ namespace shark {
     //////////////////////////////////////////////////////////////////////////////
     /// enum scope
     const TypeInfo* TypeInfoTraitImpl<shark::schema::FieldLabel>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.FieldLabel");
     }
 
@@ -86,6 +87,7 @@ namespace shark {
         return true;
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::PhysicalType>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.PhysicalType");
     }
 
@@ -238,6 +240,7 @@ namespace shark {
         return true;
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::EnumUnderlying>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.EnumUnderlying");
     }
 
@@ -312,6 +315,7 @@ namespace shark {
         return true;
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::ConstraintOp>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.ConstraintOp");
     }
 
@@ -368,6 +372,7 @@ namespace shark {
         return true;
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::ConstKind>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.ConstKind");
     }
 
@@ -454,69 +459,91 @@ namespace shark {
         return true;
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::ConstraintFunction>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.ConstraintFunction");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::TypeConstraint>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.TypeConstraint");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::TypeName>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.TypeName");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::ConstIdent>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.ConstIdent");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::ConstValue>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.ConstValue");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::ConstMapEntry>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.ConstMapEntry");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::ConstStructField>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.ConstStructField");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::Annotation>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.Annotation");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::Package>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.Package");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::Import>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.Import");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::EnumValue>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.EnumValue");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::Enum>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.Enum");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::Field>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.Field");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::Primitive>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.Primitive");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::TypeAlias>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.TypeAlias");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::Function>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.Function");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::FunctionAlias>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.FunctionAlias");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::Servlet>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.Servlet");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::ServletAlias>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.ServletAlias");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::GenericParam>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.GenericParam");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::Struct>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.Struct");
     }
     const TypeInfo* TypeInfoTraitImpl<shark::schema::File>::schema() {
+        shark_schema_load_shark_schema_schema_shark_shark_schema();
         return generated_type_info("shark.schema.File");
     }
 }  // namespace shark 
@@ -9318,5 +9345,16 @@ namespace shark {
     }
     class FileBase;
     FileBase* load_generated_file(const ::shark::schema::File* file);
-    static const FileBase* shark_schema_load_shark_schema_schema_shark_shark_schema = load_generated_file(&shark_schema_shark_schema_schema_shark_shark_schema);
+    FileBase* shark_schema_load_shark_schema_schema_shark_shark_schema() {
+        static FileBase* loaded = nullptr;
+        static bool once = false;
+        if (once) {
+            return loaded;
+        }
+        once = true;
+        FileBase* shark_schema_load_shark_schema_std_shark_shark();
+        shark_schema_load_shark_schema_std_shark_shark();
+        loaded = load_generated_file(&shark_schema_shark_schema_schema_shark_shark_schema);
+        return loaded;
+    }
 }  // namespace shark

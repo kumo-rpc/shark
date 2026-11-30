@@ -32,7 +32,7 @@ namespace shark::compiler::cpp {
         void generate_nested_declare(io::Printer& printer);
 
         void generate_traits_declare(io::Printer& printer);
-        void generate_traits_define(io::Printer& printer);
+        void generate_traits_define(io::Printer& printer, const std::string& load_symbol);
 
         /// header source define if need.
         void generate_inline_define(io::Printer& printer);

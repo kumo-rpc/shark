@@ -31,7 +31,7 @@ namespace shark::compiler::cpp {
         void generate_alias_declare(io::Printer& printer);
         void generate_define(io::Printer& printer);
         void generate_traits_declare(io::Printer& printer);
-        void generate_traits_define(io::Printer& printer);
+        void generate_traits_define(io::Printer& printer, const std::string& load_symbol);
         void generate_schema_inline(io::Printer& printer);
         void generate_union(io::Printer& printer);
         void generate_presence_api(io::Printer& printer);
