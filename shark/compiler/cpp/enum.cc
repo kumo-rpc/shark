@@ -198,8 +198,6 @@ namespace shark::compiler::cpp {
             "    static constexpr $type$ enum_min = static_cast<$type$>($min$);\n"
             "    static constexpr $type$ enum_max = static_cast<$type$>($max$);\n"
             "    static constexpr uint32_t value_count = $count$;\n"
-            "    static constexpr bool has_schema = true;\n"
-            "    static const SchemaEnum* schema();\n"
             "    static std::string_view enum_name($type$ enum_t_value);\n"
             "    static bool enum_parse(std::string_view name, $type$* value);\n"
             "    static bool is_valid(int64_t value);\n"
@@ -208,7 +206,12 @@ namespace shark::compiler::cpp {
             "};\n"
             "\n"
             "template <>\n"
-            "struct IsSharkEnum<$type$> : ::std::true_type {};\n");
+            "struct IsSharkEnum<$type$> : ::std::true_type {};\n"
+            "\n"
+            "template <>\n"
+            "struct TypeInfoTraitImpl<$type$> {\n"
+            "    static const TypeInfo* schema();\n"
+            "};\n");
     }
 
     void EnumGenerator::generate_traits_define(io::Printer& printer) {
@@ -218,9 +221,10 @@ namespace shark::compiler::cpp {
         std::string type = turbo::StrReplaceAll(_enum->full_name(), {{".", "::"}});
         std::map<std::string, std::string> vars;
         vars["type"] = type;
+        vars["full_name"] = escape_printer_text(_enum->full_name());
         printer.print(vars,
-            "const SchemaEnum* EnumTraitImpl<$type$>::schema() {\n"
-            "    return nullptr;\n"
+            "const TypeInfo* TypeInfoTraitImpl<$type$>::schema() {\n"
+            "    return generated_type_info(\"$full_name$\");\n"
             "}\n"
             "\n"
             "std::string_view EnumTraitImpl<$type$>::enum_name($type$ enum_t_value) {\n"

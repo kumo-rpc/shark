@@ -30,7 +30,6 @@
 //   - `enum_min`, `enum_max`        constexpr bounds
 //   - `value_count`                 number of enumerators
 //   - `is_valid(int64_t)`           raw wire value is a known enumerator
-//   - `schema()`                const SchemaEnum* (nullptr in lite)
 //   - `enum_name(E)`                canonical name ("" in lite)
 //   - `enum_parse(string_view, E*)  name -> value (false in lite)
 //
@@ -49,14 +48,14 @@
 
 #pragma once
 
+#include <shark/type_info_trait.h>
+
 #include <cstdint>
 #include <type_traits>
 #include <string_view>
 #include <limits>
 
 namespace shark {
-
-    class SchemaEnum;
 
     ////////////////////////////////////////////////////////////////////////
     /// generated
@@ -72,9 +71,8 @@ namespace shark {
     ///   using underlying;              int8/uint8/int16/uint16/int32/uint32
     ///   static constexpr E enum_min;
     ///   static constexpr E enum_max;
-    ///   static constexpr uint32_t enum_array_size;
+    ///   static constexpr uint32_t value_count;
     ///   static bool is_valid(int64_t);        // range already checked by caller
-    ///   static const SchemaEnum* schema();
     ///   static std::string_view enum_name(E);
     ///   static bool enum_parse(std::string_view, E*);
     ///
@@ -87,15 +85,14 @@ namespace shark {
     ///       using underlying = uint8_t;
     ///       static constexpr Color enum_min = Color::RED;
     ///       static constexpr Color enum_max = Color::BLUE;
-    ///       static constexpr uint32_t enum_array_size = 3;
+    ///       static constexpr uint32_t value_count = 3;
     ///       static bool is_valid(int64_t v);
-    ///       static const SchemaEnum* schema();
     ///       static std::string_view enum_name(Color v);
     ///       static bool enum_parse(std::string_view name, Color* out);
     ///   };
     ///
-    ///   // bodies of is_valid / schema / enum_name / enum_parse go to
-    ///   // the generated .cc (lite mode: nullptr / "" / false).
+    ///   // schema() is TypeInfoTraitImpl<E>::schema().
+    ///   // bodies of is_valid / enum_name / enum_parse go to the generated .cc.
     template <typename E>
     struct EnumTraitImpl {
         using underlying = void;
@@ -103,12 +100,6 @@ namespace shark {
         static constexpr E enum_max = static_cast<E>(0);
 
         static constexpr uint32_t value_count = 0;
-
-        static constexpr bool has_schema = false;
-
-        static inline const SchemaEnum* schema() {
-            return nullptr;
-        }
 
         static inline std::string_view enum_name(E enum_t_value) {
             (void)enum_t_value;
@@ -128,18 +119,8 @@ namespace shark {
         }
     };
 
-    template <typename E, bool Has>
-    struct SchemaEnumProvider {};
-
     template <typename E>
-    struct SchemaEnumProvider<E, true> {
-        static inline const SchemaEnum* schema() {
-            return EnumTraitImpl<E>::schema();
-        }
-    };
-
-    template <typename E>
-    struct EnumTrait : public SchemaEnumProvider<E,EnumTraitImpl<E>::has_schema>{
+    struct EnumTrait : public TypeInfoTrait<E> {
         using underlying = typename EnumTraitImpl<E>::underlying;
         using enum_type = E;
 
@@ -160,8 +141,6 @@ namespace shark {
 
         static constexpr underlying underlying_min = static_cast<underlying>(enum_min);
         static constexpr underlying underlying_max = static_cast<underlying>(enum_max);
-
-        static constexpr bool has_schema = EnumTraitImpl<E>::has_schema;
 
         static constexpr bool fits_underlying(int64_t value) {
             return EnumTraitImpl<E>::fits_underlying(value);

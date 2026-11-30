@@ -862,10 +862,16 @@ namespace shark {
 
     const TypeInfo* generated_type_info(std::string_view full_name) {
         const SymbolBase* symbol = generated_pool().get_symbol(full_name);
-        if (symbol == nullptr || symbol->symbol_type_ != SymbolType::STRUCT) {
+        if (symbol == nullptr) {
             return nullptr;
         }
-        return static_cast<const StructBase*>(symbol);
+        if (symbol->symbol_type_ == SymbolType::STRUCT) {
+            return static_cast<const StructBase*>(symbol);
+        }
+        if (symbol->symbol_type_ == SymbolType::ENUM) {
+            return static_cast<const EnumBase*>(symbol);
+        }
+        return nullptr;
     }
 
     FileBase* load_generated_file(const ::shark::schema::File* file) {

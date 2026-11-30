@@ -868,8 +868,7 @@ std::string place_new(const SchemaField* field, const std::string& source) {
             vars["type"] = turbo::StrReplaceAll(_struct->full_name(), {{".", "::"}});
             printer.print(vars,
                 "template <>\n"
-                "struct StructTraitImpl<$type$> {\n"
-                "    static constexpr bool has_schema = true;\n"
+                "struct TypeInfoTraitImpl<$type$> {\n"
                 "    static const TypeInfo* schema();\n"
                 "};\n"
                 "\n"
@@ -895,7 +894,7 @@ std::string place_new(const SchemaField* field, const std::string& source) {
             vars["type"] = turbo::StrReplaceAll(_struct->full_name(), {{".", "::"}});
             vars["full_name"] = escape_printer_text(_struct->full_name());
             printer.print(vars,
-                "const TypeInfo* StructTraitImpl<$type$>::schema() {\n"
+                "const TypeInfo* TypeInfoTraitImpl<$type$>::schema() {\n"
                 "    return generated_type_info(\"$full_name$\");\n"
                 "}\n");
         }

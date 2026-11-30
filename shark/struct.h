@@ -15,32 +15,11 @@
 
 #pragma once
 
-#include <string_view>
+#include <shark/type_info_trait.h>
+
 #include <type_traits>
 
 namespace shark {
-
-    class TypeInfo;
-
-    const TypeInfo* generated_type_info(std::string_view full_name);
-
-    template <typename T>
-    struct StructTraitImpl {
-        static constexpr bool has_schema = false;
-
-        static inline const TypeInfo* schema() {
-            return nullptr;
-        }
-    };
-
-    template <typename T>
-    struct StructTrait {
-        static_assert(StructTraitImpl<T>::has_schema, "not shark generated struct");
-
-        static inline const TypeInfo* schema() {
-            return StructTraitImpl<T>::schema();
-        }
-    };
 
     template <typename T>
     struct IsSharkStruct : ::std::false_type {};
@@ -49,5 +28,10 @@ namespace shark {
     constexpr bool is_shark_struct() {
         return IsSharkStruct<T>::value;
     }
+
+    template <typename T>
+    struct StructTrait : TypeInfoTrait<T> {
+        static_assert(IsSharkStruct<T>::value, "not shark generated struct");
+    };
 
 }  // namespace shark

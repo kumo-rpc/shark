@@ -1141,8 +1141,6 @@ namespace shark {
         static constexpr shark::schema::FieldLabel enum_min = static_cast<shark::schema::FieldLabel>(0);
         static constexpr shark::schema::FieldLabel enum_max = static_cast<shark::schema::FieldLabel>(2);
         static constexpr uint32_t value_count = 3;
-        static constexpr bool has_schema = true;
-        static const SchemaEnum* schema();
         static std::string_view enum_name(shark::schema::FieldLabel enum_t_value);
         static bool enum_parse(std::string_view name, shark::schema::FieldLabel* value);
         static bool is_valid(int64_t value);
@@ -1152,14 +1150,17 @@ namespace shark {
 
     template <>
     struct IsSharkEnum<shark::schema::FieldLabel> : ::std::true_type {};
+
+    template <>
+    struct TypeInfoTraitImpl<shark::schema::FieldLabel> {
+        static const TypeInfo* schema();
+    };
     template <>
     struct EnumTraitImpl<shark::schema::PhysicalType> {
         using underlying = uint8_t;
         static constexpr shark::schema::PhysicalType enum_min = static_cast<shark::schema::PhysicalType>(0);
         static constexpr shark::schema::PhysicalType enum_max = static_cast<shark::schema::PhysicalType>(19);
         static constexpr uint32_t value_count = 20;
-        static constexpr bool has_schema = true;
-        static const SchemaEnum* schema();
         static std::string_view enum_name(shark::schema::PhysicalType enum_t_value);
         static bool enum_parse(std::string_view name, shark::schema::PhysicalType* value);
         static bool is_valid(int64_t value);
@@ -1169,14 +1170,17 @@ namespace shark {
 
     template <>
     struct IsSharkEnum<shark::schema::PhysicalType> : ::std::true_type {};
+
+    template <>
+    struct TypeInfoTraitImpl<shark::schema::PhysicalType> {
+        static const TypeInfo* schema();
+    };
     template <>
     struct EnumTraitImpl<shark::schema::EnumUnderlying> {
         using underlying = uint8_t;
         static constexpr shark::schema::EnumUnderlying enum_min = static_cast<shark::schema::EnumUnderlying>(0);
         static constexpr shark::schema::EnumUnderlying enum_max = static_cast<shark::schema::EnumUnderlying>(6);
         static constexpr uint32_t value_count = 7;
-        static constexpr bool has_schema = true;
-        static const SchemaEnum* schema();
         static std::string_view enum_name(shark::schema::EnumUnderlying enum_t_value);
         static bool enum_parse(std::string_view name, shark::schema::EnumUnderlying* value);
         static bool is_valid(int64_t value);
@@ -1186,14 +1190,17 @@ namespace shark {
 
     template <>
     struct IsSharkEnum<shark::schema::EnumUnderlying> : ::std::true_type {};
+
+    template <>
+    struct TypeInfoTraitImpl<shark::schema::EnumUnderlying> {
+        static const TypeInfo* schema();
+    };
     template <>
     struct EnumTraitImpl<shark::schema::ConstraintOp> {
         using underlying = uint8_t;
         static constexpr shark::schema::ConstraintOp enum_min = static_cast<shark::schema::ConstraintOp>(0);
         static constexpr shark::schema::ConstraintOp enum_max = static_cast<shark::schema::ConstraintOp>(3);
         static constexpr uint32_t value_count = 4;
-        static constexpr bool has_schema = true;
-        static const SchemaEnum* schema();
         static std::string_view enum_name(shark::schema::ConstraintOp enum_t_value);
         static bool enum_parse(std::string_view name, shark::schema::ConstraintOp* value);
         static bool is_valid(int64_t value);
@@ -1203,14 +1210,17 @@ namespace shark {
 
     template <>
     struct IsSharkEnum<shark::schema::ConstraintOp> : ::std::true_type {};
+
+    template <>
+    struct TypeInfoTraitImpl<shark::schema::ConstraintOp> {
+        static const TypeInfo* schema();
+    };
     template <>
     struct EnumTraitImpl<shark::schema::ConstKind> {
         using underlying = uint8_t;
         static constexpr shark::schema::ConstKind enum_min = static_cast<shark::schema::ConstKind>(0);
         static constexpr shark::schema::ConstKind enum_max = static_cast<shark::schema::ConstKind>(8);
         static constexpr uint32_t value_count = 9;
-        static constexpr bool has_schema = true;
-        static const SchemaEnum* schema();
         static std::string_view enum_name(shark::schema::ConstKind enum_t_value);
         static bool enum_parse(std::string_view name, shark::schema::ConstKind* value);
         static bool is_valid(int64_t value);
@@ -1220,169 +1230,153 @@ namespace shark {
 
     template <>
     struct IsSharkEnum<shark::schema::ConstKind> : ::std::true_type {};
+
     template <>
-    struct StructTraitImpl<shark::schema::ConstraintFunction> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::ConstKind> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<shark::schema::ConstraintFunction> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::ConstraintFunction> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::TypeConstraint> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::TypeConstraint> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::TypeConstraint> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::TypeName> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::TypeName> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::TypeName> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::ConstIdent> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::ConstIdent> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::ConstIdent> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::ConstValue> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::ConstValue> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::ConstValue> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::ConstMapEntry> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::ConstMapEntry> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::ConstMapEntry> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::ConstStructField> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::ConstStructField> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::ConstStructField> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::Annotation> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::Annotation> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::Annotation> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::Package> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::Package> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::Package> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::Import> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::Import> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::Import> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::EnumValue> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::EnumValue> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::EnumValue> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::Enum> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::Enum> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::Enum> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::Field> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::Field> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::Field> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::Primitive> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::Primitive> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::Primitive> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::TypeAlias> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::TypeAlias> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::TypeAlias> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::Function> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::Function> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::Function> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::FunctionAlias> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::FunctionAlias> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::FunctionAlias> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::Servlet> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::Servlet> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::Servlet> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::ServletAlias> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::ServletAlias> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::ServletAlias> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::Struct> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::Struct> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::Struct> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::schema::File> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::schema::File> {
         static const TypeInfo* schema();
     };
 

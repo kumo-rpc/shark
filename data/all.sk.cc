@@ -45,8 +45,8 @@ namespace shark {
 
     //////////////////////////////////////////////////////////////////////////////
     /// enum scope
-    const SchemaEnum* EnumTraitImpl<shark::parser::Color>::schema() {
-        return nullptr;
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::Color>::schema() {
+        return generated_type_info("shark.parser.Color");
     }
 
     std::string_view EnumTraitImpl<shark::parser::Color>::enum_name(shark::parser::Color enum_t_value) {
@@ -103,34 +103,34 @@ namespace shark {
         *value = it->second;
         return true;
     }
-    const TypeInfo* StructTraitImpl<shark::parser::Point>::schema() {
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::Point>::schema() {
         return generated_type_info("shark.parser.Point");
     }
-    const TypeInfo* StructTraitImpl<shark::parser::Point::Inner>::schema() {
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::Point::Inner>::schema() {
         return generated_type_info("shark.parser.Point.Inner");
     }
-    const TypeInfo* StructTraitImpl<shark::parser::Point::Choice>::schema() {
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::Point::Choice>::schema() {
         return generated_type_info("shark.parser.Point.Choice");
     }
-    const TypeInfo* StructTraitImpl<shark::parser::PointX>::schema() {
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::PointX>::schema() {
         return generated_type_info("shark.parser.PointX");
     }
-    const TypeInfo* StructTraitImpl<shark::parser::PointW>::schema() {
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::PointW>::schema() {
         return generated_type_info("shark.parser.PointW");
     }
-    const TypeInfo* StructTraitImpl<shark::parser::Payload>::schema() {
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::Payload>::schema() {
         return generated_type_info("shark.parser.Payload");
     }
-    const TypeInfo* StructTraitImpl<shark::parser::CppAttr>::schema() {
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::CppAttr>::schema() {
         return generated_type_info("shark.parser.CppAttr");
     }
-    const TypeInfo* StructTraitImpl<shark::parser::Holder>::schema() {
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::Holder>::schema() {
         return generated_type_info("shark.parser.Holder");
     }
-    const TypeInfo* StructTraitImpl<shark::parser::TestConstrain>::schema() {
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::TestConstrain>::schema() {
         return generated_type_info("shark.parser.TestConstrain");
     }
-    const TypeInfo* StructTraitImpl<shark::parser::Ptr>::schema() {
+    const TypeInfo* TypeInfoTraitImpl<shark::parser::Ptr>::schema() {
         return generated_type_info("shark.parser.Ptr");
     }
 }  // namespace shark 

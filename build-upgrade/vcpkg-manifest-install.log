@@ -22,4 +22,4 @@ qtest provides CMake targets:
     find_package(qtest CONFIG REQUIRED)
     target_link_libraries(main PRIVATE qtest::qtest_static)
 
-All requested installations completed successfully in: 61.3 us
+All requested installations completed successfully in: 94.1 us

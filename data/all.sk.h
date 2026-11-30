@@ -469,8 +469,6 @@ namespace shark {
         static constexpr shark::parser::Color enum_min = static_cast<shark::parser::Color>(0);
         static constexpr shark::parser::Color enum_max = static_cast<shark::parser::Color>(64);
         static constexpr uint32_t value_count = 5;
-        static constexpr bool has_schema = true;
-        static const SchemaEnum* schema();
         static std::string_view enum_name(shark::parser::Color enum_t_value);
         static bool enum_parse(std::string_view name, shark::parser::Color* value);
         static bool is_valid(int64_t value);
@@ -480,81 +478,76 @@ namespace shark {
 
     template <>
     struct IsSharkEnum<shark::parser::Color> : ::std::true_type {};
+
     template <>
-    struct StructTraitImpl<shark::parser::Point> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::parser::Color> {
+        static const TypeInfo* schema();
+    };
+    template <>
+    struct TypeInfoTraitImpl<shark::parser::Point> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::parser::Point> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::parser::Point::Inner> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::parser::Point::Inner> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::parser::Point::Inner> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::parser::Point::Choice> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::parser::Point::Choice> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::parser::Point::Choice> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::parser::PointX> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::parser::PointX> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::parser::PointX> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::parser::PointW> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::parser::PointW> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::parser::PointW> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::parser::Payload> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::parser::Payload> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::parser::Payload> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::parser::CppAttr> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::parser::CppAttr> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::parser::CppAttr> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::parser::Holder> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::parser::Holder> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::parser::Holder> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::parser::TestConstrain> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::parser::TestConstrain> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::parser::TestConstrain> : ::std::true_type {};
     template <>
-    struct StructTraitImpl<shark::parser::Ptr> {
-        static constexpr bool has_schema = true;
+    struct TypeInfoTraitImpl<shark::parser::Ptr> {
         static const TypeInfo* schema();
     };
 
