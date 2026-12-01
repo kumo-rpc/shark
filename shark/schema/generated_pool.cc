@@ -15,6 +15,7 @@
 
 #include <shark/schema/schema_pool_api.h>
 #include <shark/struct.h>
+#include <shark/schema/bind.h>
 #include <shark/schema/constrain.h>
 #include <shark/common/clog.h>
 #include <cstddef>
@@ -159,9 +160,41 @@ namespace shark {
         PrimitiveBase* load_primitive(SchemaPoolBase& pool, const ::shark::schema::Primitive& in);
         shark::TypeAlias* load_alias(SchemaPoolBase& pool, const ::shark::schema::TypeAlias& in);
         FunctionBase* load_function(SchemaPoolBase& pool, const ::shark::schema::Function& in);
-        shark::FunctionAlias* load_function_alias(SchemaPoolBase& pool, const ::shark::schema::FunctionAlias& in);
         ServletBase* load_servlet(SchemaPoolBase& pool, const ::shark::schema::Servlet& in);
-        shark::ServletAlias* load_servlet_alias(SchemaPoolBase& pool, const ::shark::schema::ServletAlias& in);
+
+        // Target full names deferred until the pool index is populated (cross-file).
+        std::vector<std::pair<shark::TypeAlias*, std::string>>& pending_alias_targets() {
+            static std::vector<std::pair<shark::TypeAlias*, std::string>> pending;
+            return pending;
+        }
+
+        void note_alias_target(shark::TypeAlias* alias, const std::string& target_name) {
+            if (alias == nullptr || target_name.empty()) {
+                return;
+            }
+            pending_alias_targets().emplace_back(alias, target_name);
+        }
+
+        void resolve_pending_alias_targets(SchemaPoolBase& pool) {
+            for (auto& [alias, target_name] : pending_alias_targets()) {
+                if (alias == nullptr || alias->target_ != nullptr) {
+                    continue;
+                }
+                SymbolBase* symbol = pool.get_symbol(target_name);
+                if (symbol == nullptr) {
+                    continue;
+                }
+                if (symbol->symbol_type_ == SymbolType::STRUCT
+                    || symbol->symbol_type_ == SymbolType::ENUM
+                    || symbol->symbol_type_ == SymbolType::PRIMITIVE
+                    || symbol->symbol_type_ == SymbolType::FUNCTION
+                    || symbol->symbol_type_ == SymbolType::SERVLET
+                    || symbol->symbol_type_ == SymbolType::TYPE_ALIAS) {
+                    alias->target_ = static_cast<const TypeInfo*>(symbol);
+                }
+            }
+            pending_alias_targets().clear();
+        }
 
         void load_type_name(shark::TypeName& out, const ::shark::schema::TypeName& in) {
             if (in.has_name()) {
@@ -478,6 +511,9 @@ namespace shark {
             if (in.has_tailing_comment()) {
                 out->tailing_comment_ = make_tail(pool, in.tailing_comment);
             }
+            if (in.has_target()) {
+                note_alias_target(out, in.target);
+            }
             index_symbol(pool, out);
             return out;
         }
@@ -521,43 +557,6 @@ namespace shark {
             return out;
         }
 
-        shark::FunctionAlias* load_function_alias(SchemaPoolBase& pool, const ::shark::schema::FunctionAlias& in) {
-            shark::FunctionAlias* out = pool.create<shark::FunctionAlias>();
-            out->symbol_type_ = SymbolType::FUNCTION_ALIAS;
-            if (in.has_name()) {
-                out->name_ = in.name;
-            }
-            if (in.has_full_name()) {
-                out->full_name_ = in.full_name;
-            }
-            if (in.has_full_name_without_package()) {
-                out->full_name_without_package_ = in.full_name_without_package;
-            }
-            if (in.has_is_using()) {
-                out->is_using_ = in.is_using;
-            }
-            if (in.has_parameters()) {
-                out->parameters_.resize(in.parameters.size());
-                for (size_t i = 0; i < in.parameters.size(); ++i) {
-                    load_generic_param(pool, out->parameters_[i], in.parameters[i]);
-                }
-            }
-            if (in.has_return_type()) {
-                load_type_name(out->return_type_, in.return_type);
-            }
-            if (in.has_annotations()) {
-                out->annotations_ = load_annotations(pool, in.annotations);
-            }
-            if (in.has_leading_comments()) {
-                out->leading_comment_.push_back(make_comment(pool, in.leading_comments, false));
-            }
-            if (in.has_tailing_comment()) {
-                out->tailing_comment_ = make_tail(pool, in.tailing_comment);
-            }
-            index_symbol(pool, out);
-            return out;
-        }
-
         ServletBase* load_servlet(SchemaPoolBase& pool, const ::shark::schema::Servlet& in) {
             ServletBase* out = pool.create<ServletBase>();
             out->symbol_type_ = SymbolType::SERVLET;
@@ -586,34 +585,6 @@ namespace shark {
                 for (const ::shark::schema::Function& method : in.method) {
                     out->method_.push_back(load_function(pool, method));
                 }
-            }
-            if (in.has_annotations()) {
-                out->annotations_ = load_annotations(pool, in.annotations);
-            }
-            if (in.has_leading_comments()) {
-                out->leading_comment_.push_back(make_comment(pool, in.leading_comments, false));
-            }
-            if (in.has_tailing_comment()) {
-                out->tailing_comment_ = make_tail(pool, in.tailing_comment);
-            }
-            index_symbol(pool, out);
-            return out;
-        }
-
-        shark::ServletAlias* load_servlet_alias(SchemaPoolBase& pool, const ::shark::schema::ServletAlias& in) {
-            shark::ServletAlias* out = pool.create<shark::ServletAlias>();
-            out->symbol_type_ = SymbolType::SERVLET_ALIAS;
-            if (in.has_name()) {
-                load_type_name(out->name_, in.name);
-            }
-            if (in.has_full_name()) {
-                out->full_name_ = in.full_name;
-            }
-            if (in.has_full_name_without_package()) {
-                out->full_name_without_package_ = in.full_name_without_package;
-            }
-            if (in.has_is_using()) {
-                out->is_using_ = in.is_using;
             }
             if (in.has_annotations()) {
                 out->annotations_ = load_annotations(pool, in.annotations);
@@ -699,16 +670,6 @@ namespace shark {
             if (in.has_aliases()) {
                 for (const ::shark::schema::TypeAlias& alias : in.aliases) {
                     out->aliases_.push_back(load_alias(pool, alias));
-                }
-            }
-            if (in.has_function_aliases()) {
-                for (const ::shark::schema::FunctionAlias& alias : in.function_aliases) {
-                    out->function_aliases_.push_back(load_function_alias(pool, alias));
-                }
-            }
-            if (in.has_servlet_aliases()) {
-                for (const ::shark::schema::ServletAlias& alias : in.servlet_aliases) {
-                    out->servlet_aliases_.push_back(load_servlet_alias(pool, alias));
                 }
             }
             if (in.has_annotations()) {
@@ -879,6 +840,7 @@ namespace shark {
         }
 
         void bind_ready_files(SchemaPoolBase& pool) {
+            resolve_pending_alias_targets(pool);
             bool progressed = true;
             while (progressed) {
                 progressed = false;
@@ -891,7 +853,7 @@ namespace shark {
                             return;
                         }
                     }
-                    if (!bind_schema_types(file)) {
+                    if (!bind_file(file)) {
                         return;
                     }
                     file->is_bind_ = true;

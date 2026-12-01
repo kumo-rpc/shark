@@ -21,6 +21,7 @@
 #include <shark/parser/annotation.h>
 #include <shark/io/lexer.h>
 #include <shark/parser/type_name.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <vector>
 #include <optional>
@@ -29,65 +30,18 @@
 namespace shark::parser {
 
     ////////////////////////////////////////////////
-    /// Enum declarations.
-    ///
-    /// enum Color {
-    ///     RED = 0;
-    ///     GREEN = 1;
-    ///     BLUE = 2;
-    /// }
-    ///
-    /// Enum declarations can use the `class` keyword.
-    /// The default underlying type is `int32`.
-    ///
-    /// enum class Color {
-    ///     RED = 0;
-    ///     GREEN = 1;
-    /// }
-    ///
-    /// An explicit underlying integer type can be specified
-    /// for enum class declarations.
-    ///
-    /// enum class Color : uint16 {
-    ///     RED = 0;
-    ///     GREEN = 1;
-    /// }
-    ///
-    /// Supported underlying types:
-    ///     int8
-    ///     uint8
-    ///     int16
-    ///     uint16
-    ///     int32
-    ///     uint32
-    ///
-    /// Enum declarations support leading comments and annotations.
-    /// Comments and annotations can appear before the enum declaration.
-    ///
-    /// /// Enum comment.
-    /// annotation key = "value";
-    /// enum class Color {
-    ///     RED = 0;
-    /// }
-    ///
-    /// Enum values also support leading comments, annotations,
-    /// and trailing comments.
-    ///
-    /// enum Color {
-    ///     /// Value comment.
-    ///     annotation key = "value";
-    ///     RED = 0;
-    ///
-    ///     GREEN = 1;  ///! Value trailing comment.
-    /// }
-    ///
-    /// The closing brace can optionally be followed by a semicolon.
-    ///
+    /// Struct / union declarations. P4: also StructBase.
+    /// Scalar flags / phy_type_ / is_type_ live on StructBase/TypeInfo.
+    /// Parser child lists and `declared_name` stay until bind unifies name_.
     ////////////////////////////////////////////////
-    class StructParser : public SymbolNode {
+    class StructParser : public SymbolNode, public shark::StructBase {
     public:
         friend class RegistryPool;
-        StructParser(const FileParser* f, RegistryPool * pool) :SymbolNode(SymbolType::STRUCT, f,pool) {}
+        StructParser(const FileParser* f, RegistryPool * pool)
+            : SymbolNode(SymbolType::STRUCT, f, pool)
+            , StructBase() {
+            symbol_type_ = SymbolType::STRUCT;
+        }
         ~StructParser() override = default;
 
         bool parse(Lexer<ExpressionLexer> &lexer);
@@ -101,8 +55,8 @@ namespace shark::parser {
         BindStep bind_struct();
 
         bool is_container_type() const {
-            return phy_type >= PhysicalType::CONTAINER_MIN &&
-                   phy_type <= PhysicalType::CONTAINER_MAX;
+            return phy_type_ >= PhysicalType::CONTAINER_MIN &&
+                   phy_type_ <= PhysicalType::CONTAINER_MAX;
         }
 
         std::vector<CommentParser*>     leading_comment;
@@ -113,12 +67,8 @@ namespace shark::parser {
         std::vector<EnumParser*>        nested_enums;
         std::vector<AliasParser*>       aliases;
         const StructParser*             container{nullptr};
-        bool                          is_union{false};
         bool                          builtin{false};
-        bool                          generic{false};
-        bool                          is_type{false};
-        PhysicalType                  phy_type{PhysicalType::VOID};
-        /// Declaration name, including generic arguments. `name` stays the bare symbol name.
+        /// Declaration name, including generic arguments. SymbolNode::name stays bare.
         TypeName                      declared_name;
 
     private:

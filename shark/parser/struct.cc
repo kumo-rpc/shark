@@ -27,25 +27,25 @@ namespace shark::parser {
 namespace {
 
     void mark_parameters(const std::vector<TypeName>& parameters, TypeName& type) {
-        if (type.arguments.empty()) {
+        if (type.arguments_.empty()) {
             for (const TypeName& parameter : parameters) {
-                if (parameter.name == type.name) {
-                    type.is_parameter = true;
+                if (parameter.name_ == type.name_) {
+                    type.is_parameter_ = true;
                     return;
                 }
             }
             return;
         }
-        for (TypeName& argument : type.arguments) {
+        for (TypeName& argument : type.arguments_) {
             mark_parameters(parameters, argument);
         }
     }
 
     bool type_uses(const TypeName& type, std::string_view parameter) {
-        if (type.arguments.empty() && type.name == parameter) {
+        if (type.arguments_.empty() && type.name_ == parameter) {
             return true;
         }
-        for (const TypeName& argument : type.arguments) {
+        for (const TypeName& argument : type.arguments_) {
             if (type_uses(argument, parameter)) {
                 return true;
             }
@@ -54,10 +54,10 @@ namespace {
     }
 
     bool uses_parameter(const TypeName& type) {
-        if (type.is_parameter) {
+        if (type.is_parameter_) {
             return true;
         }
-        for (const TypeName& argument : type.arguments) {
+        for (const TypeName& argument : type.arguments_) {
             if (uses_parameter(argument)) {
                 return true;
             }
@@ -86,15 +86,15 @@ namespace {
                 report_error(ErrorType::SEMANTIC, "struct `%s` physical type `%s` is unknown", name, phy_name);
                 return BindStep::FAIL;
             }
-            phy_type = *phy;
+            phy_type_ = *phy;
             builtin = true;
         }
         for (std::size_t i = 0; i < fields.size(); ++i) {
             for (std::size_t j = i + 1; j < fields.size(); ++j) {
-                if (fields[i]->id != fields[j]->id) {
+                if (fields[i]->id_ != fields[j]->id_) {
                     continue;
                 }
-                report_error(ErrorType::SEMANTIC, "field `%s` number `%u` duplicates field `%s`", fields[j]->name, static_cast<unsigned>(fields[j]->id), fields[i]->name);
+                report_error(ErrorType::SEMANTIC, "field `%s` number `%u` duplicates field `%s`", fields[j]->name, static_cast<unsigned>(fields[j]->id_), fields[i]->name);
                 return BindStep::FAIL;
             }
         }
@@ -103,24 +103,24 @@ namespace {
             if (field->bind) {
                 continue;
             }
-            mark_parameters(declared_name.arguments, field->type_ref);
-            if (field->type_ref.is_parameter) {
-                field->generic = true;
+            mark_parameters(declared_name.arguments_, field->type_ref_);
+            if (field->type_ref_.is_parameter_) {
+                field->generic_ = true;
                 field->bind = true;
                 if (!field->emit_to_pool()) {
                     return BindStep::FAIL;
                 }
                 continue;
             }
-            if (uses_parameter(field->type_ref)) {
-                field->generic = true;
+            if (uses_parameter(field->type_ref_)) {
+                field->generic_ = true;
             }
-            SymbolNode* symbol = file->find_type(field->type_ref);
+            SymbolNode* symbol = file->find_type(field->type_ref_);
             if (symbol != nullptr) {
                 symbol = file->concrete_type(symbol);
             }
             if (symbol == nullptr) {
-                report_error(ErrorType::SEMANTIC, "field `%s` type `%s` was not found", name, type_ref_name(field->type_ref));
+                report_error(ErrorType::SEMANTIC, "field `%s` type `%s` was not found", name, type_ref_name(field->type_ref_));
                 return BindStep::FAIL;
             }
             if (symbol->node_type == SymbolType::ALIAS) {
@@ -128,7 +128,7 @@ namespace {
                     waiting = true;
                     continue;
                 }
-                report_error(ErrorType::SEMANTIC, "field `%s` type `%s` alias is cyclic", name, type_ref_name(field->type_ref));
+                report_error(ErrorType::SEMANTIC, "field `%s` type `%s` alias is cyclic", name, type_ref_name(field->type_ref_));
                 return BindStep::FAIL;
             }
             if (symbol->node_type == SymbolType::STRUCT) {
@@ -139,14 +139,15 @@ namespace {
                 }
             } else if (symbol->node_type == SymbolType::ENUM) {
                 if (!symbol->bind) {
-                    report_error(ErrorType::SEMANTIC, "field `%s` type `%s` was not bound", name, type_ref_name(field->type_ref));
+                    report_error(ErrorType::SEMANTIC, "field `%s` type `%s` was not bound", name, type_ref_name(field->type_ref_));
                     return BindStep::FAIL;
                 }
             } else if (symbol->node_type != SymbolType::PRIMITIVE) {
-                report_error(ErrorType::SEMANTIC, "field `%s` type `%s` must be a struct, union, enum, or builtin", name, type_ref_name(field->type_ref));
+                report_error(ErrorType::SEMANTIC, "field `%s` type `%s` must be a struct, union, enum, or builtin", name, type_ref_name(field->type_ref_));
                 return BindStep::FAIL;
             }
             field->type = symbol;
+            field->type_ = symbol->as_type_info();
             field->bind = true;
             if (!field->emit_to_pool()) {
                 return BindStep::FAIL;
@@ -156,16 +157,16 @@ namespace {
         if (waiting) {
             return BindStep::WAIT;
         }
-        for (const TypeName& parameter : declared_name.arguments) {
+        for (const TypeName& parameter : declared_name.arguments_) {
             bool used = false;
             for (const FieldParser* field : fields) {
-                if (type_uses(field->type_ref, parameter.name)) {
+                if (type_uses(field->type_ref_, parameter.name_)) {
                     used = true;
                     break;
                 }
             }
             if (!used) {
-                report_debug(ErrorType::SEMANTIC, "generic parameter `%s` of `%s` is unused", parameter.name, name);
+                report_debug(ErrorType::SEMANTIC, "generic_ parameter `%s` of `%s` is unused", parameter.name_, name);
             }
         }
         bind = true;
@@ -189,12 +190,14 @@ namespace {
         std::vector<AnnotationParser*>& annotations) {
         auto* field = pool->create_symbol<FieldParser>(file);
         field->container = this;
+        field->container_ = this;
         field->leading_comment = std::move(comments);
         field->annotations = std::move(annotations);
         if (!field->parse(lexer)) {
             return false;
         }
         fields.push_back(field);
+        fields_.push_back(field);
         return true;
     }
 
@@ -203,12 +206,14 @@ namespace {
         std::vector<AnnotationParser*>& annotations) {
         auto* alias = pool->create_symbol<AliasParser>(file);
         alias->container = this;
+        alias->container_ = this;
         alias->leading_comment = std::move(comments);
         alias->annotations = std::move(annotations);
         if (!alias->parse(lexer)) {
             return false;
         }
         aliases.push_back(alias);
+        aliases_.push_back(alias);
         return true;
     }
 
@@ -217,12 +222,14 @@ namespace {
         std::vector<AnnotationParser*>& annotations) {
         auto* enum_node = pool->create_symbol<EnumParser>(file);
         enum_node->container = this;
+        enum_node->container_ = this;
         enum_node->leading_comment = std::move(comments);
         enum_node->annotations = std::move(annotations);
         if (!enum_node->parse(lexer)) {
             return false;
         }
         nested_enums.push_back(enum_node);
+        nested_enums_.push_back(enum_node);
         return true;
     }
 
@@ -231,12 +238,14 @@ namespace {
         std::vector<AnnotationParser*>& annotations) {
         auto* nested = pool->create_symbol<StructParser>(file);
         nested->container = this;
+        nested->container_ = this;
         nested->leading_comment = std::move(comments);
         nested->annotations = std::move(annotations);
         if (!nested->parse(lexer)) {
             return false;
         }
         nested_types.push_back(nested);
+        nested_types_.push_back(nested);
         return true;
     }
 
@@ -245,12 +254,14 @@ namespace {
         std::vector<AnnotationParser*>& annotations) {
         auto* nested = pool->create_symbol<StructParser>(file);
         nested->container = this;
+        nested->container_ = this;
         nested->leading_comment = std::move(comments);
         nested->annotations = std::move(annotations);
         if (!nested->parse(lexer)) {
             return false;
         }
         nested_types.push_back(nested);
+        nested_types_.push_back(nested);
         return true;
     }
 
@@ -265,7 +276,7 @@ namespace {
             return false;
         }
 
-        is_union = t == kUnionKey;
+        is_union_ = t == kUnionKey;
         start_location = {t.line, t.column};
         lexer.consume();
         lexer.consume_white_space(true);
@@ -273,8 +284,8 @@ namespace {
         if (!parse_type_ref(*this, lexer, declared_name)) {
             return false;
         }
-        name = declared_name.name;
-        generic = !declared_name.arguments.empty();
+        name = declared_name.name_;
+        generic_ = !declared_name.arguments_.empty();
 
         t = lexer.look_at();
         if (t.type != TokenType::OpeningCurlyBrace) {
@@ -305,7 +316,7 @@ namespace {
                     if (!annotation->parse(lexer)) {
                         return false;
                     }
-                    if (annotation->file_level) {
+                    if (annotation->file_level_) {
                         annotation->report_warn(
                             ErrorType::SYNTAX,
                             "file-level annotation belongs in the file scope, not inside an object definition");
@@ -360,7 +371,7 @@ namespace {
 
         tailing_comment = pool->create_node<CommentParser>(file);
         if (!tailing_comment->parse_tailing(lexer)) {
-            report_debug(ErrorType::NONE, "%s `%s` fields `%zu`", is_union ? "union" : "struct", name, fields.size());
+            report_debug(ErrorType::NONE, "%s `%s` fields `%zu`", is_union_ ? "union" : "struct", name, fields.size());
             return false;
         }
 
@@ -372,12 +383,12 @@ namespace {
         if (t.type == TokenType::Semicolon) {
             lexer.consume();
             if (!tailing_comment->parse_tailing(lexer)) {
-                report_debug(ErrorType::NONE, "%s `%s` fields `%zu`", is_union ? "union" : "struct", name, fields.size());
+                report_debug(ErrorType::NONE, "%s `%s` fields `%zu`", is_union_ ? "union" : "struct", name, fields.size());
                 return false;
             }
         }
 
-        report_debug(ErrorType::NONE, "%s `%s` fields `%zu`", is_union ? "union" : "struct", name, fields.size());
+        report_debug(ErrorType::NONE, "%s `%s` fields `%zu`", is_union_ ? "union" : "struct", name, fields.size());
         return true;
     }
 

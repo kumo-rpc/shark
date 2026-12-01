@@ -35,10 +35,10 @@ namespace shark::parser {
     namespace {
 
         bool unsupported_width(const TypeName& ref) {
-            if (ref.name == "int128" || ref.name == "uint128") {
+            if (ref.name_ == "int128" || ref.name_ == "uint128") {
                 return true;
             }
-            for (const TypeName& arg : ref.arguments) {
+            for (const TypeName& arg : ref.arguments_) {
                 if (unsupported_width(arg)) {
                     return true;
                 }
@@ -133,10 +133,10 @@ namespace shark::parser {
         }
 
         bool is_key_type(const StructParser* node) {
-            if (node == nullptr || !node->builtin || node->generic) {
+            if (node == nullptr || !node->builtin || node->generic_) {
                 return false;
             }
-            return is_key_phy(node->phy_type);
+            return is_key_phy(node->phy_type_);
         }
 
         bool is_key_symbol(SymbolNode* node) {
@@ -144,7 +144,7 @@ namespace shark::parser {
                 return false;
             }
             if (node->node_type == SymbolType::PRIMITIVE) {
-                return is_key_phy(static_cast<PrimitiveParser*>(node)->phy_type);
+                return is_key_phy(static_cast<PrimitiveParser*>(node)->phy_type_);
             }
             if (node->node_type == SymbolType::STRUCT) {
                 return is_key_type(static_cast<StructParser*>(node));
@@ -256,9 +256,9 @@ namespace shark::parser {
             return false;
         }
 
-        file_level = false;
+        file_level_ = false;
         if (t.type == TokenType::At) {
-            file_level = true;
+            file_level_ = true;
             lexer.consume();
             lexer.consume_white_space(true);
             t = lexer.look_at();
@@ -349,7 +349,16 @@ namespace shark::parser {
         std::string shown;
         append_const(shown, object);
         report_debug(ErrorType::NONE, "annotation `%s` classify `%s` type `%s` value size `%zu` value `%s`", key, classify, format_type_ref(type_ref).c_str(), const_size(object), shown.c_str());
+        sync_base();
         return true;
+    }
+
+    void AnnotationParser::sync_base() {
+        classify_.assign(classify.data(), classify.size());
+        key_.assign(key.data(), key.size());
+        type_name_ = type_ref;
+        type_name_.type_ = nullptr;
+        type_name_.resolved_type_.clear();
     }
 
     bool AnnotationParser::bind_typed() {
@@ -380,14 +389,14 @@ namespace shark::parser {
                 return false;
             }
 
-            const bool has_arguments = !ref.arguments.empty();
+            const bool has_arguments = !ref.arguments_.empty();
             if (symbol->node_type == SymbolType::PRIMITIVE) {
                 auto* type = static_cast<PrimitiveParser*>(symbol);
                 if (has_arguments) {
                     report_error(ErrorType::SEMANTIC, "annotation `%s` type `%s` does not take type arguments", key, type->name);
                     return false;
                 }
-                switch (type->phy_type) {
+                switch (type->phy_type_) {
                 case PhysicalType::BOOL:
                     if (!std::holds_alternative<bool>(value->value)) {
                         report_error(ErrorType::SEMANTIC, "annotation `%s` type `bool` requires a bool", key);
@@ -415,7 +424,7 @@ namespace shark::parser {
                 case PhysicalType::UINT32:
                 case PhysicalType::INT64:
                 case PhysicalType::UINT64:
-                    if (!std::holds_alternative<int64_t>(value->value) || !integer_in_width(type->phy_type, std::get<int64_t>(value->value))) {
+                    if (!std::holds_alternative<int64_t>(value->value) || !integer_in_width(type->phy_type_, std::get<int64_t>(value->value))) {
                         report_error(ErrorType::SEMANTIC, "annotation `%s` type `%s` requires an integer in range", key, type->name);
                         return false;
                     }
@@ -427,19 +436,19 @@ namespace shark::parser {
             }
             if (symbol->node_type == SymbolType::STRUCT) {
                 auto* type = static_cast<StructParser*>(symbol);
-                if (type->generic) {
+                if (type->generic_) {
                     if (!has_arguments) {
                         report_error(ErrorType::SEMANTIC, "annotation `%s` type `%s` requires type arguments", key, type->name);
                         return false;
                     }
-                    if (type->phy_type == PhysicalType::LIST || type->phy_type == PhysicalType::SET) {
-                        if (type->phy_type == PhysicalType::SET) {
-                            SymbolNode* element = file->find_type(ref.arguments[0]);
+                    if (type->phy_type_ == PhysicalType::LIST || type->phy_type_ == PhysicalType::SET) {
+                        if (type->phy_type_ == PhysicalType::SET) {
+                            SymbolNode* element = file->find_type(ref.arguments_[0]);
                             if (element != nullptr) {
                                 element = file->concrete_type(element);
                             }
                             if (!is_key_symbol(element)) {
-                                report_error(ErrorType::SEMANTIC, "annotation `%s` set element `%s` cannot be a key", key, format_type_ref(ref.arguments[0]).c_str());
+                                report_error(ErrorType::SEMANTIC, "annotation `%s` set element `%s` cannot be a key", key, format_type_ref(ref.arguments_[0]).c_str());
                                 return false;
                             }
                         }
@@ -449,19 +458,19 @@ namespace shark::parser {
                             return false;
                         }
                         for (ConstValueParser* element : list->elements) {
-                            if (!check(ref.arguments[0], element)) {
+                            if (!check(ref.arguments_[0], element)) {
                                 return false;
                             }
                         }
                         return true;
                     }
-                    if (type->phy_type == PhysicalType::MAP) {
-                        SymbolNode* key_symbol = file->find_type(ref.arguments[0]);
+                    if (type->phy_type_ == PhysicalType::MAP) {
+                        SymbolNode* key_symbol = file->find_type(ref.arguments_[0]);
                         if (key_symbol != nullptr) {
                             key_symbol = file->concrete_type(key_symbol);
                         }
                         if (!is_key_symbol(key_symbol)) {
-                            report_error(ErrorType::SEMANTIC, "annotation `%s` map key `%s` cannot be a key", key, format_type_ref(ref.arguments[0]).c_str());
+                            report_error(ErrorType::SEMANTIC, "annotation `%s` map key `%s` cannot be a key", key, format_type_ref(ref.arguments_[0]).c_str());
                             return false;
                         }
                         const auto* map = std::get_if<ConstValueParser::Map>(&value->value);
@@ -470,7 +479,7 @@ namespace shark::parser {
                             return false;
                         }
                         for (const auto& entry : map->entries) {
-                            if (!check(ref.arguments[0], entry.first) || !check(ref.arguments[1], entry.second)) {
+                            if (!check(ref.arguments_[0], entry.first) || !check(ref.arguments_[1], entry.second)) {
                                 return false;
                             }
                         }
@@ -484,7 +493,7 @@ namespace shark::parser {
                     return false;
                 }
                 if (type->builtin) {
-                    switch (type->phy_type) {
+                    switch (type->phy_type_) {
                     case PhysicalType::BOOL:
                         if (!std::holds_alternative<bool>(value->value)) {
                             report_error(ErrorType::SEMANTIC, "annotation `%s` type `bool` requires a bool", key);
@@ -512,7 +521,7 @@ namespace shark::parser {
                     case PhysicalType::UINT32:
                     case PhysicalType::INT64:
                     case PhysicalType::UINT64:
-                        if (!std::holds_alternative<int64_t>(value->value) || !integer_in_width(type->phy_type, std::get<int64_t>(value->value))) {
+                        if (!std::holds_alternative<int64_t>(value->value) || !integer_in_width(type->phy_type_, std::get<int64_t>(value->value))) {
                             report_error(ErrorType::SEMANTIC, "annotation `%s` type `%s` requires an integer in range", key, type->name);
                             return false;
                         }
@@ -551,7 +560,7 @@ namespace shark::parser {
                             return false;
                         }
                     }
-                    if (!check(field->type_ref, entry.second)) {
+                    if (!check(field->type_ref_, entry.second)) {
                         return false;
                     }
                     seen.push_back({field, entry.second});
@@ -570,7 +579,7 @@ namespace shark::parser {
                             report_error(ErrorType::SEMANTIC, "annotation `%s` field `%s` is missing", key, field->name);
                             return false;
                         }
-                        if (!check(field->type_ref, field->default_value)) {
+                        if (!check(field->type_ref_, field->default_value)) {
                             return false;
                         }
                         built.fields.push_back(ConstValueParser::StructField{field, field->default_value});
@@ -588,12 +597,12 @@ namespace shark::parser {
                 }
                 auto* enum_type = static_cast<EnumParser*>(symbol);
                 if (const auto* number = std::get_if<int64_t>(&value->value)) {
-                    if (!enum_in_width(enum_type->underlying, *number)) {
+                    if (!enum_in_width(enum_type->underlying_, *number)) {
                         report_error(ErrorType::SEMANTIC, "annotation `%s` enum `%s` value is out of range", key, enum_type->name);
                         return false;
                     }
                     for (const EnumValueParser* item : enum_type->values) {
-                        if (item->value == *number) {
+                        if (item->value_ == *number) {
                             return true;
                         }
                     }

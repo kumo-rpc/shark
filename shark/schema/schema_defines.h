@@ -103,8 +103,6 @@ namespace shark {
         SERVLET,
         ALIAS,
         TYPE_ALIAS,
-        FUNCTION_ALIAS,
-        SERVLET_ALIAS,
         PLACEHOLDER,
         SYMBOL_MAX = PLACEHOLDER
     };

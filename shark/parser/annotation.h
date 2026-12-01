@@ -20,6 +20,7 @@
 #include <shark/parser/const_value.h>
 #include <shark/io/lexer.h>
 #include <shark/parser/type_name.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -31,40 +32,31 @@ namespace shark::parser {
     class SymbolNode;
 
     ////////////////////////////////////////////////
-    /// Annotation declarations.
-    ///
-    /// annotation key = "value1";
-    /// annotation key1 = 123;
-    /// annotation key2 = 123.123;
-    /// annotation key = true;
-    /// annotation key2 = [123.123];
-    /// annotation.cpp cppattr<CppAttr> = {level = 0, export = false};
-    /// annotation.cpp ids<list<int32>> = [1, 2];
-    /// annotation key2 = [123.123, "abc",456];
-    /// annotation.cpp key = "value cpp";
-    /// annotation.go key = "value go";
-    /// annotation@ key = "file";
-    /// annotation@.cpp key = "file cpp";
-    /// `@` marks a file-level annotation. It is not attached to the next declaration.
-    /// default annotation = annotation.cpp
+    /// Annotation declarations. P4: also AnnotationBase.
+    /// Parse keeps string_view classify/key; sync to classify_/key_ when owned.
     ////////////////////////////////////////////////
-    class AnnotationParser : public Node {
+    class AnnotationParser : public Node, public shark::AnnotationBase {
     public:
-        AnnotationParser(const FileParser* f, RegistryPool *p) :Node(SymbolType::ANNOTATION, f, p){}
+        AnnotationParser(const FileParser* f, RegistryPool *p)
+            : Node(SymbolType::ANNOTATION, f, p)
+            , AnnotationBase() {
+            symbol_type_ = SymbolType::ANNOTATION;
+        }
         ~AnnotationParser() override = default;
 
         bool parse(Lexer<ExpressionLexer> &lexer);
         bool bind_typed();
+        void sync_base();
 
         CommentParser      *leading_comment;
         CommentParser      *tailing_comment;
-        bool              file_level{false};
+        // file_level_ from AnnotationBase
         std::string_view classify;
         std::string_view key;
         /// Set when the key is `key<Type>`.
         bool              typed{false};
         TypeName          type_ref;
-        /// The value, typed or untyped. Struct values are rewritten to ConstValueParser::Struct during bind_typed.
+        /// The value, typed or untyped. Struct values are rewritten during bind_typed.
         ConstValueParser* object{nullptr};
 
     private:

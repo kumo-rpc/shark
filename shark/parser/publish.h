@@ -23,7 +23,7 @@ namespace shark::parser {
 
     class FileParser;
 
-    // Copies one bound file into the schema pool. Schema code does not see parser types.
-    bool export_file(SchemaPoolBase& destination, FileParser& file);
+    // Register a bound FileParser into the schema pool in place (Parser is *Base).
+    bool publish_file(SchemaPoolBase& destination, FileParser& file);
 
 }  // namespace shark::parser

@@ -27,7 +27,7 @@ namespace shark::parser {
         }
         std::vector<const ServletParser*> resolved;
         bool waiting = false;
-        for (const TypeName& base_name : base_names) {
+        for (const TypeName& base_name : base_names_) {
             SymbolNode* symbol = file->find_type(base_name);
             if (symbol == nullptr) {
                 report_error(ErrorType::SEMANTIC, "servlet `%s` base `%s` was not found", name, format_type_ref(base_name).c_str());
@@ -48,6 +48,11 @@ namespace shark::parser {
             return BindStep::WAIT;
         }
         bases = std::move(resolved);
+        bases_.clear();
+        bases_.reserve(bases.size());
+        for (const ServletParser* base : bases) {
+            bases_.push_back(base);
+        }
         bind = true;
         if (!emit_to_pool()) {
             return BindStep::FAIL;
@@ -74,7 +79,7 @@ namespace shark::parser {
         if (!parse_type_ref(*this, lexer, base_name)) {
             return false;
         }
-        base_names.push_back(std::move(base_name));
+        base_names_.push_back(std::move(base_name));
         return true;
     }
 
@@ -89,6 +94,7 @@ namespace shark::parser {
             return false;
         }
         method.push_back(function);
+        method_.push_back(function);
         return true;
     }
 
@@ -111,7 +117,7 @@ namespace shark::parser {
         if (!parse_type_ref(*this, lexer, declared_name)) {
             return false;
         }
-        name = declared_name.name;
+        name = declared_name.name_;
 
         if (!skip_gap(lexer)) {
             return false;
@@ -171,7 +177,7 @@ namespace shark::parser {
                     if (!annotation->parse(lexer)) {
                         return false;
                     }
-                    if (annotation->file_level) {
+                    if (annotation->file_level_) {
                         annotation->report_warn(
                             ErrorType::SYNTAX,
                             "file-level annotation belongs in the file scope, not inside an object definition");
@@ -202,7 +208,7 @@ namespace shark::parser {
 
         tailing_comment = pool->create_node<CommentParser>(file);
         if (!tailing_comment->parse_tailing(lexer)) {
-            report_debug(ErrorType::NONE, "servlet `%s` bases `%zu` functions `%zu`", name, base_names.size(), method.size());
+            report_debug(ErrorType::NONE, "servlet `%s` bases `%zu` functions `%zu`", name, base_names_.size(), method.size());
             return false;
         }
 
@@ -214,12 +220,12 @@ namespace shark::parser {
         if (t.type == TokenType::Semicolon) {
             lexer.consume();
             if (!tailing_comment->parse_tailing(lexer)) {
-                report_debug(ErrorType::NONE, "servlet `%s` bases `%zu` functions `%zu`", name, base_names.size(), method.size());
+                report_debug(ErrorType::NONE, "servlet `%s` bases `%zu` functions `%zu`", name, base_names_.size(), method.size());
                 return false;
             }
         }
 
-        report_debug(ErrorType::NONE, "servlet `%s` bases `%zu` functions `%zu`", name, base_names.size(), method.size());
+        report_debug(ErrorType::NONE, "servlet `%s` bases `%zu` functions `%zu`", name, base_names_.size(), method.size());
         return true;
     }
 

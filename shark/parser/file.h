@@ -23,6 +23,7 @@
 #include <shark/parser/annotation.h>
 #include <shark/parser/node.h>
 #include <shark/io/lexer.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <vector>
 #include <optional>
@@ -32,7 +33,8 @@ namespace shark::parser {
 
     class AliasParser;
 
-    class FileParser : public SymbolNode {
+    // P4: also FileBase. Parallel path/package strings remain until Registry handoff (sync to path_/package_).
+    class FileParser : public SymbolNode, public shark::FileBase {
     public:
 
         /// 1. setting
@@ -91,19 +93,17 @@ namespace shark::parser {
         bool assign_struct(StructParser* node, std::string_view scope, std::vector<std::string>& seen);
         bool assign_function(FunctionParser* node, std::string_view scope, std::vector<std::string>& seen);
         bool assign_servlet(ServletParser* node, std::string_view scope, std::vector<std::string>& seen);
-        bool bind_constexpr_round1();
-        bool bind_constexpr_round2();
+        /// T4: register names into Registry/SchemaPool before schema bind_file.
+        bool register_symbols();
+        bool register_enum(EnumParser* node);
+        bool register_struct(StructParser* node);
+        bool register_function(FunctionParser* node);
         bool bind_aliases();
         bool bind_alias_struct(StructParser* node, bool& progress, bool& pending);
         bool bind_alias_struct_list(bool& progress, bool& pending);
-        bool bind_constexpr_field(FieldParser* field, bool final_round);
-        bool bind_constexpr_struct(StructParser* node, bool final_round);
-        bool bind_enums();
-        bool bind_enums_in(StructParser* node);
-        bool bind_structs();
-        bool bind_struct_pass(StructParser* node, bool& progress, bool& pending);
-        bool bind_functions();
-        bool bind_servlets();
+        bool resolve_enum_constexprs();
+        bool resolve_enum_constexprs_in(EnumParser* node);
+        bool resolve_enum_constexprs_in_struct(StructParser* node);
         bool bind_annotations();
         SymbolNode* find_local(std::string_view name) const;
         SymbolNode* find_local_struct(const StructParser* node, std::string_view name) const;
@@ -112,7 +112,11 @@ namespace shark::parser {
         bool parse_leading(std::vector<CommentParser*>& comments, std::vector<AnnotationParser*>& annotations);
     protected:
         friend class RegistryPool;
-        FileParser(const FileParser* f, RegistryPool * pool) :SymbolNode(SymbolType::FILE, nullptr, pool) {}
+        FileParser(const FileParser* f, RegistryPool * pool)
+            : SymbolNode(SymbolType::FILE, nullptr, pool)
+            , FileBase() {
+            symbol_type_ = SymbolType::FILE;
+        }
 
     };
 }  // namespace shark::parser

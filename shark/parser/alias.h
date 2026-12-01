@@ -20,6 +20,7 @@
 #include <shark/parser/enum_value.h>
 #include <shark/parser/annotation.h>
 #include <shark/io/lexer.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -30,20 +31,9 @@ namespace shark::parser {
 
     ////////////////////////////////////////////////
     /// Alias declarations. The node is a symbol. `name` is the alias.
-    ///
-    /// `using` names the alias first. `typedef` names the target symbol first.
-    /// The target is a dotted name and is not bound here.
-    /// Leading comments and annotations are set by the caller.
-    ///
-    /// using Id = int64;
-    /// using PointId = shark.Point;
-    ///
-    /// /// File id.
-    /// annotation key = "id";
-    /// typedef int64 Id;
-    ///
+    /// P4/K6: also TypeAlias : TypeInfo; SymbolNode kept for Registry.
     ////////////////////////////////////////////////
-    class AliasParser : public SymbolNode {
+    class AliasParser : public SymbolNode, public shark::TypeAlias {
     public:
         ~AliasParser() override = default;
 
@@ -54,13 +44,17 @@ namespace shark::parser {
         CommentParser                  *tailing_comment{nullptr};
         std::vector<AnnotationParser*>  annotations;
         std::string_view              target_name;
+        /// Parse/bind target; TypeAlias::target_ filled at export/unified bind.
         const SymbolNode*             target{nullptr};
         const StructParser*             container{nullptr};
-        bool                          is_using{false};
 
     private:
         friend class RegistryPool;
-        AliasParser(const FileParser* f, RegistryPool * pool) :SymbolNode(SymbolType::ALIAS, f, pool) {}
+        AliasParser(const FileParser* f, RegistryPool * pool)
+            : SymbolNode(SymbolType::ALIAS, f, pool)
+            , TypeAlias() {
+            symbol_type_ = SymbolType::TYPE_ALIAS;
+        }
 
         bool skip_gap(Lexer<ExpressionLexer>& lexer);
         bool parse_target_name(Lexer<ExpressionLexer>& lexer);

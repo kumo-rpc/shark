@@ -36,9 +36,9 @@ namespace shark::parser {
             }
             PhysicalType phy = PhysicalType::VOID;
             if (node->node_type == SymbolType::PRIMITIVE) {
-                phy = static_cast<PrimitiveParser*>(node)->phy_type;
+                phy = static_cast<PrimitiveParser*>(node)->phy_type_;
             } else if (node->node_type == SymbolType::STRUCT && static_cast<StructParser*>(node)->builtin) {
-                phy = static_cast<StructParser*>(node)->phy_type;
+                phy = static_cast<StructParser*>(node)->phy_type_;
             } else {
                 return false;
             }
@@ -94,10 +94,10 @@ namespace shark::parser {
                     report_error(ErrorType::SEMANTIC, "enum value `%s` constexpr `%s` is not an integer constant", node->name, node->constexpr_ref);
                     return false;
                 }
-                node->value = std::get<int64_t>(field->default_value->value);
+                node->value_ = std::get<int64_t>(field->default_value->value);
                 node->constexpr_field = field;
             }
-            if (!value_in_underlying(underlying, node->value)) {
+            if (!value_in_underlying(underlying_, node->value_)) {
                 report_error(ErrorType::SEMANTIC, "enum value `%s` is out of range", node->name);
                 return false;
             }
@@ -140,12 +140,12 @@ namespace shark::parser {
         }
 
         // Parse optional class keyword.
-        is_class = false;
-        underlying = UnderlyingType::NONE;
+        is_class_ = false;
+        underlying_ = UnderlyingType::NONE;
 
         if (t.type == TokenType::BareWord && t == "class") {
-            is_class = true;
-            underlying = UnderlyingType::INT32;
+            is_class_ = true;
+            underlying_ = UnderlyingType::INT32;
 
             lexer.consume();
             lexer.consume_white_space(true);
@@ -174,12 +174,12 @@ namespace shark::parser {
             return false;
         }
 
-        // Parse optional underlying type.
+        // Parse optional underlying_ type.
         if (t.type == TokenType::Colon) {
-            if (!is_class) {
+            if (!is_class_) {
                 report_error(
                     ErrorType::SYNTAX,
-                    "underlying type is only allowed for `enum class`, but got `enum %s`",
+                    "underlying_ type is only allowed for `enum class`, but got `enum %s`",
                     name);
                 return false;
             }
@@ -229,6 +229,7 @@ namespace shark::parser {
             }
 
             values.emplace_back(value);
+            values_.push_back(value);
         }
 
         // Consume closing brace.
@@ -237,7 +238,7 @@ namespace shark::parser {
         // Parse trailing comment before checking the optional semicolon.
         tailing_comment = pool->create_node<CommentParser>(file);
         if (!tailing_comment->parse_tailing(lexer)) {
-            report_debug(ErrorType::NONE, "enum `%s` class `%d` values `%zu`", name, static_cast<int>(is_class), values.size());
+            report_debug(ErrorType::NONE, "enum `%s` class `%d` values `%zu`", name, static_cast<int>(is_class_), values.size());
             return false;
         }
 
@@ -253,12 +254,12 @@ namespace shark::parser {
             lexer.consume();
 
             if (!tailing_comment->parse_tailing(lexer)) {
-                report_debug(ErrorType::NONE, "enum `%s` class `%d` values `%zu`", name, static_cast<int>(is_class), values.size());
+                report_debug(ErrorType::NONE, "enum `%s` class `%d` values `%zu`", name, static_cast<int>(is_class_), values.size());
                 return false;
             }
         }
 
-        report_debug(ErrorType::NONE, "enum `%s` class `%d` values `%zu`", name, static_cast<int>(is_class), values.size());
+        report_debug(ErrorType::NONE, "enum `%s` class `%d` values `%zu`", name, static_cast<int>(is_class_), values.size());
         return true;
     }
 
@@ -284,25 +285,25 @@ namespace shark::parser {
         if (t.type != TokenType::BareWord) {
             report_error(
                 ErrorType::SYNTAX,
-                "expected an underlying type (`int8`, `uint8`, `int16`, `uint16`, `int32`, `uint32`), but got `%s`",
+                "expected an underlying_ type (`int8`, `uint8`, `int16`, `uint16`, `int32`, `uint32`), but got `%s`",
                 t.view());
             return false;
         }
 
         if (t == "int8") {
-            underlying = UnderlyingType::INT8;
+            underlying_ = UnderlyingType::INT8;
         } else if (t == "uint8") {
-            underlying = UnderlyingType::UINT8;
+            underlying_ = UnderlyingType::UINT8;
         } else if (t == "int16") {
-            underlying = UnderlyingType::INT16;
+            underlying_ = UnderlyingType::INT16;
         } else if (t == "uint16") {
-            underlying = UnderlyingType::UINT16;
+            underlying_ = UnderlyingType::UINT16;
         } else if (t == "int32") {
-            underlying = UnderlyingType::INT32;
+            underlying_ = UnderlyingType::INT32;
         } else if (t == "uint32") {
-            underlying = UnderlyingType::UINT32;
+            underlying_ = UnderlyingType::UINT32;
         } else {
-            report_error(ErrorType::SYNTAX, "unsupported enum underlying type `%s`", t.view());
+            report_error(ErrorType::SYNTAX, "unsupported enum underlying_ type `%s`", t.view());
             return false;
         }
 

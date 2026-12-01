@@ -19,6 +19,7 @@
 #include <shark/parser/annotation.h>
 #include <shark/parser/comment.h>
 #include <shark/io/lexer.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <vector>
 #include <optional>
@@ -41,9 +42,13 @@ namespace shark::parser {
     ///
     /// import[.identify] 'shark/compiler/idl.h';
     ///
-    class ImportParser : public Node {
+    class ImportParser : public Node, public shark::ImportBase {
     public:
-        ImportParser(const FileParser *f, RegistryPool *p) : Node(SymbolType::IMPORT, f, p){}
+        ImportParser(const FileParser *f, RegistryPool *p)
+            : Node(SymbolType::IMPORT, f, p)
+            , ImportBase() {
+            symbol_type_ = SymbolType::IMPORT;
+        }
         ~ImportParser() override = default;
 
         bool parse(Lexer<ExpressionLexer> &lexer);

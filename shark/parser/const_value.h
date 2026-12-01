@@ -18,6 +18,7 @@
 #include <shark/parser/fwd.h>
 #include <shark/io/lexer.h>
 #include <shark/parser/node.h>
+#include <shark/schema/schema_pool.h>
 
 #include <cstdint>
 #include <string_view>
@@ -27,10 +28,10 @@
 
 namespace shark::parser {
 
-    // A parsed constant node. Not a symbol.
-    // Strings and identifiers view the source buffer.
-    // List and map elements are pool-allocated ConstValueParser nodes.
-    class ConstValueParser : public Node {
+    // A parsed constant node. Not a Registry symbol.
+    // P7: also ConstValue. Parse keeps string_view / parser pointers in `value`;
+    // publish fills ConstValue::value_ (owned strings).
+    class ConstValueParser : public Node, public shark::ConstValue {
     public:
         struct List {
             std::vector<ConstValueParser*> elements;
@@ -67,7 +68,10 @@ namespace shark::parser {
             Struct>;
 
         ConstValueParser(const FileParser* f, RegistryPool* p)
-            : Node(SymbolType::CONST, f, p) {}
+            : Node(SymbolType::CONST, f, p)
+            , ConstValue() {
+            symbol_type_ = SymbolType::CONST;
+        }
 
         // Parses one value. Skips whitespace and comments.
         // Does not consume a trailing comma or semicolon.

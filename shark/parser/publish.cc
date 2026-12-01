@@ -13,7 +13,7 @@
 // limitations under the License.
 //
 
-#include <shark/parser/export.h>
+#include <shark/parser/publish.h>
 
 #include <shark/parser/alias.h>
 #include <shark/parser/annotation.h>
@@ -35,6 +35,7 @@
 
 #include <optional>
 #include <string>
+#include <type_traits>
 #include <unordered_map>
 #include <utility>
 
@@ -49,9 +50,9 @@ namespace shark::parser {
             return turbo::c_unescape(raw, out);
         }
 
-        class Exporter {
+        class Publisher {
         public:
-            explicit Exporter(SchemaPoolBase& destination) : destination_(destination) {}
+            explicit Publisher(SchemaPoolBase& destination) : destination_(destination) {}
 
             bool run(FileParser& file);
             bool register_symbol(SymbolBase* out, SymbolNode* node);
@@ -85,7 +86,7 @@ namespace shark::parser {
         };
 
         template <typename Parser, typename Schema>
-        Schema* Exporter::make(Parser* node, SymbolType type) {
+        Schema* Publisher::make(Parser* node, SymbolType type) {
             if (node == nullptr) {
                 return nullptr;
             }
@@ -93,100 +94,90 @@ namespace shark::parser {
             if (found != made_.end()) {
                 return static_cast<Schema*>(found->second);
             }
-            Schema* out = destination_.create<Schema>();
-            out->symbol_type_ = type;
-            out->source_location_ = {node->start_location.line, node->start_location.column};
+            Schema* out = nullptr;
+            if constexpr (std::is_base_of_v<Schema, Parser>) {
+                // P6: Parser already is the *Base — publish in place (no deep copy).
+                out = static_cast<Schema*>(node);
+                out->symbol_type_ = type;
+                out->source_location_ = {node->start_location.line, node->start_location.column};
+                out->pool_ = &destination_;
+            } else {
+                out = destination_.create<Schema>();
+                out->symbol_type_ = type;
+                out->source_location_ = {node->start_location.line, node->start_location.column};
+            }
             made_[node] = out;
             return out;
         }
 
-        void Exporter::copy_constraint(shark::TypeConstraint& out, const TypeConstraint& in) {
-            switch (in.op) {
-                case TypeConstraint::Op::CALL:
-                    out.op_ = shark::TypeConstraint::Op::CALL;
-                    break;
-                case TypeConstraint::Op::NOT:
-                    out.op_ = shark::TypeConstraint::Op::NOT;
-                    break;
-                case TypeConstraint::Op::AND:
-                    out.op_ = shark::TypeConstraint::Op::AND;
-                    break;
-                case TypeConstraint::Op::OR:
-                    out.op_ = shark::TypeConstraint::Op::OR;
-                    break;
+        template <typename Schema, typename Parser>
+        bool same_object(Schema* schema, Parser* parser) {
+            if (schema == nullptr || parser == nullptr) {
+                return false;
             }
-            out.function_.name_.assign(in.function.name.data(), in.function.name.size());
-            out.function_.arguments_.resize(in.function.arguments.size());
-            for (std::size_t i = 0; i < in.function.arguments.size(); ++i) {
-                copy_type(out.function_.arguments_[i], in.function.arguments[i]);
+            // Compare as Schema* — Parser also inherits SymbolNode/Node, so void* of
+            // the complete object is not the same address as the *Base subobject.
+            if constexpr (std::is_base_of_v<Schema, Parser>) {
+                return schema == static_cast<Schema*>(parser);
             }
-            out.operands_.resize(in.operands.size());
-            for (std::size_t i = 0; i < in.operands.size(); ++i) {
-                copy_constraint(out.operands_[i], in.operands[i]);
-            }
+            return false;
         }
 
-        void Exporter::copy_parameters(std::vector<shark::GenericParam>& out, const std::vector<TypeName>& in, const std::string& owner) {
+        void Publisher::copy_constraint(shark::TypeConstraint& out, const TypeConstraint& in) {
+            out = in;
+        }
+
+        void Publisher::copy_parameters(std::vector<shark::GenericParam>& out, const std::vector<TypeName>& in, const std::string& owner) {
             out.resize(in.size());
             for (std::size_t i = 0; i < in.size(); ++i) {
                 shark::GenericParam& param = out[i];
-                param.name_.assign(in[i].name.data(), in[i].name.size());
+                param.name_ = in[i].name_;
                 shark::TypeInfo* placeholder = destination_.create<shark::TypeInfo>();
                 placeholder->symbol_type_ = SymbolType::PLACEHOLDER;
                 placeholder->full_name_ = owner.empty() ? param.name_ : owner + "." + param.name_;
                 placeholder->full_name_without_package_ = placeholder->full_name_;
                 param.type_ = placeholder;
-                if (in[i].constraint.has_value()) {
-                    param.constraint_ = shark::TypeConstraint();
-                    copy_constraint(*param.constraint_, *in[i].constraint);
+                if (in[i].constraint_.has_value()) {
+                    param.constraint_ = in[i].constraint_;
                 }
-                copy_parameters(param.subs_, in[i].arguments, placeholder->full_name_);
+                copy_parameters(param.subs_, in[i].arguments_, placeholder->full_name_);
             }
         }
 
-        void Exporter::copy_type(shark::TypeName& out, const TypeName& in) {
-            out.name_.assign(in.name.data(), in.name.size());
-            out.is_parameter_ = in.is_parameter;
-            out.arguments_.resize(in.arguments.size());
-            for (std::size_t i = 0; i < in.arguments.size(); ++i) {
-                copy_type(out.arguments_[i], in.arguments[i]);
-            }
-            if (!in.constraint.has_value()) {
-                out.constraint_.reset();
-                return;
-            }
-            out.constraint_ = shark::TypeConstraint();
-            copy_constraint(*out.constraint_, *in.constraint);
+        void Publisher::copy_type(shark::TypeName& out, const TypeName& in) {
+            out = in;
+            out.type_ = nullptr;
+            out.resolved_type_.clear();
         }
 
-        void Exporter::copy_symbol_name(std::string& name, std::string& full, std::string& bare, const SymbolNode& node) {
+        void Publisher::copy_symbol_name(std::string& name, std::string& full, std::string& bare, const SymbolNode& node) {
             name.assign(node.name.data(), node.name.size());
             full = node.full_name;
             bare = node.full_name_without_package;
         }
 
-        CommentBase* Exporter::copy_comment(CommentParser* node) {
-            CommentBase* out = make<CommentParser, CommentBase>(node, SymbolType::COMMENT);
-            if (out == nullptr || !out->comments_.empty()) {
-                return out;
+        CommentBase* Publisher::copy_comment(CommentParser* node) {
+            if (node == nullptr) {
+                return nullptr;
             }
-            out->is_tail_ = node->is_tailing;
-            for (const Token& token : node->content) {
-                std::string_view text = token.view();
-                out->comments_.emplace_back(text.data(), text.size());
-            }
-            return out;
+            node->sync_base();
+            return make<CommentParser, CommentBase>(node, SymbolType::COMMENT);
         }
 
-        ConstValue* Exporter::copy_value(ConstValueParser* node) {
-            ConstValue* out = make<ConstValueParser, ConstValue>(node, SymbolType::CONST);
-            if (out == nullptr || !std::holds_alternative<std::monostate>(out->value_)) {
-                if (out != nullptr && !std::holds_alternative<std::monostate>(node->value)) {
-                    return out;
-                }
+        ConstValue* Publisher::copy_value(ConstValueParser* node) {
+            if (node == nullptr) {
+                return nullptr;
             }
+            ConstValue* out = make<ConstValueParser, ConstValue>(node, SymbolType::CONST);
+            // Already published (inplace re-entry), or empty parser value.
             if (out == nullptr) {
                 return nullptr;
+            }
+            if (!std::holds_alternative<std::monostate>(out->value_)) {
+                return out;
+            }
+            if (std::holds_alternative<std::monostate>(node->value)) {
+                return out;
             }
             if (const auto* item = std::get_if<bool>(&node->value)) {
                 out->value_ = *item;
@@ -231,20 +222,26 @@ namespace shark::parser {
             return out;
         }
 
-        AnnotationBase* Exporter::copy_annotation(AnnotationParser* node) {
+        AnnotationBase* Publisher::copy_annotation(AnnotationParser* node) {
+            if (node == nullptr) {
+                return nullptr;
+            }
             AnnotationBase* out = make<AnnotationParser, AnnotationBase>(node, SymbolType::ANNOTATION);
-            if (out == nullptr || !out->key_.empty()) {
-                return out;
+            if (out == nullptr) {
+                return nullptr;
             }
-            if (CommentBase* comment = copy_comment(node->leading_comment)) {
-                out->leading_comment_.push_back(comment);
+            node->sync_base();
+            if (out->leading_comment_.empty()) {
+                if (CommentBase* comment = copy_comment(node->leading_comment)) {
+                    out->leading_comment_.push_back(comment);
+                }
             }
-            out->tailing_comment_ = copy_comment(node->tailing_comment);
-            out->file_level_ = node->file_level;
-            out->classify_.assign(node->classify.data(), node->classify.size());
-            out->key_.assign(node->key.data(), node->key.size());
-            copy_type(out->type_name_, node->type_ref);
-            out->value_ = copy_value(node->object);
+            if (out->tailing_comment_ == nullptr) {
+                out->tailing_comment_ = copy_comment(node->tailing_comment);
+            }
+            if (out->value_ == nullptr) {
+                out->value_ = copy_value(node->object);
+            }
             return out;
         }
 
@@ -293,8 +290,8 @@ namespace shark::parser {
                     return *own;
                 }
                 if (node->file != nullptr) {
-                    if (std::optional<bool> file_level = export_flag(&node->file->annotations, key)) {
-                        return *file_level;
+                    if (std::optional<bool> file_level_ = export_flag(&node->file->annotations, key)) {
+                        return *file_level_;
                     }
                 }
                 return fallback;
@@ -302,7 +299,7 @@ namespace shark::parser {
 
         }  // namespace
 
-        bool Exporter::register_symbol(SymbolBase* out, SymbolNode* node) {
+        bool Publisher::register_symbol(SymbolBase* out, SymbolNode* node) {
             const bool type_name = node->node_type == SymbolType::STRUCT
                 || node->node_type == SymbolType::ENUM
                 || node->node_type == SymbolType::PRIMITIVE
@@ -326,7 +323,7 @@ namespace shark::parser {
             return true;
         }
 
-        bool Exporter::create_enum(EnumParser* node) {
+        bool Publisher::create_enum(EnumParser* node) {
             EnumBase* out = make<EnumParser, EnumBase>(node, SymbolType::ENUM);
             if (out == nullptr) {
                 return false;
@@ -339,7 +336,7 @@ namespace shark::parser {
             return register_symbol(out, node);
         }
 
-        bool Exporter::create_primitive(PrimitiveParser* node) {
+        bool Publisher::create_primitive(PrimitiveParser* node) {
             PrimitiveBase* out = make<PrimitiveParser, PrimitiveBase>(node, SymbolType::PRIMITIVE);
             if (out == nullptr) {
                 return false;
@@ -349,7 +346,7 @@ namespace shark::parser {
             return register_symbol(out, node);
         }
 
-        bool Exporter::create_function(FunctionParser* node) {
+        bool Publisher::create_function(FunctionParser* node) {
             FunctionBase* out = make<FunctionParser, FunctionBase>(node, SymbolType::FUNCTION);
             if (out == nullptr) {
                 return false;
@@ -370,29 +367,24 @@ namespace shark::parser {
             return true;
         }
 
-        bool Exporter::create_alias(AliasParser* alias) {
+        bool Publisher::create_alias(AliasParser* alias) {
             SymbolNode* concrete = alias->file->concrete_type(const_cast<SymbolNode*>(alias->target));
-            if (concrete != nullptr && (concrete->node_type == SymbolType::STRUCT || concrete->node_type == SymbolType::ENUM || concrete->node_type == SymbolType::PRIMITIVE)) {
+            // K6: one TypeAlias : TypeInfo for type/function/servlet targets.
+            if (concrete != nullptr
+                && (concrete->node_type == SymbolType::STRUCT
+                    || concrete->node_type == SymbolType::ENUM
+                    || concrete->node_type == SymbolType::PRIMITIVE
+                    || concrete->node_type == SymbolType::FUNCTION
+                    || concrete->node_type == SymbolType::SERVLET)) {
                 TypeAlias* copied = make<AliasParser, TypeAlias>(alias, SymbolType::TYPE_ALIAS);
                 copy_symbol_name(copied->name_, copied->full_name_, copied->full_name_without_package_, *alias);
-                return register_symbol(copied, alias);
-            }
-            if (concrete != nullptr && concrete->node_type == SymbolType::FUNCTION) {
-                FunctionAlias* copied = make<AliasParser, FunctionAlias>(alias, SymbolType::FUNCTION_ALIAS);
-                copy_symbol_name(copied->name_, copied->full_name_, copied->full_name_without_package_, *alias);
-                return register_symbol(copied, alias);
-            }
-            if (concrete != nullptr && concrete->node_type == SymbolType::SERVLET) {
-                ServletAlias* copied = make<AliasParser, ServletAlias>(alias, SymbolType::SERVLET_ALIAS);
-                copied->full_name_ = alias->full_name;
-                copied->full_name_without_package_ = alias->full_name_without_package;
                 return register_symbol(copied, alias);
             }
             alias->report_error(ErrorType::SEMANTIC, "alias `%s` target `%s` was not bound", alias->name, alias->target_name);
             return false;
         }
 
-        bool Exporter::create_struct(StructParser* node) {
+        bool Publisher::create_struct(StructParser* node) {
             StructBase* out = make<StructParser, StructBase>(node, SymbolType::STRUCT);
             if (out == nullptr) {
                 return false;
@@ -422,62 +414,88 @@ namespace shark::parser {
                 }
             }
             copy_type(out->name_, node->declared_name);
-            copy_parameters(out->parameters_, node->declared_name.arguments, node->full_name);
+            copy_parameters(out->parameters_, node->declared_name.arguments_, node->full_name);
             out->name_.arguments_.clear();
-            out->generic_ = node->generic;
-            out->is_type_ = node->is_type;
+            out->generic_ = node->generic_;
+            out->is_type_ = node->is_type_;
             return register_symbol(out, node);
         }
 
-        bool Exporter::fill_field(FieldParser* node) {
+        bool Publisher::fill_field(FieldParser* node) {
             FieldBase* out = static_cast<FieldBase*>(made_[node]);
             if (out == nullptr) {
                 return true;
             }
-            for (CommentParser* comment : node->leading_comment) {
-                out->leading_comment_.push_back(copy_comment(comment));
+            const bool inplace = same_object(out, node);
+            if (out->leading_comment_.empty()) {
+                for (CommentParser* comment : node->leading_comment) {
+                    out->leading_comment_.push_back(copy_comment(comment));
+                }
             }
-            out->tailing_comment_ = copy_comment(node->tailing_comment);
-            for (AnnotationParser* annotation : node->annotations) {
-                out->annotations_.push_back(copy_annotation(annotation));
+            if (out->tailing_comment_ == nullptr) {
+                out->tailing_comment_ = copy_comment(node->tailing_comment);
             }
-            out->label_ = node->label;
-            copy_type(out->type_ref_, node->type_ref);
-            out->generic_ = node->generic;
+            if (out->annotations_.empty()) {
+                for (AnnotationParser* annotation : node->annotations) {
+                    out->annotations_.push_back(copy_annotation(annotation));
+                }
+            }
+            if (!inplace) {
+                out->label_ = node->label_;
+                copy_type(out->type_ref_, node->type_ref_);
+                out->generic_ = node->generic_;
+                out->id_ = node->id_;
+                out->static_const_ = node->static_const_;
+            }
             out->type_ = static_cast<const TypeInfo*>(made_[node->type]);
             out->container_ = static_cast<const StructBase*>(made_[node->container]);
-            out->id_ = node->id;
-            out->default_value_ = copy_value(node->default_value);
-            out->static_const_ = node->static_const;
+            if (out->default_value_ == nullptr) {
+                out->default_value_ = copy_value(node->default_value);
+            }
             out->file_ = file_;
             return true;
         }
 
-        bool Exporter::fill_enum(EnumParser* node) {
+        bool Publisher::fill_enum(EnumParser* node) {
             EnumBase* out = static_cast<EnumBase*>(made_[node]);
-            for (CommentParser* comment : node->leading_comment) {
-                out->leading_comment_.push_back(copy_comment(comment));
+            const bool inplace = same_object(out, node);
+            if (out->leading_comment_.empty()) {
+                for (CommentParser* comment : node->leading_comment) {
+                    out->leading_comment_.push_back(copy_comment(comment));
+                }
             }
-            out->tailing_comment_ = copy_comment(node->tailing_comment);
-            for (AnnotationParser* annotation : node->annotations) {
-                out->annotations_.push_back(copy_annotation(annotation));
+            if (out->tailing_comment_ == nullptr) {
+                out->tailing_comment_ = copy_comment(node->tailing_comment);
             }
-            out->is_class_ = node->is_class;
-            out->underlying_ = static_cast<EnumBase::UnderlyingType>(node->underlying);
+            if (out->annotations_.empty()) {
+                for (AnnotationParser* annotation : node->annotations) {
+                    out->annotations_.push_back(copy_annotation(annotation));
+                }
+            }
+            out->is_class_ = node->is_class_;
+            out->underlying_ = static_cast<EnumBase::UnderlyingType>(node->underlying_);
             out->container_ = static_cast<const StructBase*>(made_[node->container]);
             for (EnumValueParser* value : node->values) {
                 EnumValueBase* copied = static_cast<EnumValueBase*>(made_[value]);
-                for (CommentParser* comment : value->leading_comment) {
-                    copied->leading_comment_.push_back(copy_comment(comment));
+                if (copied->leading_comment_.empty()) {
+                    for (CommentParser* comment : value->leading_comment) {
+                        copied->leading_comment_.push_back(copy_comment(comment));
+                    }
                 }
-                copied->tailing_comment_ = copy_comment(value->tailing_comment);
-                copied->value_ = value->value;
+                if (copied->tailing_comment_ == nullptr) {
+                    copied->tailing_comment_ = copy_comment(value->tailing_comment);
+                }
+                copied->value_ = value->value_;
                 copied->constexpr_field_ = static_cast<const FieldBase*>(made_[value->constexpr_field]);
-                for (AnnotationParser* annotation : value->annotations) {
-                    copied->annotations_.push_back(copy_annotation(annotation));
+                if (copied->annotations_.empty()) {
+                    for (AnnotationParser* annotation : value->annotations) {
+                        copied->annotations_.push_back(copy_annotation(annotation));
+                    }
                 }
                 copied->parent_enum_ = out;
-                out->values_.push_back(copied);
+                if (!inplace) {
+                    out->values_.push_back(copied);
+                }
                 if (!register_symbol(copied, value)) {
                     return false;
                 }
@@ -485,22 +503,35 @@ namespace shark::parser {
             return true;
         }
 
-        bool Exporter::fill_function(FunctionParser* node) {
+        bool Publisher::fill_function(FunctionParser* node) {
             FunctionBase* out = static_cast<FunctionBase*>(made_[node]);
-            for (CommentParser* comment : node->leading_comment) {
-                out->leading_comment_.push_back(copy_comment(comment));
+            const bool inplace = same_object(out, node);
+            if (out->leading_comment_.empty()) {
+                for (CommentParser* comment : node->leading_comment) {
+                    out->leading_comment_.push_back(copy_comment(comment));
+                }
             }
-            out->tailing_comment_ = copy_comment(node->tailing_comment);
-            for (AnnotationParser* annotation : node->annotations) {
-                out->annotations_.push_back(copy_annotation(annotation));
+            if (out->tailing_comment_ == nullptr) {
+                out->tailing_comment_ = copy_comment(node->tailing_comment);
             }
-            copy_parameters(out->parameters_, node->parameters, node->full_name);
-            copy_type(out->return_type_, node->return_type);
+            if (out->annotations_.empty()) {
+                for (AnnotationParser* annotation : node->annotations) {
+                    out->annotations_.push_back(copy_annotation(annotation));
+                }
+            }
+            if (out->parameters_.empty()) {
+                copy_parameters(out->parameters_, node->parameters, node->full_name);
+            }
+            if (!inplace) {
+                copy_type(out->return_type_, node->return_type_);
+            }
             for (FieldParser* param : node->params) {
                 if (!fill_field(param)) {
                     return false;
                 }
-                out->params_.push_back(static_cast<FieldBase*>(made_[param]));
+                if (!inplace) {
+                    out->params_.push_back(static_cast<FieldBase*>(made_[param]));
+                }
             }
             out->ret_type_ = static_cast<const TypeInfo*>(made_[node->ret_type]);
             out->container_ = static_cast<const StructBase*>(made_[node->container]);
@@ -508,107 +539,113 @@ namespace shark::parser {
             return true;
         }
 
-        bool Exporter::fill_struct(StructParser* node) {
+        bool Publisher::fill_struct(StructParser* node) {
             StructBase* out = static_cast<StructBase*>(made_[node]);
-            for (CommentParser* comment : node->leading_comment) {
-                out->leading_comment_.push_back(copy_comment(comment));
+            const bool inplace = same_object(out, node);
+            if (out->leading_comment_.empty()) {
+                for (CommentParser* comment : node->leading_comment) {
+                    out->leading_comment_.push_back(copy_comment(comment));
+                }
             }
-            out->tailing_comment_ = copy_comment(node->tailing_comment);
-            for (AnnotationParser* annotation : node->annotations) {
-                out->annotations_.push_back(copy_annotation(annotation));
+            if (out->tailing_comment_ == nullptr) {
+                out->tailing_comment_ = copy_comment(node->tailing_comment);
+            }
+            if (out->annotations_.empty()) {
+                for (AnnotationParser* annotation : node->annotations) {
+                    out->annotations_.push_back(copy_annotation(annotation));
+                }
             }
             if (out->name_.name_.empty()) {
                 copy_type(out->name_, node->declared_name);
                 out->name_.arguments_.clear();
+            } else if (inplace && !out->name_.arguments_.empty()) {
+                out->name_.arguments_.clear();
             }
             if (out->parameters_.empty()) {
-                copy_parameters(out->parameters_, node->declared_name.arguments, node->full_name);
+                copy_parameters(out->parameters_, node->declared_name.arguments_, node->full_name);
             }
-            out->is_union_ = node->is_union;
-            out->generic_ = node->generic;
-            out->phy_type_ = node->phy_type;
+            out->is_union_ = node->is_union_;
+            out->generic_ = node->generic_;
+            out->phy_type_ = node->phy_type_;
             out->container_ = static_cast<const StructBase*>(made_[node->container]);
             for (EnumParser* child : node->nested_enums) {
                 if (!fill_enum(child)) {
                     return false;
                 }
-                out->nested_enums_.push_back(static_cast<EnumBase*>(made_[child]));
+                if (!inplace) {
+                    out->nested_enums_.push_back(static_cast<EnumBase*>(made_[child]));
+                }
             }
             for (StructParser* child : node->nested_types) {
                 if (!fill_struct(child)) {
                     return false;
                 }
-                out->nested_types_.push_back(static_cast<StructBase*>(made_[child]));
+                if (!inplace) {
+                    out->nested_types_.push_back(static_cast<StructBase*>(made_[child]));
+                }
             }
             for (FieldParser* field : node->fields) {
                 if (!fill_field(field)) {
                     return false;
                 }
-                out->fields_.push_back(static_cast<FieldBase*>(made_[field]));
+                if (!inplace) {
+                    out->fields_.push_back(static_cast<FieldBase*>(made_[field]));
+                }
             }
             for (AliasParser* alias : node->aliases) {
                 SymbolBase* copied = made_[alias];
                 SymbolBase* target = made_[alias->target];
-                if (copied->symbol_type_ == SymbolType::TYPE_ALIAS) {
-                    TypeAlias* type_alias = static_cast<TypeAlias*>(copied);
+                if (copied == nullptr || copied->symbol_type_ != SymbolType::TYPE_ALIAS) {
+                    alias->report_error(ErrorType::SEMANTIC, "alias `%s` target `%s` was not bound", alias->name, alias->target_name);
+                    return false;
+                }
+                TypeAlias* type_alias = static_cast<TypeAlias*>(copied);
+                if (type_alias->leading_comment_.empty()) {
                     for (CommentParser* comment : alias->leading_comment) {
                         type_alias->leading_comment_.push_back(copy_comment(comment));
                     }
+                }
+                if (type_alias->tailing_comment_ == nullptr) {
                     type_alias->tailing_comment_ = copy_comment(alias->tailing_comment);
+                }
+                if (type_alias->annotations_.empty()) {
                     for (AnnotationParser* annotation : alias->annotations) {
                         type_alias->annotations_.push_back(copy_annotation(annotation));
                     }
-                    type_alias->target_ = static_cast<const TypeInfo*>(target);
-                    type_alias->container_ = out;
-                    type_alias->is_using_ = alias->is_using;
+                }
+                type_alias->target_ = static_cast<const TypeInfo*>(target);
+                type_alias->container_ = out;
+                type_alias->is_using_ = alias->is_using_;
+                if (!inplace) {
                     out->aliases_.push_back(type_alias);
-                } else if (copied->symbol_type_ == SymbolType::FUNCTION_ALIAS) {
-                    FunctionAlias* function_alias = static_cast<FunctionAlias*>(copied);
-                    for (CommentParser* comment : alias->leading_comment) {
-                        function_alias->leading_comment_.push_back(copy_comment(comment));
-                    }
-                    function_alias->tailing_comment_ = copy_comment(alias->tailing_comment);
-                    for (AnnotationParser* annotation : alias->annotations) {
-                        function_alias->annotations_.push_back(copy_annotation(annotation));
-                    }
-                    function_alias->target_ = static_cast<const FunctionBase*>(target);
-                    function_alias->container_ = out;
-                    function_alias->is_using_ = alias->is_using;
-                    out->function_aliases_.push_back(function_alias);
-                } else {
-                    ServletAlias* servlet_alias = static_cast<ServletAlias*>(copied);
-                    for (CommentParser* comment : alias->leading_comment) {
-                        servlet_alias->leading_comment_.push_back(copy_comment(comment));
-                    }
-                    servlet_alias->tailing_comment_ = copy_comment(alias->tailing_comment);
-                    for (AnnotationParser* annotation : alias->annotations) {
-                        servlet_alias->annotations_.push_back(copy_annotation(annotation));
-                    }
-                    servlet_alias->target_ = static_cast<const ServletBase*>(target);
-                    servlet_alias->container_ = out;
-                    servlet_alias->is_using_ = alias->is_using;
-                    out->servlet_aliases_.push_back(servlet_alias);
                 }
             }
             return true;
         }
 
-        bool Exporter::fill_primitive(PrimitiveParser* node) {
+        bool Publisher::fill_primitive(PrimitiveParser* node) {
             PrimitiveBase* out = static_cast<PrimitiveBase*>(made_[node]);
-            for (CommentParser* comment : node->leading_comment) {
-                out->leading_comment_.push_back(copy_comment(comment));
+            if (out->leading_comment_.empty()) {
+                for (CommentParser* comment : node->leading_comment) {
+                    out->leading_comment_.push_back(copy_comment(comment));
+                }
             }
-            out->tailing_comment_ = copy_comment(node->tailing_comment);
-            for (AnnotationParser* annotation : node->annotations) {
-                out->annotations_.push_back(copy_annotation(annotation));
+            if (out->tailing_comment_ == nullptr) {
+                out->tailing_comment_ = copy_comment(node->tailing_comment);
             }
-            out->phy_type_ = node->phy_type;
+            if (out->annotations_.empty()) {
+                for (AnnotationParser* annotation : node->annotations) {
+                    out->annotations_.push_back(copy_annotation(annotation));
+                }
+            }
+            out->phy_type_ = node->phy_type_;
             out->container_ = static_cast<const StructBase*>(made_[node->container]);
             return true;
         }
 
-        bool Exporter::run(FileParser& file) {
+        bool Publisher::run(FileParser& file) {
             FileBase* out = make<FileParser, FileBase>(&file, SymbolType::FILE);
+            const bool inplace = same_object(out, &file);
             out->name_.assign(file.name.data(), file.name.size());
             out->full_name_ = file.full_name;
             out->full_name_without_package_ = file.full_name_without_package;
@@ -668,55 +705,83 @@ namespace shark::parser {
 
             if (file.edition != nullptr) {
                 EditionBase* edition = make<EditionParser, EditionBase>(file.edition, SymbolType::EDITION);
-                edition->leading_comment_ = copy_comment(file.edition->leading_comment);
+                if (edition->leading_comment_ == nullptr) {
+                    edition->leading_comment_ = copy_comment(file.edition->leading_comment);
+                }
                 edition->edition_.assign(file.edition->edition.data(), file.edition->edition.size());
                 out->edition_ = edition;
             }
             for (PackageParser* node : file.packages) {
                 PackageBase* copied = make<PackageParser, PackageBase>(node, SymbolType::PACKAGE);
-                copied->leading_comment_ = copy_comment(node->leading_comment);
-                copied->tailing_comment_ = copy_comment(node->tailing_comment);
+                if (copied->leading_comment_ == nullptr) {
+                    copied->leading_comment_ = copy_comment(node->leading_comment);
+                }
+                if (copied->tailing_comment_ == nullptr) {
+                    copied->tailing_comment_ = copy_comment(node->tailing_comment);
+                }
                 copied->classify_.assign(node->classify.data(), node->classify.size());
                 copied->package_.assign(node->package.data(), node->package.size());
-                out->packages_.push_back(copied);
+                if (!inplace) {
+                    out->packages_.push_back(copied);
+                }
             }
             for (ImportParser* node : file.imports) {
                 ImportBase* copied = make<ImportParser, ImportBase>(node, SymbolType::IMPORT);
-                copied->leading_comment_ = copy_comment(node->leading_comment);
-                copied->tailing_comment_ = copy_comment(node->tailing_comment);
-                for (AnnotationParser* annotation : node->annotations) {
-                    copied->annotations_.push_back(copy_annotation(annotation));
+                if (copied->leading_comment_ == nullptr) {
+                    copied->leading_comment_ = copy_comment(node->leading_comment);
+                }
+                if (copied->tailing_comment_ == nullptr) {
+                    copied->tailing_comment_ = copy_comment(node->tailing_comment);
+                }
+                if (copied->annotations_.empty()) {
+                    for (AnnotationParser* annotation : node->annotations) {
+                        copied->annotations_.push_back(copy_annotation(annotation));
+                    }
                 }
                 copied->classify_.assign(node->classify.data(), node->classify.size());
-                if (!unescape_literal(node->path, &copied->path_)) {
+                if (copied->path_.empty() && !unescape_literal(node->path, &copied->path_)) {
                     return false;
                 }
-                out->imports_.push_back(copied);
+                if (!inplace) {
+                    out->imports_.push_back(copied);
+                }
             }
-            for (CommentParser* comment : file.leading_comment) {
-                out->leading_comment_.push_back(copy_comment(comment));
+            if (out->leading_comment_.empty()) {
+                for (CommentParser* comment : file.leading_comment) {
+                    out->leading_comment_.push_back(copy_comment(comment));
+                }
             }
-            out->tailing_comment_ = copy_comment(file.tailing_comment);
-            for (AnnotationParser* annotation : file.annotations) {
-                out->annotations_.push_back(copy_annotation(annotation));
+            if (out->tailing_comment_ == nullptr) {
+                out->tailing_comment_ = copy_comment(file.tailing_comment);
+            }
+            if (out->annotations_.empty()) {
+                for (AnnotationParser* annotation : file.annotations) {
+                    out->annotations_.push_back(copy_annotation(annotation));
+                }
             }
             for (EnumParser* node : file.enums) {
                 if (!fill_enum(node)) {
                     return false;
                 }
-                out->enums_.push_back(static_cast<EnumBase*>(made_[node]));
+                if (!inplace) {
+                    out->enums_.push_back(static_cast<EnumBase*>(made_[node]));
+                }
             }
             for (StructParser* node : file.structs) {
                 if (!fill_struct(node)) {
                     return false;
                 }
-                out->structs_.push_back(static_cast<StructBase*>(made_[node]));
+                if (!inplace) {
+                    out->structs_.push_back(static_cast<StructBase*>(made_[node]));
+                }
             }
             for (PrimitiveParser* node : file.primitives) {
                 if (!fill_primitive(node)) {
                     return false;
                 }
-                out->primitives_.push_back(static_cast<PrimitiveBase*>(made_[node]));
+                if (!inplace) {
+                    out->primitives_.push_back(static_cast<PrimitiveBase*>(made_[node]));
+                }
             }
             for (AliasParser* alias : file.aliases) {
                 SymbolBase* copied = made_[alias];
@@ -726,64 +791,95 @@ namespace shark::parser {
                     return false;
                 }
                 TypeAlias* type_alias = static_cast<TypeAlias*>(copied);
-                for (CommentParser* comment : alias->leading_comment) {
-                    type_alias->leading_comment_.push_back(copy_comment(comment));
+                if (type_alias->leading_comment_.empty()) {
+                    for (CommentParser* comment : alias->leading_comment) {
+                        type_alias->leading_comment_.push_back(copy_comment(comment));
+                    }
                 }
-                type_alias->tailing_comment_ = copy_comment(alias->tailing_comment);
-                for (AnnotationParser* annotation : alias->annotations) {
-                    type_alias->annotations_.push_back(copy_annotation(annotation));
+                if (type_alias->tailing_comment_ == nullptr) {
+                    type_alias->tailing_comment_ = copy_comment(alias->tailing_comment);
+                }
+                if (type_alias->annotations_.empty()) {
+                    for (AnnotationParser* annotation : alias->annotations) {
+                        type_alias->annotations_.push_back(copy_annotation(annotation));
+                    }
                 }
                 type_alias->target_ = static_cast<const TypeInfo*>(target);
-                type_alias->is_using_ = alias->is_using;
-                out->aliases_.push_back(type_alias);
+                type_alias->is_using_ = alias->is_using_;
+                if (!inplace) {
+                    out->aliases_.push_back(type_alias);
+                }
             }
             for (FieldParser* node : file.constexprs) {
                 if (!fill_field(node)) {
                     return false;
                 }
-                out->constexprs_.push_back(static_cast<FieldBase*>(made_[node]));
+                if (!inplace) {
+                    out->constexprs_.push_back(static_cast<FieldBase*>(made_[node]));
+                }
             }
             for (FunctionParser* node : file.functions) {
                 if (!fill_function(node)) {
                     return false;
                 }
-                out->functions_.push_back(static_cast<FunctionBase*>(made_[node]));
+                if (!inplace) {
+                    out->functions_.push_back(static_cast<FunctionBase*>(made_[node]));
+                }
             }
             for (ServletParser* node : file.servlets) {
                 ServletBase* copied = static_cast<ServletBase*>(made_[node]);
-                for (CommentParser* comment : node->leading_comment) {
-                    copied->leading_comment_.push_back(copy_comment(comment));
+                const bool servlet_inplace = same_object(copied, node);
+                if (copied->leading_comment_.empty()) {
+                    for (CommentParser* comment : node->leading_comment) {
+                        copied->leading_comment_.push_back(copy_comment(comment));
+                    }
                 }
-                copied->tailing_comment_ = copy_comment(node->tailing_comment);
-                for (AnnotationParser* annotation : node->annotations) {
-                    copied->annotations_.push_back(copy_annotation(annotation));
+                if (copied->tailing_comment_ == nullptr) {
+                    copied->tailing_comment_ = copy_comment(node->tailing_comment);
                 }
-                copy_type(copied->name_, node->declared_name);
-                copy_parameters(copied->parameters_, node->declared_name.arguments, node->full_name);
+                if (copied->annotations_.empty()) {
+                    for (AnnotationParser* annotation : node->annotations) {
+                        copied->annotations_.push_back(copy_annotation(annotation));
+                    }
+                }
+                if (!servlet_inplace) {
+                    copy_type(copied->name_, node->declared_name);
+                } else if (copied->name_.name_.empty()) {
+                    copy_type(copied->name_, node->declared_name);
+                }
+                if (copied->parameters_.empty()) {
+                    copy_parameters(copied->parameters_, node->declared_name.arguments_, node->full_name);
+                }
                 copied->name_.arguments_.clear();
-                copied->base_names_.resize(node->base_names.size());
-                for (std::size_t i = 0; i < node->base_names.size(); ++i) {
-                    copy_type(copied->base_names_[i], node->base_names[i]);
-                }
-                for (const ServletParser* base : node->bases) {
-                    copied->bases_.push_back(static_cast<const ServletBase*>(made_[base]));
+                if (!servlet_inplace) {
+                    copied->base_names_.resize(node->base_names_.size());
+                    for (std::size_t i = 0; i < node->base_names_.size(); ++i) {
+                        copy_type(copied->base_names_[i], node->base_names_[i]);
+                    }
+                    for (const ServletParser* base : node->bases) {
+                        copied->bases_.push_back(static_cast<const ServletBase*>(made_[base]));
+                    }
                 }
                 for (FunctionParser* method : node->method) {
                     if (!fill_function(method)) {
                         return false;
                     }
-                    copied->method_.push_back(static_cast<FunctionBase*>(made_[method]));
+                    if (!servlet_inplace) {
+                        copied->method_.push_back(static_cast<FunctionBase*>(made_[method]));
+                    }
                 }
-                out->servlets_.push_back(copied);
+                if (!inplace) {
+                    out->servlets_.push_back(copied);
+                }
             }
             return true;
         }
 
     }  // namespace
 
-    bool export_file(SchemaPoolBase& destination, FileParser& file) {
-        Exporter exporter(destination);
-        return exporter.run(file);
+    bool publish_file(SchemaPoolBase& destination, FileParser& file) {
+        Publisher publisher(destination);
+        return publisher.run(file);
     }
 
 }  // namespace shark::parser

@@ -19,6 +19,17 @@
 
 namespace shark::parser {
 
+    void CommentParser::sync_base() {
+        is_tail_ = is_tailing;
+        if (!comments_.empty()) {
+            return;
+        }
+        for (const Token& token : content) {
+            std::string_view text = token.view();
+            comments_.emplace_back(text.data(), text.size());
+        }
+    }
+
     bool CommentParser::is_tailing_prefix(std::string_view comment) {
         if (turbo::starts_with(comment, "//!") ||
                 turbo::starts_with(comment, "//<") ||
@@ -49,6 +60,7 @@ namespace shark::parser {
         }
 
         if (t.type == TokenType::EndOfStream) {
+            sync_base();
             return true;
         }
 
@@ -62,6 +74,7 @@ namespace shark::parser {
 
 
         if (!is_tailing) {
+            sync_base();
             return true;
         }
 
@@ -71,6 +84,7 @@ namespace shark::parser {
             lexer.consume();
             t = lexer.look_at();
         }
+        sync_base();
         return true;
     }
 
@@ -122,6 +136,7 @@ namespace shark::parser {
             report_error(ErrorType::COMMENT, "%s", get_error_token_description(t.type));
             return false;
         }
+        sync_base();
         return true;
     }
 }  // namespace shark::parser

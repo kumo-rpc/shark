@@ -17,6 +17,7 @@
 
 #include <shark/parser/node.h>
 #include <shark/io/lexer.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <vector>
 #include <optional>
@@ -24,9 +25,14 @@
 
 namespace shark::parser {
 
-    class CommentParser : public Node {
+    /// P7: also CommentBase. Parse keeps Token views in `content`; publish fills comments_.
+    class CommentParser : public Node, public shark::CommentBase {
     public:
-        CommentParser(const FileParser*f,  RegistryPool *p) :Node(SymbolType::COMMENT, f, p){}
+        CommentParser(const FileParser* f, RegistryPool* p)
+            : Node(SymbolType::COMMENT, f, p)
+            , CommentBase() {
+            symbol_type_ = SymbolType::COMMENT;
+        }
         ~CommentParser() override = default;
 
         static bool is_tailing_prefix(std::string_view comment);
@@ -40,6 +46,10 @@ namespace shark::parser {
             return content.empty();
         }
 
+        /// Copy Token views into CommentBase::comments_ / is_tail_.
+        void sync_base();
+
+        /// Source tokens; CommentBase::comments_ filled by sync_base().
         std::vector<Token>   content;
         bool                 is_tailing{false};
     protected:

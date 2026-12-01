@@ -26,15 +26,15 @@ namespace shark::parser {
 
     bool in_scope(FunctionParser& function, std::string_view name) {
         for (TypeName& parameter : function.parameters) {
-            if (parameter.name != name) {
+            if (parameter.name_ != name) {
                 continue;
             }
-            parameter.is_parameter = true;
+            parameter.is_parameter_ = true;
             return true;
         }
         if (function.servlet != nullptr) {
-            for (const TypeName& parameter : function.servlet->declared_name.arguments) {
-                if (parameter.name == name) {
+            for (const TypeName& parameter : function.servlet->declared_name.arguments_) {
+                if (parameter.name_ == name) {
                     return true;
                 }
             }
@@ -42,8 +42,8 @@ namespace shark::parser {
         if (function.container == nullptr) {
             return false;
         }
-        for (const TypeName& parameter : function.container->declared_name.arguments) {
-            if (parameter.name == name) {
+        for (const TypeName& parameter : function.container->declared_name.arguments_) {
+            if (parameter.name_ == name) {
                 return true;
             }
         }
@@ -51,10 +51,10 @@ namespace shark::parser {
     }
 
     bool contains_parameter(const TypeName& type) {
-        if (type.is_parameter) {
+        if (type.is_parameter_) {
             return true;
         }
-        for (const TypeName& argument : type.arguments) {
+        for (const TypeName& argument : type.arguments_) {
             if (contains_parameter(argument)) {
                 return true;
             }
@@ -63,13 +63,13 @@ namespace shark::parser {
     }
 
     void mark_scope_parameters(FunctionParser& function, TypeName& type_name) {
-        if (type_name.arguments.empty()) {
-            if (in_scope(function, type_name.name)) {
-                type_name.is_parameter = true;
+        if (type_name.arguments_.empty()) {
+            if (in_scope(function, type_name.name_)) {
+                type_name.is_parameter_ = true;
             }
             return;
         }
-        for (TypeName& argument : type_name.arguments) {
+        for (TypeName& argument : type_name.arguments_) {
             mark_scope_parameters(function, argument);
         }
     }
@@ -77,7 +77,7 @@ namespace shark::parser {
     bool FunctionParser::bind_named_type(TypeName& type_name, bool allow_void, SymbolNode*& resolved) {
         mark_scope_parameters(*this, type_name);
         resolved = nullptr;
-        if (type_name.is_parameter) {
+        if (type_name.is_parameter_) {
             return true;
         }
         SymbolNode* symbol = file->find_type(type_name);
@@ -85,7 +85,7 @@ namespace shark::parser {
             symbol = file->concrete_type(symbol);
         }
         if (symbol == nullptr) {
-            report_error(ErrorType::SEMANTIC, "function `%s` type `%s` was not found", name, type_name.name);
+            report_error(ErrorType::SEMANTIC, "function `%s` type `%s` was not found", name, type_name.name_);
             return false;
         }
         if (!allow_void && symbol->name == "void") {
@@ -95,16 +95,16 @@ namespace shark::parser {
         if (symbol->node_type == SymbolType::STRUCT) {
             auto* type = static_cast<StructParser*>(symbol);
             if (!(type->builtin || type->bind)) {
-                report_error(ErrorType::SEMANTIC, "function `%s` type `%s` was not bound", name, type_name.name);
+                report_error(ErrorType::SEMANTIC, "function `%s` type `%s` was not bound", name, type_name.name_);
                 return false;
             }
         } else if (symbol->node_type == SymbolType::ENUM) {
             if (!symbol->bind) {
-                report_error(ErrorType::SEMANTIC, "function `%s` type `%s` was not bound", name, type_name.name);
+                report_error(ErrorType::SEMANTIC, "function `%s` type `%s` was not bound", name, type_name.name_);
                 return false;
             }
         } else if (symbol->node_type != SymbolType::PRIMITIVE) {
-            report_error(ErrorType::SEMANTIC, "function `%s` type `%s` was not bound", name, type_name.name);
+            report_error(ErrorType::SEMANTIC, "function `%s` type `%s` was not bound", name, type_name.name_);
             return false;
         }
         resolved = symbol;
@@ -113,27 +113,29 @@ namespace shark::parser {
 
     bool FunctionParser::bind_function() {
         SymbolNode* resolved = nullptr;
-        if (!bind_named_type(return_type, true, resolved)) {
+        if (!bind_named_type(return_type_, true, resolved)) {
             return false;
         }
         ret_type = resolved;
+        ret_type_ = resolved != nullptr ? resolved->as_type_info() : nullptr;
         for (std::size_t i = 0; i < params.size(); ++i) {
             for (std::size_t j = i + 1; j < params.size(); ++j) {
-                if (params[i]->id != params[j]->id) {
+                if (params[i]->id_ != params[j]->id_) {
                     continue;
                 }
-                report_error(ErrorType::SEMANTIC, "parameter `%s` number `%u` duplicates parameter `%s`", params[j]->name, static_cast<unsigned>(params[j]->id), params[i]->name);
+                report_error(ErrorType::SEMANTIC, "parameter `%s` number `%u` duplicates parameter `%s`", params[j]->name, static_cast<unsigned>(params[j]->id_), params[i]->name);
                 return false;
             }
         }
         for (FieldParser* param : params) {
             SymbolNode* param_type = nullptr;
-            if (!bind_named_type(param->type_ref, false, param_type)) {
+            if (!bind_named_type(param->type_ref_, false, param_type)) {
                 return false;
             }
             param->type = param_type;
-            if (contains_parameter(param->type_ref)) {
-                param->generic = true;
+            param->type_ = param_type != nullptr ? param_type->as_type_info() : nullptr;
+            if (contains_parameter(param->type_ref_)) {
+                param->generic_ = true;
             }
             param->bind = true;
             if (!param->emit_to_pool()) {
@@ -218,7 +220,7 @@ namespace shark::parser {
         start_location = {t.line, t.column};
         lexer.consume();
 
-        if (!skip_gap(lexer) || !parse_parameters(lexer) || !skip_gap(lexer) || !parse_type_ref(*this, lexer, return_type) || !skip_gap(lexer)) {
+        if (!skip_gap(lexer) || !parse_parameters(lexer) || !skip_gap(lexer) || !parse_type_ref(*this, lexer, return_type_) || !skip_gap(lexer)) {
             return false;
         }
 
@@ -251,6 +253,7 @@ namespace shark::parser {
                     return false;
                 }
                 params.push_back(param);
+                params_.push_back(param);
 
                 if (!skip_gap(lexer)) {
                     return false;
@@ -287,7 +290,7 @@ namespace shark::parser {
         lexer.consume();
 
         tailing_comment = pool->create_node<CommentParser>(file);
-        const std::string shown = format_type_ref(return_type);
+        const std::string shown = format_type_ref(return_type_);
         if (!tailing_comment->parse_tailing(lexer)) {
             report_debug(ErrorType::NONE, "function `%s` %s params `%zu`", name, shown.c_str(), params.size());
             return false;

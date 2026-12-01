@@ -122,6 +122,7 @@ namespace shark::parser {
                 auto* import_node = create_node<ImportParser>(node);
                 import_node->path = kStdImport;
                 node->imports.push_back(import_node);
+                node->imports_.push_back(import_node);
             }
         }
         for (ImportParser* import_node : node->imports) {

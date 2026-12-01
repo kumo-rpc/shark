@@ -13,10 +13,11 @@
 // limitations under the License.
 //
 
-#include <shark/schema/constrain.h>
+#include <shark/schema/bind.h>
 #include <shark/schema/pass_check.h>
 #include <shark/parser/alias.h>
-#include <shark/parser/export.h>
+#include <shark/parser/builtin.h>
+#include <shark/parser/publish.h>
 #include <shark/parser/import.h>
 #include <shark/parser/enum.h>
 #include <shark/parser/field.h>
@@ -38,7 +39,6 @@
 namespace shark::parser {
 
     bool FileParser::load(std::string_view absolute_path_in, std::string_view path_in) {
-        KLOG(INFO)<<1<<222;
         if (absolute_path_in.empty() || path_in.empty()) {
             report_error(ErrorType::IO, "path and absolute_path must both be non-empty");
             return false;
@@ -46,6 +46,8 @@ namespace shark::parser {
 
         absolute_path.assign(absolute_path_in.data(), absolute_path_in.size());
         path.assign(path_in.data(), path_in.size());
+        absolute_path_ = absolute_path;
+        path_ = path;
 
         std::error_code ec;
         if (!std::filesystem::is_regular_file(absolute_path, ec)) {
@@ -79,55 +81,195 @@ namespace shark::parser {
         }
         for (std::size_t i = 0; i < constexprs.size(); ++i) {
             for (std::size_t j = i + 1; j < constexprs.size(); ++j) {
-                if (constexprs[i]->id != constexprs[j]->id) {
+                if (constexprs[i]->id_ != constexprs[j]->id_) {
                     continue;
                 }
-                constexprs[j]->report_error(ErrorType::SEMANTIC, "constexpr `%s` number `%u` duplicates constexpr `%s`", constexprs[j]->name, static_cast<unsigned>(constexprs[j]->id), constexprs[i]->name);
+                constexprs[j]->report_error(ErrorType::SEMANTIC, "constexpr `%s` number `%u` duplicates constexpr `%s`", constexprs[j]->name, static_cast<unsigned>(constexprs[j]->id_), constexprs[i]->name);
                 return false;
             }
         }
+        // T4: register-all then schema bind (align generated). No Parser WAIT loops.
+        if (!register_symbols()) {
+            return false;
+        }
+        if (!bind_aliases()) {
+            return false;
+        }
+        sync_base_identity();
+        if (!publish_file(pool->schema_pool(), *this)) {
+            return false;
+        }
+        if (!shark::bind_file(this)) {
+            return false;
+        }
+        if (!resolve_enum_constexprs()) {
+            return false;
+        }
+        if (!bind_annotations()) {
+            return false;
+        }
+        // Schema bind filled type_; mark Parser bind flags for Registry accounting.
+        for (PrimitiveParser* node : primitives) {
+            node->bind = true;
+        }
+        for (EnumParser* node : enums) {
+            node->bind = true;
+            for (EnumValueParser* value : node->values) {
+                value->bind = true;
+            }
+        }
+        for (StructParser* node : structs) {
+            std::function<void(StructParser*)> mark = [&](StructParser* s) {
+                s->bind = true;
+                for (FieldParser* field : s->fields) {
+                    field->bind = true;
+                    field->type_ = field->type_ref_.type_;
+                }
+                for (EnumParser* child : s->nested_enums) {
+                    child->bind = true;
+                    for (EnumValueParser* value : child->values) {
+                        value->bind = true;
+                    }
+                }
+                for (StructParser* child : s->nested_types) {
+                    mark(child);
+                }
+            };
+            mark(node);
+        }
+        for (FieldParser* node : constexprs) {
+            node->bind = true;
+            node->type_ = node->type_ref_.type_;
+        }
+        for (FunctionParser* node : functions) {
+            node->bind = true;
+            node->ret_type_ = node->return_type_.type_;
+            for (FieldParser* param : node->params) {
+                param->bind = true;
+                param->type_ = param->type_ref_.type_;
+            }
+        }
+        for (ServletParser* node : servlets) {
+            node->bind = true;
+            for (FunctionParser* method : node->method) {
+                method->bind = true;
+                method->ret_type_ = method->return_type_.type_;
+                for (FieldParser* param : method->params) {
+                    param->bind = true;
+                    param->type_ = param->type_ref_.type_;
+                }
+            }
+        }
+        bind = true;
+        is_bind_ = true;
+        return shark::run_pass_check(this);
+    }
+
+    bool FileParser::register_enum(EnumParser* node) {
+        for (EnumValueParser* value : node->values) {
+            if (!value->emit_to_pool()) {
+                return false;
+            }
+        }
+        return node->emit_to_pool();
+    }
+
+    bool FileParser::register_struct(StructParser* node) {
+        for (AnnotationParser* annotation : node->annotations) {
+            if (annotation->classify != "builtin" || annotation->key != "phy_type") {
+                continue;
+            }
+            const auto* text = annotation->object == nullptr
+                ? nullptr
+                : std::get_if<std::string_view>(&annotation->object->value);
+            if (text == nullptr || text->size() < 2) {
+                node->report_error(ErrorType::SEMANTIC, "struct `%s` physical type is missing", node->name);
+                return false;
+            }
+            std::string_view phy_name = text->substr(1, text->size() - 2);
+            std::optional<PhysicalType> phy = physical_type(phy_name);
+            if (!phy.has_value()) {
+                node->report_error(ErrorType::SEMANTIC, "struct `%s` physical type `%s` is unknown", node->name, phy_name);
+                return false;
+            }
+            node->phy_type_ = *phy;
+            node->builtin = true;
+        }
+        for (std::size_t i = 0; i < node->fields.size(); ++i) {
+            for (std::size_t j = i + 1; j < node->fields.size(); ++j) {
+                if (node->fields[i]->id_ != node->fields[j]->id_) {
+                    continue;
+                }
+                node->report_error(ErrorType::SEMANTIC, "field `%s` number `%u` duplicates field `%s`", node->fields[j]->name, static_cast<unsigned>(node->fields[j]->id_), node->fields[i]->name);
+                return false;
+            }
+        }
+        for (EnumParser* child : node->nested_enums) {
+            if (!register_enum(child)) {
+                return false;
+            }
+        }
+        for (StructParser* child : node->nested_types) {
+            if (!register_struct(child)) {
+                return false;
+            }
+        }
+        for (FieldParser* field : node->fields) {
+            if (!field->emit_to_pool()) {
+                return false;
+            }
+        }
+        // Nested aliases registered in bind_aliases after targets resolve.
+        return node->emit_to_pool();
+    }
+
+    bool FileParser::register_function(FunctionParser* node) {
+        for (FieldParser* param : node->params) {
+            if (!param->emit_to_pool()) {
+                return false;
+            }
+        }
+        return node->emit_to_pool();
+    }
+
+    bool FileParser::register_symbols() {
         for (PrimitiveParser* node : primitives) {
             node->bind = true;
             if (!node->emit_to_pool()) {
                 return false;
             }
         }
-        if (!bind_aliases()) {
-            return false;
+        for (EnumParser* node : enums) {
+            if (!register_enum(node)) {
+                return false;
+            }
         }
-        if (!bind_constexpr_round1()) {
-            return false;
+        for (StructParser* node : structs) {
+            if (!register_struct(node)) {
+                return false;
+            }
         }
-        if (!bind_enums()) {
-            return false;
+        for (FieldParser* node : constexprs) {
+            if (!node->emit_to_pool()) {
+                return false;
+            }
         }
-        if (!bind_aliases()) {
-            return false;
+        for (FunctionParser* node : functions) {
+            if (!register_function(node)) {
+                return false;
+            }
         }
-        if (!bind_constexpr_round2()) {
-            return false;
+        for (ServletParser* node : servlets) {
+            if (!node->emit_to_pool()) {
+                return false;
+            }
+            for (FunctionParser* method : node->method) {
+                if (!register_function(method)) {
+                    return false;
+                }
+            }
         }
-        if (!bind_structs()) {
-            return false;
-        }
-        if (!bind_annotations()) {
-            return false;
-        }
-        if (!bind_functions()) {
-            return false;
-        }
-        if (!bind_servlets()) {
-            return false;
-        }
-        bind = true;
-        if (!export_file(pool->schema_pool(), *this)) {
-            return false;
-        }
-        shark::FileBase* schema_file = pool->schema_pool().get_file(path);
-        if (!shark::bind_schema_types(schema_file)) {
-            return false;
-        }
-        return shark::run_pass_check(schema_file);
+        return true;
     }
 
     bool FileParser::take_package() {
@@ -141,6 +283,7 @@ namespace shark::parser {
                 return false;
             }
             package.assign(raw.data() + 1, raw.size() - 2);
+            package_ = package;
             return true;
         }
         report_error(ErrorType::MISSING, "file `%s` has no package", path);
@@ -159,6 +302,7 @@ namespace shark::parser {
         symbol->full_name = package;
         symbol->full_name.push_back('.');
         symbol->full_name += symbol->full_name_without_package;
+        symbol->sync_base_identity();
 
         for (const std::string& existing : seen) {
             if (existing == symbol->full_name) {
@@ -174,7 +318,7 @@ namespace shark::parser {
         if (!assign_symbol(node, scope, seen)) {
             return false;
         }
-        std::string_view value_scope = node->is_class ? std::string_view(node->full_name_without_package) : scope;
+        std::string_view value_scope = node->is_class_ ? std::string_view(node->full_name_without_package) : scope;
         for (EnumValueParser* value : node->values) {
             if (!assign_symbol(value, value_scope, seen)) {
                 return false;
@@ -212,9 +356,9 @@ namespace shark::parser {
     }
 
     void append_signature_type(std::string& out, const TypeName& type, const std::vector<std::string_view>& slots) {
-        if (type.arguments.empty()) {
+        if (type.arguments_.empty()) {
             for (std::size_t i = 0; i < slots.size(); ++i) {
-                if (slots[i] != type.name) {
+                if (slots[i] != type.name_) {
                     continue;
                 }
                 out.push_back('$');
@@ -222,16 +366,16 @@ namespace shark::parser {
                 return;
             }
         }
-        out.append(type.name.data(), type.name.size());
-        if (type.arguments.empty()) {
+        out.append(type.name_.data(), type.name_.size());
+        if (type.arguments_.empty()) {
             return;
         }
         out.push_back('<');
-        for (std::size_t i = 0; i < type.arguments.size(); ++i) {
+        for (std::size_t i = 0; i < type.arguments_.size(); ++i) {
             if (i != 0) {
                 out.push_back(',');
             }
-            append_signature_type(out, type.arguments[i], slots);
+            append_signature_type(out, type.arguments_[i], slots);
         }
         out.push_back('>');
     }
@@ -239,20 +383,20 @@ namespace shark::parser {
     bool FileParser::assign_function(FunctionParser* node, std::string_view scope, std::vector<std::string>& seen) {
         std::vector<std::string_view> slots;
         if (node->servlet != nullptr) {
-            for (const TypeName& parameter : node->servlet->declared_name.arguments) {
-                slots.push_back(parameter.name);
+            for (const TypeName& parameter : node->servlet->declared_name.arguments_) {
+                slots.push_back(parameter.name_);
             }
         }
         for (const TypeName& parameter : node->parameters) {
-            slots.push_back(parameter.name);
+            slots.push_back(parameter.name_);
         }
 
         std::string qualified;
         if (!scope.empty()) {
             qualified.append(scope);
-            if (node->servlet != nullptr && !node->servlet->declared_name.arguments.empty()) {
+            if (node->servlet != nullptr && !node->servlet->declared_name.arguments_.empty()) {
                 qualified.push_back('<');
-                for (std::size_t i = 0; i < node->servlet->declared_name.arguments.size(); ++i) {
+                for (std::size_t i = 0; i < node->servlet->declared_name.arguments_.size(); ++i) {
                     if (i != 0) {
                         qualified.push_back(',');
                     }
@@ -269,7 +413,7 @@ namespace shark::parser {
             if (i != 0) {
                 qualified.push_back(',');
             }
-            append_signature_type(qualified, node->params[i]->type_ref, slots);
+            append_signature_type(qualified, node->params[i]->type_ref_, slots);
         }
         qualified.push_back(')');
 
@@ -277,6 +421,7 @@ namespace shark::parser {
         node->full_name = package;
         node->full_name.push_back('.');
         node->full_name += node->full_name_without_package;
+        node->sync_base_identity();
         for (const std::string& existing : seen) {
             if (existing == node->full_name) {
                 report_error(ErrorType::SEMANTIC, "duplicate symbol `%s`", node->full_name);
@@ -347,6 +492,10 @@ namespace shark::parser {
                 return false;
             }
         }
+        name = path;
+        full_name = package;
+        full_name_without_package = package;
+        sync_base_identity();
         return true;
     }
 
@@ -358,7 +507,7 @@ namespace shark::parser {
 
         FieldParser* find_constexpr_in(const StructParser* node, std::string_view name) {
             for (FieldParser* field : node->fields) {
-                if (field->label == FieldLabel::CONSTEXPR && same_name(field, name)) {
+                if (field->label_ == FieldLabel::CONSTEXPR && same_name(field, name)) {
                     return field;
                 }
             }
@@ -376,9 +525,9 @@ namespace shark::parser {
             }
             PhysicalType phy = PhysicalType::VOID;
             if (node->node_type == SymbolType::PRIMITIVE) {
-                phy = static_cast<PrimitiveParser*>(node)->phy_type;
+                phy = static_cast<PrimitiveParser*>(node)->phy_type_;
             } else if (node->node_type == SymbolType::STRUCT && static_cast<StructParser*>(node)->builtin) {
-                phy = static_cast<StructParser*>(node)->phy_type;
+                phy = static_cast<StructParser*>(node)->phy_type_;
             } else {
                 return false;
             }
@@ -486,17 +635,17 @@ namespace shark::parser {
             }
             if (symbol->node_type == SymbolType::STRUCT) {
                 auto* type = static_cast<StructParser*>(symbol);
-                if (!type->generic) {
+                if (!type->generic_) {
                     return nullptr;
                 }
-                return &type->declared_name.arguments;
+                return &type->declared_name.arguments_;
             }
             if (symbol->node_type == SymbolType::SERVLET) {
                 auto* type = static_cast<ServletParser*>(symbol);
-                if (type->declared_name.arguments.empty()) {
+                if (type->declared_name.arguments_.empty()) {
                     return nullptr;
                 }
-                return &type->declared_name.arguments;
+                return &type->declared_name.arguments_;
             }
             return nullptr;
         }
@@ -504,18 +653,18 @@ namespace shark::parser {
     }  // namespace
 
     SymbolNode* FileParser::find_type(const TypeName& type) const {
-        SymbolNode* symbol = find_type(type.name);
+        SymbolNode* symbol = find_type(type.name_);
         if (symbol == nullptr) {
             return nullptr;
         }
         const std::vector<TypeName>* parameters = generic_parameters(symbol);
-        if (type.arguments.empty()) {
+        if (type.arguments_.empty()) {
             if (parameters != nullptr) {
                 return nullptr;
             }
             return symbol;
         }
-        if (parameters == nullptr || parameters->size() != type.arguments.size()) {
+        if (parameters == nullptr || parameters->size() != type.arguments_.size()) {
             return nullptr;
         }
         return symbol;
@@ -597,179 +746,75 @@ namespace shark::parser {
         return current;
     }
 
-    bool FileParser::bind_constexpr_field(FieldParser* field, bool final_round) {
-        if (field->bind) {
-            return true;
-        }
-        SymbolNode* symbol = find_type(field->type_ref);
-        if (symbol != nullptr) {
-            symbol = concrete_type(symbol);
-        }
-        if (symbol == nullptr) {
-            report_error(ErrorType::SEMANTIC, "constexpr `%s` type `%s` was not found", field->name, type_ref_name(field->type_ref));
-            return false;
-        }
-        if (symbol->node_type == SymbolType::ALIAS) {
-            report_error(ErrorType::SEMANTIC, "constexpr `%s` type `%s` was not bound", field->name, type_ref_name(field->type_ref));
-            return false;
-        }
-        if (symbol->node_type == SymbolType::ENUM) {
-            if (!symbol->bind) {
-                if (final_round) {
-                    report_error(ErrorType::SEMANTIC, "constexpr `%s` type `%s` was not bound", field->name, type_ref_name(field->type_ref));
-                    return false;
-                }
-                return true;
-            }
-            auto* enum_type = static_cast<EnumParser*>(symbol);
-            if (field->default_value != nullptr) {
-                if (auto* id = std::get_if<ConstValueParser::Identifier>(&field->default_value->value)) {
-                    const EnumValueParser* found = nullptr;
-                    for (const EnumValueParser* item : enum_type->values) {
-                        if (item->name == id->name || item->full_name == id->name || item->full_name_without_package == id->name) {
-                            found = item;
-                            break;
-                        }
-                    }
-                    if (found == nullptr) {
-                        report_error(ErrorType::SEMANTIC, "constexpr `%s` enum `%s` has no value `%s`", field->name, enum_type->name, id->name);
-                        return false;
-                    }
-                    id->enum_type = enum_type;
-                    id->enumerator = found;
-                }
-            }
-        } else if (symbol->node_type != SymbolType::PRIMITIVE && symbol->node_type != SymbolType::STRUCT) {
-            report_error(ErrorType::SEMANTIC, "constexpr `%s` type `%s` was not bound", field->name, type_ref_name(field->type_ref));
-            return false;
-        }
-        field->type = symbol;
-        field->bind = true;
-        if (!field->emit_to_pool()) {
-            return false;
-        }
-        if (symbol->node_type != SymbolType::PRIMITIVE && !is_scalar_type(symbol)) {
-            field->static_const = true;
-            report_warn(ErrorType::SEMANTIC, "constexpr `%s` type `%s` is downgraded to static const and is not a compile-time constant", field->name, type_ref_name(field->type_ref));
-        }
-        return true;
-    }
-
-    bool FileParser::bind_constexpr_struct(StructParser* node, bool final_round) {
-        for (FieldParser* field : node->fields) {
-            if (field->label != FieldLabel::CONSTEXPR) {
+    bool FileParser::resolve_enum_constexprs_in(EnumParser* node) {
+        for (EnumValueParser* value : node->values) {
+            if (value->constexpr_ref.empty()) {
+                value->bind = true;
                 continue;
             }
-            if (!bind_constexpr_field(field, final_round)) {
+            FieldParser* field = find_constexpr(value->constexpr_ref);
+            if (field == nullptr) {
+                value->report_error(ErrorType::SEMANTIC, "enum value `%s` constexpr `%s` was not found", value->name, value->constexpr_ref);
                 return false;
             }
-        }
-        for (StructParser* child : node->nested_types) {
-            if (!bind_constexpr_struct(child, final_round)) {
+            const TypeInfo* type = field->type_ != nullptr ? field->type_ : field->type_ref_.type_;
+            if (type == nullptr || type->symbol_type_ != SymbolType::PRIMITIVE) {
+                value->report_error(ErrorType::SEMANTIC, "enum value `%s` constexpr `%s` is not an integer", value->name, value->constexpr_ref);
                 return false;
             }
-        }
-        return true;
-    }
-
-    bool FileParser::bind_constexpr_round1() {
-        for (FieldParser* field : constexprs) {
-            if (!bind_constexpr_field(field, false)) {
-                return false;
-            }
-        }
-        for (StructParser* node : structs) {
-            if (!bind_constexpr_struct(node, false)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    bool FileParser::bind_constexpr_round2() {
-        for (FieldParser* field : constexprs) {
-            if (!bind_constexpr_field(field, true)) {
-                return false;
-            }
-        }
-        for (StructParser* node : structs) {
-            if (!bind_constexpr_struct(node, true)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    bool FileParser::bind_enums_in(StructParser* node) {
-        for (EnumParser* child : node->nested_enums) {
-            if (!child->bind_enum()) {
-                return false;
-            }
-        }
-        for (StructParser* child : node->nested_types) {
-            if (!bind_enums_in(child)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    bool FileParser::bind_enums() {
-        for (EnumParser* node : enums) {
-            if (!node->bind_enum()) {
-                return false;
-            }
-        }
-        for (StructParser* node : structs) {
-            if (!bind_enums_in(node)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    bool FileParser::bind_struct_pass(StructParser* node, bool& progress, bool& pending) {
-        for (StructParser* child : node->nested_types) {
-            if (!bind_struct_pass(child, progress, pending)) {
-                return false;
-            }
-        }
-        if (node->bind) {
-            return true;
-        }
-        StructParser::BindStep step = node->bind_struct();
-        if (step == StructParser::BindStep::FAIL) {
-            return false;
-        }
-        if (step == StructParser::BindStep::DONE) {
-            progress = true;
-            return true;
-        }
-        pending = true;
-        return true;
-    }
-
-    bool FileParser::bind_structs() {
-        while (true) {
-            bool progress = false;
-            bool pending = false;
-            for (StructParser* node : structs) {
-                if (!bind_struct_pass(node, progress, pending)) {
+            switch (static_cast<const PrimitiveBase*>(type)->phy_type_) {
+                case PhysicalType::INT8:
+                case PhysicalType::UINT8:
+                case PhysicalType::INT16:
+                case PhysicalType::UINT16:
+                case PhysicalType::INT32:
+                case PhysicalType::UINT32:
+                case PhysicalType::INT64:
+                case PhysicalType::UINT64:
+                    break;
+                default:
+                    value->report_error(ErrorType::SEMANTIC, "enum value `%s` constexpr `%s` is not an integer", value->name, value->constexpr_ref);
                     return false;
-                }
             }
-            bool alias_pending = false;
-            if (!bind_alias_struct_list(progress, alias_pending)) {
+            if (field->default_value == nullptr || !std::holds_alternative<int64_t>(field->default_value->value)) {
+                value->report_error(ErrorType::SEMANTIC, "enum value `%s` constexpr `%s` is not an integer constant", value->name, value->constexpr_ref);
                 return false;
             }
-            if (!pending) {
-                return true;
-            }
-            if (!progress) {
-                report_error(ErrorType::SEMANTIC, "struct or union value dependency is cyclic in `%s`", path);
+            value->value_ = std::get<int64_t>(field->default_value->value);
+            value->constexpr_field = field;
+            value->constexpr_field_ = field;
+            value->bind = true;
+        }
+        node->bind = true;
+        return true;
+    }
+
+    bool FileParser::resolve_enum_constexprs_in_struct(StructParser* node) {
+        for (EnumParser* child : node->nested_enums) {
+            if (!resolve_enum_constexprs_in(child)) {
                 return false;
             }
         }
+        for (StructParser* child : node->nested_types) {
+            if (!resolve_enum_constexprs_in_struct(child)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    bool FileParser::resolve_enum_constexprs() {
+        for (EnumParser* node : enums) {
+            if (!resolve_enum_constexprs_in(node)) {
+                return false;
+            }
+        }
+        for (StructParser* node : structs) {
+            if (!resolve_enum_constexprs_in_struct(node)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     bool FileParser::bind_annotations() {
@@ -874,49 +919,6 @@ namespace shark::parser {
         return true;
     }
 
-    bool FileParser::bind_functions() {
-        for (FunctionParser* node : functions) {
-            if (!node->bind_function()) {
-                return false;
-            }
-        }
-        for (ServletParser* servlet : servlets) {
-            for (FunctionParser* method : servlet->method) {
-                if (!method->bind_function()) {
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
-
-    bool FileParser::bind_servlets() {
-        while (true) {
-            bool progress = false;
-            bool pending = false;
-            for (ServletParser* node : servlets) {
-                if (node->bind) {
-                    continue;
-                }
-                ServletParser::BindStep step = node->bind_servlet();
-                if (step == ServletParser::BindStep::FAIL) {
-                    return false;
-                }
-                if (step == ServletParser::BindStep::DONE) {
-                    progress = true;
-                    continue;
-                }
-                pending = true;
-            }
-            if (!pending) {
-                return true;
-            }
-            if (!progress) {
-                report_error(ErrorType::SEMANTIC, "servlet base dependency is cyclic in `%s`", path);
-                return false;
-            }
-        }
-    }
 
     /// The file must start with edition. Package is a top-level element.
     bool FileParser::parse_header() {
@@ -960,7 +962,7 @@ namespace shark::parser {
                 if (!annotation->parse(*lexer)) {
                     return false;
                 }
-                if (annotation->file_level) {
+                if (annotation->file_level_) {
                     this->annotations.push_back(annotation);
                 } else {
                     annotations.push_back(annotation);
@@ -1001,6 +1003,7 @@ namespace shark::parser {
                     return false;
                 }
                 packages.push_back(package);
+                packages_.push_back(package);
                 continue;
             }
             if (t.type == TokenType::BareWord && t == "enum") {
@@ -1011,6 +1014,7 @@ namespace shark::parser {
                     return false;
                 }
                 enums.push_back(enum_node);
+                enums_.push_back(enum_node);
                 continue;
             }
             if (t.type == TokenType::BareWord && t == kTypeKey) {
@@ -1026,13 +1030,14 @@ namespace shark::parser {
                     auto* struct_node = pool->create_symbol<StructParser>(this);
                     struct_node->leading_comment = std::move(comments);
                     struct_node->annotations = std::move(annotations);
-                    struct_node->is_type = true;
+                    struct_node->is_type_ = true;
                     struct_node->start_location = type_location;
                     if (!struct_node->parse(*lexer)) {
                         return false;
                     }
                     struct_node->start_location = type_location;
                     structs.push_back(struct_node);
+                    structs_.push_back(struct_node);
                     continue;
                 }
                 if (next.type == TokenType::BareWord && next == kUnionKey) {
@@ -1047,6 +1052,7 @@ namespace shark::parser {
                     return false;
                 }
                 primitives.push_back(primitive);
+                primitives_.push_back(primitive);
                 continue;
             }
             if (t.type == TokenType::BareWord && (t == kStructKey || t == kUnionKey)) {
@@ -1057,6 +1063,7 @@ namespace shark::parser {
                     return false;
                 }
                 structs.push_back(struct_node);
+                structs_.push_back(struct_node);
                 continue;
             }
             if (t.type == TokenType::BareWord && t == kConstExprKey) {
@@ -1067,6 +1074,7 @@ namespace shark::parser {
                     return false;
                 }
                 constexprs.push_back(constant);
+                constexprs_.push_back(constant);
                 continue;
             }
             if (t.type == TokenType::BareWord && t == kFunctionKey) {
@@ -1077,6 +1085,7 @@ namespace shark::parser {
                     return false;
                 }
                 functions.push_back(function);
+                functions_.push_back(function);
                 continue;
             }
             if (t.type == TokenType::BareWord && t == kServletKey) {
@@ -1087,6 +1096,7 @@ namespace shark::parser {
                     return false;
                 }
                 servlets.push_back(servlet);
+                servlets_.push_back(servlet);
                 continue;
             }
             if (t.type == TokenType::BareWord && (t == kUsingKey || t == kTypeDefKey)) {
@@ -1097,6 +1107,7 @@ namespace shark::parser {
                     return false;
                 }
                 aliases.push_back(alias);
+                aliases_.push_back(alias);
                 continue;
             }
             if (t.type == TokenType::BareWord && t == kImportKey) {
@@ -1109,6 +1120,7 @@ namespace shark::parser {
                     return false;
                 }
                 imports.push_back(import_node);
+                imports_.push_back(import_node);
                 continue;
             }
 

@@ -60,7 +60,7 @@ namespace shark::parser {
                 report_error(ErrorType::SEMANTIC, "type `%s` physical type is unknown", name);
                 return false;
             }
-            phy_type = *phy;
+            phy_type_ = *phy;
         }
         return true;
     }

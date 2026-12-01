@@ -42,11 +42,11 @@ namespace shark {
 namespace shark {
     static const ::shark::schema::File shark_schema_shark_schema_std_shark_shark = [] {
         ::shark::schema::File out;
-        out.name = "";
+        out.name = "shark/schema/std.shark";
         out.mark_name();
-        out.full_name = "";
+        out.full_name = "shark";
         out.mark_full_name();
-        out.full_name_without_package = "";
+        out.full_name_without_package = "shark";
         out.mark_full_name_without_package();
         out.path = "shark/schema/std.shark";
         out.mark_path();

@@ -14,14 +14,11 @@
 //
 
 #include <shark/parser/package.h>
-#include <turbo/log/logging.h>
 #include <shark/parser/pool.h>
 
 namespace shark::parser {
 
     bool PackageParser::parse(Lexer<ExpressionLexer>& lexer) {
-
-        KLOG(INFO)<<1;
         auto t = lexer.look_at();
         if (t.is_error()) {
             report_error(ErrorType::SYNTAX, "%s", get_error_token_description(t.type));

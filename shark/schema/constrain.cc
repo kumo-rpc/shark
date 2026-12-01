@@ -56,8 +56,13 @@ namespace shark {
         }
 
         const TypeInfo* unwrap_type(const TypeInfo* type) {
-            for (int guard = 0; type != nullptr && type->symbol_type_ == SymbolType::TYPE_ALIAS && guard < 32; ++guard) {
-                const TypeInfo* next = static_cast<const TypeAlias*>(type)->target_;
+            for (int guard = 0; type != nullptr && guard < 32; ++guard) {
+                const TypeInfo* next = nullptr;
+                if (type->symbol_type_ == SymbolType::TYPE_ALIAS) {
+                    next = static_cast<const TypeAlias*>(type)->target_;
+                } else {
+                    break;
+                }
                 if (next == nullptr || next == type) {
                     return nullptr;
                 }
@@ -67,6 +72,10 @@ namespace shark {
                 return nullptr;
             }
             return type;
+        }
+
+        SymbolBase* unwrap_symbol(SymbolBase* symbol) {
+            return const_cast<TypeInfo*>(unwrap_type(static_cast<const TypeInfo*>(symbol)));
         }
 
     }  // namespace
@@ -145,6 +154,12 @@ namespace shark {
 
         const StructBase* lookup_struct(SchemaPoolBase* pool, const FileBase* file, const TypeName& type) {
             SymbolBase* symbol = lookup_symbol(pool, file, type);
+            if (symbol == nullptr) {
+                return nullptr;
+            }
+            if (symbol->symbol_type_ == SymbolType::TYPE_ALIAS) {
+                symbol = unwrap_symbol(symbol);
+            }
             if (symbol == nullptr || symbol->symbol_type_ != SymbolType::STRUCT) {
                 return nullptr;
             }
@@ -153,6 +168,12 @@ namespace shark {
 
         const ServletBase* lookup_servlet(SchemaPoolBase* pool, const FileBase* file, const TypeName& type) {
             SymbolBase* symbol = lookup_symbol(pool, file, type);
+            if (symbol == nullptr) {
+                return nullptr;
+            }
+            if (symbol->symbol_type_ == SymbolType::TYPE_ALIAS) {
+                symbol = unwrap_symbol(symbol);
+            }
             if (symbol == nullptr || symbol->symbol_type_ != SymbolType::SERVLET) {
                 return nullptr;
             }
@@ -411,6 +432,12 @@ namespace shark {
 
         const TypeInfo* lookup_type(SchemaPoolBase* pool, const FileBase* file, const TypeName& type) {
             SymbolBase* symbol = lookup_symbol(pool, file, type);
+            if (symbol == nullptr) {
+                return nullptr;
+            }
+            if (symbol->symbol_type_ == SymbolType::TYPE_ALIAS) {
+                symbol = unwrap_symbol(symbol);
+            }
             if (symbol == nullptr) {
                 return nullptr;
             }

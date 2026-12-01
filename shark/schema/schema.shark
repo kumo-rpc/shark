@@ -230,20 +230,6 @@ struct Function {
     optional string tailing_comment @ 13;
 }
 
-struct FunctionAlias {
-    required string name @ 1;
-    required string full_name @ 2;
-    required string full_name_without_package @ 3;
-    required string target @ 4;
-    required bool is_using @ 5;
-    optional list<GenericParam> parameters @ 6;
-    required TypeName return_type @ 7;
-    optional string container @ 8;
-    optional list<Annotation> annotations @ 9;
-    optional list<string> leading_comments @ 10;
-    optional string tailing_comment @ 11;
-}
-
 struct Servlet {
     required TypeName name @ 1;
     required string full_name @ 2;
@@ -256,18 +242,6 @@ struct Servlet {
     optional list<string> leading_comments @ 9;
     optional string tailing_comment @ 10;
     optional list<GenericParam> parameters @ 11;
-}
-
-struct ServletAlias {
-    required TypeName name @ 1;
-    required string full_name @ 2;
-    required string full_name_without_package @ 3;
-    required string target @ 4;
-    required bool is_using @ 5;
-    optional string container @ 6;
-    optional list<Annotation> annotations @ 7;
-    optional list<string> leading_comments @ 8;
-    optional string tailing_comment @ 9;
 }
 
 struct GenericParam {
@@ -288,8 +262,6 @@ struct Struct {
     optional list<Struct> nested_types @ 8;
     optional list<Enum> nested_enums @ 9;
     optional list<TypeAlias> aliases @ 10;
-    optional list<FunctionAlias> function_aliases @ 11;
-    optional list<ServletAlias> servlet_aliases @ 12;
     optional list<Annotation> annotations @ 13;
     optional list<string> leading_comments @ 14;
     optional string tailing_comment @ 15;
