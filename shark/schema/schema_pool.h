@@ -39,8 +39,6 @@ namespace shark {
     class TypeInfo;
     class PrimitiveBase;
     class TypeAlias;
-    class FunctionAlias;
-    class ServletAlias;
     class FunctionBase;
     class ServletBase;
     class FileBase;
@@ -59,8 +57,6 @@ namespace shark {
         friend class TypeInfo;
         friend class PrimitiveBase;
         friend class TypeAlias;
-        friend class FunctionAlias;
-        friend class ServletAlias;
         friend class FunctionBase;
         friend class ServletBase;
         friend class FileBase;
@@ -73,7 +69,7 @@ namespace shark {
         SchemaPoolBase        *pool_{nullptr};
         uint32_t               sequence_{0};
 
-    private:
+    protected:
         SymbolBase() = default;
     };
 
@@ -83,7 +79,7 @@ namespace shark {
         std::vector<std::string>  comments_;
         bool                      is_tail_{false};
 
-    private:
+    protected:
         CommentBase() = default;
     };
 
@@ -95,7 +91,7 @@ namespace shark {
         CommentBase   *leading_comment_{nullptr};
         CommentBase   *tailing_comment_{nullptr};
 
-    private:
+    protected:
         EditionBase() = default;
     };
 
@@ -107,7 +103,7 @@ namespace shark {
         std::string     classify_;
         std::string     package_;
 
-    private:
+    protected:
         PackageBase() = default;
     };
 
@@ -120,7 +116,7 @@ namespace shark {
         std::string                       classify_;
         std::string                       path_;
 
-    private:
+    protected:
         ImportBase() = default;
     };
 
@@ -163,7 +159,7 @@ namespace shark {
 
         Value value_;
 
-    private:
+    protected:
         ConstValue() = default;
     };
 
@@ -180,7 +176,7 @@ namespace shark {
         std::vector<AnnotationBase*>     annotations_;
         const EnumBase                   *parent_enum_{nullptr};
 
-    private:
+    protected:
         EnumValueBase() = default;
     };
 
@@ -218,7 +214,7 @@ namespace shark {
         bool                              is_class_{false};
         UnderlyingType                    underlying_{UnderlyingType::NONE};
 
-    private:
+    protected:
         EnumBase() = default;
     };
 
@@ -308,14 +304,12 @@ namespace shark {
         std::vector<StructBase*>          nested_types_;
         std::vector<EnumBase*>            nested_enums_;
         std::vector<TypeAlias*>           aliases_;
-        std::vector<FunctionAlias*>       function_aliases_;
-        std::vector<ServletAlias*>        servlet_aliases_;
         bool                              is_union_{false};
         bool                              generic_{false};
         std::vector<GenericParam>         parameters_;
         ~StructBase() override;
 
-    private:
+    protected:
         StructBase();
     };
 
@@ -325,7 +319,7 @@ namespace shark {
         std::string                       name_;
         ~PrimitiveBase() override;
 
-    private:
+    protected:
         PrimitiveBase() = default;
     };
 
@@ -337,7 +331,7 @@ namespace shark {
         bool                              is_using_{false};
         ~TypeAlias() override;
 
-    private:
+    protected:
         TypeAlias() = default;
     };
 
@@ -372,28 +366,6 @@ namespace shark {
         ServletBase() = default;
     };
 
-    class FunctionAlias : public FunctionBase {
-        friend class SchemaPoolBase;
-    public:
-        const FunctionBase               *target_{nullptr};
-        bool                              is_using_{false};
-        ~FunctionAlias() override;
-
-    private:
-        FunctionAlias() = default;
-    };
-
-    class ServletAlias : public ServletBase {
-        friend class SchemaPoolBase;
-    public:
-        const ServletBase                *target_{nullptr};
-        bool                              is_using_{false};
-        ~ServletAlias() override;
-
-    private:
-        ServletAlias() = default;
-    };
-
     class FileBase : public SymbolBase {
         friend class SchemaPoolBase;
     public:
@@ -423,7 +395,7 @@ namespace shark {
         std::vector<Dependency>           dependencies_;
         bool                              is_bind_{false};
 
-    private:
+    protected:
         FileBase() = default;
     };
 
@@ -463,6 +435,9 @@ namespace shark {
         constrain_func* get_constrain(std::string_view name);
         const constrain_func* get_constrain(std::string_view name) const;
 
+        /// Test harness: drop owned symbols/files and re-register constraints.
+        void clear();
+
     private:
         std::vector<std::unique_ptr<SymbolBase>>          nodes_;
         fermat::btree_map<std::string, SymbolBase*>       symbols_;
@@ -482,7 +457,7 @@ namespace shark {
         ConstValue                   *value_{nullptr};
         ~AnnotationBase() override;
 
-    private:
+    protected:
         AnnotationBase();
     };
 
@@ -490,8 +465,6 @@ namespace shark {
     inline StructBase::~StructBase() = default;
     inline PrimitiveBase::~PrimitiveBase() = default;
     inline TypeAlias::~TypeAlias() = default;
-    inline FunctionAlias::~FunctionAlias() = default;
-    inline ServletAlias::~ServletAlias() = default;
     inline FunctionBase::FunctionBase() = default;
     inline FunctionBase::~FunctionBase() = default;
     inline AnnotationBase::AnnotationBase() = default;
@@ -516,7 +489,7 @@ namespace shark {
         bool                              static_const_{false};
         const FileBase                   *file_{nullptr};
 
-    private:
+    protected:
         FieldBase() = default;
     };
 

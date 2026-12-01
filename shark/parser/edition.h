@@ -18,6 +18,7 @@
 
 #include <shark/parser/comment.h>
 #include <shark/io/lexer.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <vector>
 #include <optional>
@@ -28,9 +29,13 @@ namespace shark::parser {
     ////////////////////////////////////////////////
     /// edition = "sk2026";
     /// edition = 'sk2026';
-    class EditionParser : public Node {
+    class EditionParser : public Node, public shark::EditionBase {
     public:
-        EditionParser(const FileParser* f,  RegistryPool *p) :Node(SymbolType::EDITION, f, p){}
+        EditionParser(const FileParser* f,  RegistryPool *p)
+            : Node(SymbolType::EDITION, f, p)
+            , EditionBase() {
+            symbol_type_ = SymbolType::EDITION;
+        }
         ~EditionParser() override = default;
 
         bool parse(Lexer<ExpressionLexer> &lexer);

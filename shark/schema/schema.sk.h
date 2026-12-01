@@ -108,9 +108,7 @@ namespace shark::schema{
     class Primitive;
     class TypeAlias;
     class Function;
-    class FunctionAlias;
     class Servlet;
-    class ServletAlias;
     class GenericParam;
     class Struct;
     class File;
@@ -4193,387 +4191,6 @@ namespace shark::schema{
     private:
         std::bitset<13> _presence;
     };
-    class FunctionAlias : public ::shark::Message {
-    public:
-        static const ::shark::TypeInfo* schema();
-        const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t field_id) override {
-            switch (field_id) {
-            case 1: return &this->name;
-            case 2: return &this->full_name;
-            case 3: return &this->full_name_without_package;
-            case 4: return &this->target;
-            case 5: return &this->is_using;
-            case 6: return &this->parameters;
-            case 7: return &this->return_type;
-            case 8: return &this->container;
-            case 9: return &this->annotations;
-            case 10: return &this->leading_comments;
-            case 11: return &this->tailing_comment;
-            default: return nullptr;
-            }
-        }
-        void* value_ptr(std::string_view field_name) override {
-            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (field_name == "target") return value_ptr(static_cast<uint16_t>(4));
-            if (field_name == "is_using") return value_ptr(static_cast<uint16_t>(5));
-            if (field_name == "parameters") return value_ptr(static_cast<uint16_t>(6));
-            if (field_name == "return_type") return value_ptr(static_cast<uint16_t>(7));
-            if (field_name == "container") return value_ptr(static_cast<uint16_t>(8));
-            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(9));
-            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(10));
-            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(11));
-            return nullptr;
-        }
-        void* mark(uint16_t field_id, bool flag) override {
-            switch (field_id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
-            case 4: if (flag) mark_target(); else unmark_target(); return &this->target;
-            case 5: if (flag) mark_is_using(); else unmark_is_using(); return &this->is_using;
-            case 6: if (flag) mark_parameters(); else unmark_parameters(); return &this->parameters;
-            case 7: if (flag) mark_return_type(); else unmark_return_type(); return &this->return_type;
-            case 8: if (flag) mark_container(); else unmark_container(); return &this->container;
-            case 9: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
-            case 10: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
-            case 11: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
-            default: return nullptr;
-            }
-        }
-        void* mark(std::string_view field_name, bool flag) override {
-            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (field_name == "target") return mark(static_cast<uint16_t>(4), flag);
-            if (field_name == "is_using") return mark(static_cast<uint16_t>(5), flag);
-            if (field_name == "parameters") return mark(static_cast<uint16_t>(6), flag);
-            if (field_name == "return_type") return mark(static_cast<uint16_t>(7), flag);
-            if (field_name == "container") return mark(static_cast<uint16_t>(8), flag);
-            if (field_name == "annotations") return mark(static_cast<uint16_t>(9), flag);
-            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(10), flag);
-            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(11), flag);
-            return nullptr;
-        }
-        bool has_field(uint16_t field_id) const override {
-            switch (field_id) {
-            case 1: return has_name();
-            case 2: return has_full_name();
-            case 3: return has_full_name_without_package();
-            case 4: return has_target();
-            case 5: return has_is_using();
-            case 6: return has_parameters();
-            case 7: return has_return_type();
-            case 8: return has_container();
-            case 9: return has_annotations();
-            case 10: return has_leading_comments();
-            case 11: return has_tailing_comment();
-            default: return false;
-            }
-        }
-        bool has_field(std::string_view field_name) const override {
-            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
-            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
-            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
-            if (field_name == "target") return has_field(static_cast<uint16_t>(4));
-            if (field_name == "is_using") return has_field(static_cast<uint16_t>(5));
-            if (field_name == "parameters") return has_field(static_cast<uint16_t>(6));
-            if (field_name == "return_type") return has_field(static_cast<uint16_t>(7));
-            if (field_name == "container") return has_field(static_cast<uint16_t>(8));
-            if (field_name == "annotations") return has_field(static_cast<uint16_t>(9));
-            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(10));
-            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(11));
-            return false;
-        }
-        turbo::Status serialize(::shark::Serializer* serializer) override {
-            if (serializer == nullptr) {
-                return turbo::ok_status();
-            }
-            turbo::Status status = serializer->begin_message(get_schema());
-            if (!status.ok()) {
-                return status;
-            }
-            if (has_name()) {
-                status = serializer->begin_field(1);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(name);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_full_name()) {
-                status = serializer->begin_field(2);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(full_name);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_full_name_without_package()) {
-                status = serializer->begin_field(3);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(full_name_without_package);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_target()) {
-                status = serializer->begin_field(4);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(target);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_is_using()) {
-                status = serializer->begin_field(5);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(is_using);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_parameters()) {
-                status = serializer->begin_field(6);
-                if (!status.ok()) {
-                    return status;
-                }
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.GenericParam>");
-                    ::shark::ListMessage<std::decay_t<decltype(parameters)>> container_proxy(container_type, &parameters);
-                    status = serializer->write_field(container_proxy);
-                }
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_return_type()) {
-                status = serializer->begin_field(7);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(return_type);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_container()) {
-                status = serializer->begin_field(8);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(container);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_annotations()) {
-                status = serializer->begin_field(9);
-                if (!status.ok()) {
-                    return status;
-                }
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
-                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
-                    status = serializer->write_field(container_proxy);
-                }
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_leading_comments()) {
-                status = serializer->begin_field(10);
-                if (!status.ok()) {
-                    return status;
-                }
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
-                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
-                    status = serializer->write_field(container_proxy);
-                }
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_tailing_comment()) {
-                status = serializer->begin_field(11);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(tailing_comment);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            status = serializer->write_unknown_fields(unknown_field);
-            if (!status.ok()) {
-                return status;
-            }
-            return serializer->end_message();
-        }
-        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
-            if (deserializer == nullptr) {
-                return turbo::ok_status();
-            }
-            return deserializer->read(this);
-        }
-        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
-            if (in == nullptr) {
-                return turbo::ok_status();
-            }
-            switch (field_id) {
-            case 1:
-                return in->read_field(&name);
-            case 2:
-                return in->read_field(&full_name);
-            case 3:
-                return in->read_field(&full_name_without_package);
-            case 4:
-                return in->read_field(&target);
-            case 5:
-                return in->read_field(&is_using);
-            case 6:
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.GenericParam>");
-                    ::shark::ListMessage<std::decay_t<decltype(parameters)>> container_proxy(container_type, &parameters);
-                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
-                }
-            case 7:
-                return in->read_field(static_cast<::shark::Message*>(&return_type));
-            case 8:
-                return in->read_field(&container);
-            case 9:
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
-                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
-                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
-                }
-            case 10:
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
-                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
-                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
-                }
-            case 11:
-                return in->read_field(&tailing_comment);
-            default:
-                return turbo::invalid_argument_error("deserialize_field id");
-            }
-        }
-        /// @1
-        std::string name;
-        /// @2
-        std::string full_name;
-        /// @3
-        std::string full_name_without_package;
-        /// @4
-        std::string target;
-        /// @5
-        bool is_using;
-        /// @6
-        std::vector<GenericParam> parameters;
-        /// @7
-        TypeName return_type;
-        /// @8
-        std::string container;
-        /// @9
-        std::vector<Annotation> annotations;
-        /// @10
-        std::vector<std::string> leading_comments;
-        /// @11
-        std::string tailing_comment;
-        bool has_name() const { return _presence.test(0); }
-        void mark_name() { _presence.set(0); }
-        void unmark_name() { _presence.reset(0); }
-        bool has_full_name() const { return _presence.test(1); }
-        void mark_full_name() { _presence.set(1); }
-        void unmark_full_name() { _presence.reset(1); }
-        bool has_full_name_without_package() const { return _presence.test(2); }
-        void mark_full_name_without_package() { _presence.set(2); }
-        void unmark_full_name_without_package() { _presence.reset(2); }
-        bool has_target() const { return _presence.test(3); }
-        void mark_target() { _presence.set(3); }
-        void unmark_target() { _presence.reset(3); }
-        bool has_is_using() const { return _presence.test(4); }
-        void mark_is_using() { _presence.set(4); }
-        void unmark_is_using() { _presence.reset(4); }
-        bool has_parameters() const { return _presence.test(5); }
-        void mark_parameters() { _presence.set(5); }
-        void unmark_parameters() { _presence.reset(5); }
-        bool has_return_type() const { return _presence.test(6); }
-        void mark_return_type() { _presence.set(6); }
-        void unmark_return_type() { _presence.reset(6); }
-        bool has_container() const { return _presence.test(7); }
-        void mark_container() { _presence.set(7); }
-        void unmark_container() { _presence.reset(7); }
-        bool has_annotations() const { return _presence.test(8); }
-        void mark_annotations() { _presence.set(8); }
-        void unmark_annotations() { _presence.reset(8); }
-        bool has_leading_comments() const { return _presence.test(9); }
-        void mark_leading_comments() { _presence.set(9); }
-        void unmark_leading_comments() { _presence.reset(9); }
-        bool has_tailing_comment() const { return _presence.test(10); }
-        void mark_tailing_comment() { _presence.set(10); }
-        void unmark_tailing_comment() { _presence.reset(10); }
-    private:
-        std::bitset<11> _presence;
-    };
     class Servlet : public ::shark::Message {
     public:
         static const ::shark::TypeInfo* schema();
@@ -4979,325 +4596,6 @@ namespace shark::schema{
     private:
         std::bitset<11> _presence;
     };
-    class ServletAlias : public ::shark::Message {
-    public:
-        static const ::shark::TypeInfo* schema();
-        const ::shark::TypeInfo* get_schema() const override;
-        void* value_ptr(uint16_t field_id) override {
-            switch (field_id) {
-            case 1: return &this->name;
-            case 2: return &this->full_name;
-            case 3: return &this->full_name_without_package;
-            case 4: return &this->target;
-            case 5: return &this->is_using;
-            case 6: return &this->container;
-            case 7: return &this->annotations;
-            case 8: return &this->leading_comments;
-            case 9: return &this->tailing_comment;
-            default: return nullptr;
-            }
-        }
-        void* value_ptr(std::string_view field_name) override {
-            if (field_name == "name") return value_ptr(static_cast<uint16_t>(1));
-            if (field_name == "full_name") return value_ptr(static_cast<uint16_t>(2));
-            if (field_name == "full_name_without_package") return value_ptr(static_cast<uint16_t>(3));
-            if (field_name == "target") return value_ptr(static_cast<uint16_t>(4));
-            if (field_name == "is_using") return value_ptr(static_cast<uint16_t>(5));
-            if (field_name == "container") return value_ptr(static_cast<uint16_t>(6));
-            if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(7));
-            if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(8));
-            if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(9));
-            return nullptr;
-        }
-        void* mark(uint16_t field_id, bool flag) override {
-            switch (field_id) {
-            case 1: if (flag) mark_name(); else unmark_name(); return &this->name;
-            case 2: if (flag) mark_full_name(); else unmark_full_name(); return &this->full_name;
-            case 3: if (flag) mark_full_name_without_package(); else unmark_full_name_without_package(); return &this->full_name_without_package;
-            case 4: if (flag) mark_target(); else unmark_target(); return &this->target;
-            case 5: if (flag) mark_is_using(); else unmark_is_using(); return &this->is_using;
-            case 6: if (flag) mark_container(); else unmark_container(); return &this->container;
-            case 7: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
-            case 8: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
-            case 9: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
-            default: return nullptr;
-            }
-        }
-        void* mark(std::string_view field_name, bool flag) override {
-            if (field_name == "name") return mark(static_cast<uint16_t>(1), flag);
-            if (field_name == "full_name") return mark(static_cast<uint16_t>(2), flag);
-            if (field_name == "full_name_without_package") return mark(static_cast<uint16_t>(3), flag);
-            if (field_name == "target") return mark(static_cast<uint16_t>(4), flag);
-            if (field_name == "is_using") return mark(static_cast<uint16_t>(5), flag);
-            if (field_name == "container") return mark(static_cast<uint16_t>(6), flag);
-            if (field_name == "annotations") return mark(static_cast<uint16_t>(7), flag);
-            if (field_name == "leading_comments") return mark(static_cast<uint16_t>(8), flag);
-            if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(9), flag);
-            return nullptr;
-        }
-        bool has_field(uint16_t field_id) const override {
-            switch (field_id) {
-            case 1: return has_name();
-            case 2: return has_full_name();
-            case 3: return has_full_name_without_package();
-            case 4: return has_target();
-            case 5: return has_is_using();
-            case 6: return has_container();
-            case 7: return has_annotations();
-            case 8: return has_leading_comments();
-            case 9: return has_tailing_comment();
-            default: return false;
-            }
-        }
-        bool has_field(std::string_view field_name) const override {
-            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
-            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
-            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
-            if (field_name == "target") return has_field(static_cast<uint16_t>(4));
-            if (field_name == "is_using") return has_field(static_cast<uint16_t>(5));
-            if (field_name == "container") return has_field(static_cast<uint16_t>(6));
-            if (field_name == "annotations") return has_field(static_cast<uint16_t>(7));
-            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(8));
-            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(9));
-            return false;
-        }
-        turbo::Status serialize(::shark::Serializer* serializer) override {
-            if (serializer == nullptr) {
-                return turbo::ok_status();
-            }
-            turbo::Status status = serializer->begin_message(get_schema());
-            if (!status.ok()) {
-                return status;
-            }
-            if (has_name()) {
-                status = serializer->begin_field(1);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(name);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_full_name()) {
-                status = serializer->begin_field(2);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(full_name);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_full_name_without_package()) {
-                status = serializer->begin_field(3);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(full_name_without_package);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_target()) {
-                status = serializer->begin_field(4);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(target);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_is_using()) {
-                status = serializer->begin_field(5);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(is_using);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_container()) {
-                status = serializer->begin_field(6);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(container);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_annotations()) {
-                status = serializer->begin_field(7);
-                if (!status.ok()) {
-                    return status;
-                }
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
-                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
-                    status = serializer->write_field(container_proxy);
-                }
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_leading_comments()) {
-                status = serializer->begin_field(8);
-                if (!status.ok()) {
-                    return status;
-                }
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
-                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
-                    status = serializer->write_field(container_proxy);
-                }
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_tailing_comment()) {
-                status = serializer->begin_field(9);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->write_field(tailing_comment);
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            status = serializer->write_unknown_fields(unknown_field);
-            if (!status.ok()) {
-                return status;
-            }
-            return serializer->end_message();
-        }
-        turbo::Status deserialize(::shark::Deserializer* deserializer) override {
-            if (deserializer == nullptr) {
-                return turbo::ok_status();
-            }
-            return deserializer->read(this);
-        }
-        turbo::Status deserialize_field(uint16_t field_id, ::shark::Deserializer* in) override {
-            if (in == nullptr) {
-                return turbo::ok_status();
-            }
-            switch (field_id) {
-            case 1:
-                return in->read_field(static_cast<::shark::Message*>(&name));
-            case 2:
-                return in->read_field(&full_name);
-            case 3:
-                return in->read_field(&full_name_without_package);
-            case 4:
-                return in->read_field(&target);
-            case 5:
-                return in->read_field(&is_using);
-            case 6:
-                return in->read_field(&container);
-            case 7:
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
-                    ::shark::ListMessage<std::decay_t<decltype(annotations)>> container_proxy(container_type, &annotations);
-                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
-                }
-            case 8:
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.__builtin.string>");
-                    ::shark::ListMessage<std::decay_t<decltype(leading_comments)>> container_proxy(container_type, &leading_comments);
-                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
-                }
-            case 9:
-                return in->read_field(&tailing_comment);
-            default:
-                return turbo::invalid_argument_error("deserialize_field id");
-            }
-        }
-        /// @1
-        TypeName name;
-        /// @2
-        std::string full_name;
-        /// @3
-        std::string full_name_without_package;
-        /// @4
-        std::string target;
-        /// @5
-        bool is_using;
-        /// @6
-        std::string container;
-        /// @7
-        std::vector<Annotation> annotations;
-        /// @8
-        std::vector<std::string> leading_comments;
-        /// @9
-        std::string tailing_comment;
-        bool has_name() const { return _presence.test(0); }
-        void mark_name() { _presence.set(0); }
-        void unmark_name() { _presence.reset(0); }
-        bool has_full_name() const { return _presence.test(1); }
-        void mark_full_name() { _presence.set(1); }
-        void unmark_full_name() { _presence.reset(1); }
-        bool has_full_name_without_package() const { return _presence.test(2); }
-        void mark_full_name_without_package() { _presence.set(2); }
-        void unmark_full_name_without_package() { _presence.reset(2); }
-        bool has_target() const { return _presence.test(3); }
-        void mark_target() { _presence.set(3); }
-        void unmark_target() { _presence.reset(3); }
-        bool has_is_using() const { return _presence.test(4); }
-        void mark_is_using() { _presence.set(4); }
-        void unmark_is_using() { _presence.reset(4); }
-        bool has_container() const { return _presence.test(5); }
-        void mark_container() { _presence.set(5); }
-        void unmark_container() { _presence.reset(5); }
-        bool has_annotations() const { return _presence.test(6); }
-        void mark_annotations() { _presence.set(6); }
-        void unmark_annotations() { _presence.reset(6); }
-        bool has_leading_comments() const { return _presence.test(7); }
-        void mark_leading_comments() { _presence.set(7); }
-        void unmark_leading_comments() { _presence.reset(7); }
-        bool has_tailing_comment() const { return _presence.test(8); }
-        void mark_tailing_comment() { _presence.set(8); }
-        void unmark_tailing_comment() { _presence.reset(8); }
-    private:
-        std::bitset<9> _presence;
-    };
     class GenericParam : public ::shark::Message {
     public:
         static const ::shark::TypeInfo* schema();
@@ -5490,8 +4788,6 @@ namespace shark::schema{
             case 8: return &this->nested_types;
             case 9: return &this->nested_enums;
             case 10: return &this->aliases;
-            case 11: return &this->function_aliases;
-            case 12: return &this->servlet_aliases;
             case 13: return &this->annotations;
             case 14: return &this->leading_comments;
             case 15: return &this->tailing_comment;
@@ -5511,8 +4807,6 @@ namespace shark::schema{
             if (field_name == "nested_types") return value_ptr(static_cast<uint16_t>(8));
             if (field_name == "nested_enums") return value_ptr(static_cast<uint16_t>(9));
             if (field_name == "aliases") return value_ptr(static_cast<uint16_t>(10));
-            if (field_name == "function_aliases") return value_ptr(static_cast<uint16_t>(11));
-            if (field_name == "servlet_aliases") return value_ptr(static_cast<uint16_t>(12));
             if (field_name == "annotations") return value_ptr(static_cast<uint16_t>(13));
             if (field_name == "leading_comments") return value_ptr(static_cast<uint16_t>(14));
             if (field_name == "tailing_comment") return value_ptr(static_cast<uint16_t>(15));
@@ -5532,8 +4826,6 @@ namespace shark::schema{
             case 8: if (flag) mark_nested_types(); else unmark_nested_types(); return &this->nested_types;
             case 9: if (flag) mark_nested_enums(); else unmark_nested_enums(); return &this->nested_enums;
             case 10: if (flag) mark_aliases(); else unmark_aliases(); return &this->aliases;
-            case 11: if (flag) mark_function_aliases(); else unmark_function_aliases(); return &this->function_aliases;
-            case 12: if (flag) mark_servlet_aliases(); else unmark_servlet_aliases(); return &this->servlet_aliases;
             case 13: if (flag) mark_annotations(); else unmark_annotations(); return &this->annotations;
             case 14: if (flag) mark_leading_comments(); else unmark_leading_comments(); return &this->leading_comments;
             case 15: if (flag) mark_tailing_comment(); else unmark_tailing_comment(); return &this->tailing_comment;
@@ -5553,8 +4845,6 @@ namespace shark::schema{
             if (field_name == "nested_types") return mark(static_cast<uint16_t>(8), flag);
             if (field_name == "nested_enums") return mark(static_cast<uint16_t>(9), flag);
             if (field_name == "aliases") return mark(static_cast<uint16_t>(10), flag);
-            if (field_name == "function_aliases") return mark(static_cast<uint16_t>(11), flag);
-            if (field_name == "servlet_aliases") return mark(static_cast<uint16_t>(12), flag);
             if (field_name == "annotations") return mark(static_cast<uint16_t>(13), flag);
             if (field_name == "leading_comments") return mark(static_cast<uint16_t>(14), flag);
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(15), flag);
@@ -5574,8 +4864,6 @@ namespace shark::schema{
             case 8: return has_nested_types();
             case 9: return has_nested_enums();
             case 10: return has_aliases();
-            case 11: return has_function_aliases();
-            case 12: return has_servlet_aliases();
             case 13: return has_annotations();
             case 14: return has_leading_comments();
             case 15: return has_tailing_comment();
@@ -5595,8 +4883,6 @@ namespace shark::schema{
             if (field_name == "nested_types") return has_field(static_cast<uint16_t>(8));
             if (field_name == "nested_enums") return has_field(static_cast<uint16_t>(9));
             if (field_name == "aliases") return has_field(static_cast<uint16_t>(10));
-            if (field_name == "function_aliases") return has_field(static_cast<uint16_t>(11));
-            if (field_name == "servlet_aliases") return has_field(static_cast<uint16_t>(12));
             if (field_name == "annotations") return has_field(static_cast<uint16_t>(13));
             if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(14));
             if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(15));
@@ -5768,42 +5054,6 @@ namespace shark::schema{
                     return status;
                 }
             }
-            if (has_function_aliases()) {
-                status = serializer->begin_field(11);
-                if (!status.ok()) {
-                    return status;
-                }
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.FunctionAlias>");
-                    ::shark::ListMessage<std::decay_t<decltype(function_aliases)>> container_proxy(container_type, &function_aliases);
-                    status = serializer->write_field(container_proxy);
-                }
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
-            if (has_servlet_aliases()) {
-                status = serializer->begin_field(12);
-                if (!status.ok()) {
-                    return status;
-                }
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.ServletAlias>");
-                    ::shark::ListMessage<std::decay_t<decltype(servlet_aliases)>> container_proxy(container_type, &servlet_aliases);
-                    status = serializer->write_field(container_proxy);
-                }
-                if (!status.ok()) {
-                    return status;
-                }
-                status = serializer->end_field();
-                if (!status.ok()) {
-                    return status;
-                }
-            }
             if (has_annotations()) {
                 status = serializer->begin_field(13);
                 if (!status.ok()) {
@@ -5947,18 +5197,6 @@ namespace shark::schema{
                     ::shark::ListMessage<std::decay_t<decltype(aliases)>> container_proxy(container_type, &aliases);
                     return in->read_field(static_cast<::shark::Message*>(&container_proxy));
                 }
-            case 11:
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.FunctionAlias>");
-                    ::shark::ListMessage<std::decay_t<decltype(function_aliases)>> container_proxy(container_type, &function_aliases);
-                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
-                }
-            case 12:
-                {
-                    const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.ServletAlias>");
-                    ::shark::ListMessage<std::decay_t<decltype(servlet_aliases)>> container_proxy(container_type, &servlet_aliases);
-                    return in->read_field(static_cast<::shark::Message*>(&container_proxy));
-                }
             case 13:
                 {
                     const ::shark::TypeInfo* container_type = ::shark::generated_type_info("shark.__builtin.list<shark.schema.Annotation>");
@@ -6005,10 +5243,6 @@ namespace shark::schema{
         std::vector<Enum> nested_enums;
         /// @10
         std::vector<TypeAlias> aliases;
-        /// @11
-        std::vector<FunctionAlias> function_aliases;
-        /// @12
-        std::vector<ServletAlias> servlet_aliases;
         /// @13
         std::vector<Annotation> annotations;
         /// @14
@@ -6049,29 +5283,23 @@ namespace shark::schema{
         bool has_aliases() const { return _presence.test(9); }
         void mark_aliases() { _presence.set(9); }
         void unmark_aliases() { _presence.reset(9); }
-        bool has_function_aliases() const { return _presence.test(10); }
-        void mark_function_aliases() { _presence.set(10); }
-        void unmark_function_aliases() { _presence.reset(10); }
-        bool has_servlet_aliases() const { return _presence.test(11); }
-        void mark_servlet_aliases() { _presence.set(11); }
-        void unmark_servlet_aliases() { _presence.reset(11); }
-        bool has_annotations() const { return _presence.test(12); }
-        void mark_annotations() { _presence.set(12); }
-        void unmark_annotations() { _presence.reset(12); }
-        bool has_leading_comments() const { return _presence.test(13); }
-        void mark_leading_comments() { _presence.set(13); }
-        void unmark_leading_comments() { _presence.reset(13); }
-        bool has_tailing_comment() const { return _presence.test(14); }
-        void mark_tailing_comment() { _presence.set(14); }
-        void unmark_tailing_comment() { _presence.reset(14); }
-        bool has_parameters() const { return _presence.test(15); }
-        void mark_parameters() { _presence.set(15); }
-        void unmark_parameters() { _presence.reset(15); }
-        bool has_is_type() const { return _presence.test(16); }
-        void mark_is_type() { _presence.set(16); }
-        void unmark_is_type() { _presence.reset(16); }
+        bool has_annotations() const { return _presence.test(10); }
+        void mark_annotations() { _presence.set(10); }
+        void unmark_annotations() { _presence.reset(10); }
+        bool has_leading_comments() const { return _presence.test(11); }
+        void mark_leading_comments() { _presence.set(11); }
+        void unmark_leading_comments() { _presence.reset(11); }
+        bool has_tailing_comment() const { return _presence.test(12); }
+        void mark_tailing_comment() { _presence.set(12); }
+        void unmark_tailing_comment() { _presence.reset(12); }
+        bool has_parameters() const { return _presence.test(13); }
+        void mark_parameters() { _presence.set(13); }
+        void unmark_parameters() { _presence.reset(13); }
+        bool has_is_type() const { return _presence.test(14); }
+        void mark_is_type() { _presence.set(14); }
+        void unmark_is_type() { _presence.reset(14); }
     private:
-        std::bitset<17> _presence;
+        std::bitset<15> _presence;
     };
     class File : public ::shark::Message {
     public:
@@ -6996,26 +6224,12 @@ namespace shark {
     template <>
     struct IsSharkStruct<shark::schema::Function> : ::std::true_type {};
     template <>
-    struct TypeInfoTraitImpl<shark::schema::FunctionAlias> {
-        static const TypeInfo* schema();
-    };
-
-    template <>
-    struct IsSharkStruct<shark::schema::FunctionAlias> : ::std::true_type {};
-    template <>
     struct TypeInfoTraitImpl<shark::schema::Servlet> {
         static const TypeInfo* schema();
     };
 
     template <>
     struct IsSharkStruct<shark::schema::Servlet> : ::std::true_type {};
-    template <>
-    struct TypeInfoTraitImpl<shark::schema::ServletAlias> {
-        static const TypeInfo* schema();
-    };
-
-    template <>
-    struct IsSharkStruct<shark::schema::ServletAlias> : ::std::true_type {};
     template <>
     struct TypeInfoTraitImpl<shark::schema::GenericParam> {
         static const TypeInfo* schema();
@@ -7144,22 +6358,10 @@ namespace shark::schema{
     inline const ::shark::TypeInfo* Function::get_schema() const {
         return schema();
     }
-    inline const ::shark::TypeInfo* FunctionAlias::schema() {
-        return ::shark::StructTrait<shark::schema::FunctionAlias>::schema();
-    }
-    inline const ::shark::TypeInfo* FunctionAlias::get_schema() const {
-        return schema();
-    }
     inline const ::shark::TypeInfo* Servlet::schema() {
         return ::shark::StructTrait<shark::schema::Servlet>::schema();
     }
     inline const ::shark::TypeInfo* Servlet::get_schema() const {
-        return schema();
-    }
-    inline const ::shark::TypeInfo* ServletAlias::schema() {
-        return ::shark::StructTrait<shark::schema::ServletAlias>::schema();
-    }
-    inline const ::shark::TypeInfo* ServletAlias::get_schema() const {
         return schema();
     }
     inline const ::shark::TypeInfo* GenericParam::schema() {

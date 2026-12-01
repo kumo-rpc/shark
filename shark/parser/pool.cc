@@ -41,6 +41,19 @@ namespace shark::parser {
 
     RegistryPool::RegistryPool() = default;
 
+    void RegistryPool::reset_for_test() {
+        _symbols.clear();
+        _files.clear();
+        _includes_set.clear();
+        _includes.clear();
+        _files_queue.clear();
+        _builtin_files.clear();
+        _import_graph.clear();
+        _all_node.clear();
+        _all_symbols.clear();
+        schema_pool_.clear();
+    }
+
     void RegistryPool::add_file(FileParser *ptr) {
         std::string_view path = ptr->path;
         _files[path] = ptr;
@@ -122,6 +135,7 @@ namespace shark::parser {
                 auto* import_node = create_node<ImportParser>(node);
                 import_node->path = kStdImport;
                 node->imports.push_back(import_node);
+                node->imports_.push_back(import_node);
             }
         }
         for (ImportParser* import_node : node->imports) {

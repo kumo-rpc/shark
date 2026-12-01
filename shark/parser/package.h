@@ -18,6 +18,7 @@
 
 #include <shark/parser/comment.h>
 #include <shark/io/lexer.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <vector>
 #include <optional>
@@ -43,9 +44,13 @@ namespace shark::parser {
     ///
     /// package[.identify] 'shark.compiler.idl';
     ////////////////////////////////////////////////
-    class PackageParser : public Node {
+    class PackageParser : public Node, public shark::PackageBase {
     public:
-        PackageParser(const FileParser* f, RegistryPool *p) :Node(SymbolType::PACKAGE, f,p){}
+        PackageParser(const FileParser* f, RegistryPool *p)
+            : Node(SymbolType::PACKAGE, f, p)
+            , PackageBase() {
+            symbol_type_ = SymbolType::PACKAGE;
+        }
         ~PackageParser() override = default;
 
         bool parse(Lexer<ExpressionLexer> &lexer);

@@ -17,7 +17,7 @@
 #include <shark/io/memory_zero_copy_stream.h>
 #include <shark/persist/wire/wire_serializer.h>
 #include <shark/persist/wire/wire_tag.h>
-#include <shark/schema/schema.sk.h>
+#include <tests/persist/messages.sk.h>
 
 #include <cstdint>
 #include <string>
@@ -52,7 +52,7 @@ turbo::Result<uint64_t> measure_of(Message& message) {
 }
 
 TEST(WireSerializer, SmallStringUsesInlineLength) {
-    schema::Package message;
+    test::Package message;
     message.package = "hi";
     message.mark_package();
 
@@ -75,7 +75,7 @@ TEST(WireSerializer, SmallStringUsesInlineLength) {
 }
 
 TEST(WireSerializer, SmallIntInlinesWideLogicalType) {
-    schema::Field message;
+    test::Field message;
     message.id = 3;  // uint16, fits in 8 bits
     message.mark_id();
 
@@ -94,7 +94,7 @@ TEST(WireSerializer, SmallIntInlinesWideLogicalType) {
 }
 
 TEST(WireSerializer, LargeIntKeepsFixed) {
-    schema::Field message;
+    test::Field message;
     message.id = 0x1234;  // uint16 > 255; logical width 2 → V=0 fixed
     message.mark_id();
 
@@ -107,7 +107,7 @@ TEST(WireSerializer, LargeIntKeepsFixed) {
 }
 
 TEST(WireSerializer, Int64UsesWidthDowngrade) {
-    schema::ConstValue message;
+    test::ConstValue message;
     message.int_value = 257;  // fits int16, not int8
     message.mark_int_value();
 
@@ -129,7 +129,7 @@ TEST(WireSerializer, Int64UsesWidthDowngrade) {
 }
 
 TEST(WireSerializer, Int64UsesWidth4ThenFixed) {
-    schema::ConstValue message;
+    test::ConstValue message;
     message.int_value = 100000;  // needs 4 bytes, not 2
     message.mark_int_value();
 
@@ -142,7 +142,7 @@ TEST(WireSerializer, Int64UsesWidth4ThenFixed) {
 }
 
 TEST(WireSerializer, BoolAndSmallUint16Together) {
-    schema::Field message;
+    test::Field message;
     message.generic = true;
     message.mark_generic();
     message.id = 0x1234;
@@ -159,7 +159,7 @@ TEST(WireSerializer, BoolAndSmallUint16Together) {
 }
 
 TEST(WireSerializer, MeasureMatchesListOfStrings) {
-    schema::Package message;
+    test::Package message;
     message.leading_comments = {"a", "bc"};
     message.mark_leading_comments();
 
@@ -177,7 +177,7 @@ TEST(WireSerializer, MeasureMatchesListOfStrings) {
 }
 
 TEST(WireSerializer, MeasureMatchesNestedMessage) {
-    schema::ConstStructField message;
+    test::ConstStructField message;
     message.field = "n";
     message.mark_field();
     message.value.string_value = "x";
@@ -193,7 +193,7 @@ TEST(WireSerializer, MeasureMatchesNestedMessage) {
 }
 
 TEST(WireSerializer, EmptyMessageIsZero) {
-    schema::Package message;
+    test::Package message;
     const turbo::Result<uint64_t> measured = measure_of(message);
     ASSERT_TRUE(measured.ok()) << measured.status();
     EXPECT_EQ(*measured, 0u);
@@ -201,7 +201,7 @@ TEST(WireSerializer, EmptyMessageIsZero) {
 }
 
 TEST(WireSerializer, EmptyStringInlineLenZero) {
-    schema::Package message;
+    test::Package message;
     message.package = "";
     message.mark_package();
     const std::string bytes = serialize_to_string(message);

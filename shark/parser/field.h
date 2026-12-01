@@ -22,6 +22,7 @@
 #include <shark/io/lexer.h>
 #include <shark/parser/symbol.h>
 #include <shark/parser/type_name.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <vector>
 #include <optional>
@@ -33,10 +34,15 @@ namespace shark::parser {
     // optional: the field may be absent.
     // constexpr: a public compile-time constant. It is not serialized.
     // These three qualifiers do not combine. `static` is not a field qualifier.
-    class FieldParser : public SymbolNode {
+    // P4: also FieldBase — scalar/type_ref live on the base; SymbolNode kept for Registry.
+    class FieldParser : public SymbolNode, public shark::FieldBase {
     public:
         friend class RegistryPool;
-        FieldParser(const FileParser* f, RegistryPool * pool) :SymbolNode(SymbolType::FIELD, f, pool) {}
+        FieldParser(const FileParser* f, RegistryPool * pool)
+            : SymbolNode(SymbolType::FIELD, f, pool)
+            , FieldBase() {
+            symbol_type_ = SymbolType::FIELD;
+        }
         ~FieldParser() override = default;
 
         enum class End {
@@ -47,21 +53,15 @@ namespace shark::parser {
         // STATEMENT consumes `;`. PARAMETER stops at `,` or `)` and leaves that token.
         bool parse(Lexer<ExpressionLexer> &lexer, End end = End::STATEMENT);
 
+        // Parser-owned until CommentParser/AnnotationParser inherit *Base.
         std::vector<CommentParser*>      leading_comment;
         CommentParser                   *tailing_comment{nullptr};
         std::vector<AnnotationParser*>   annotations;
-        FieldLabel                     label{FieldLabel::REQUIRED};
-        TypeName                       type_ref;
-        bool                           generic{false};
+        /// Bound SymbolNode; FieldBase::type_ filled at export/bind.
         SymbolNode*                      type{nullptr};
-        /// Set by the caller before parse. It is already fixed while parsing.
-        /// nullptr means the field is declared at file scope, not inside a struct.
+        /// Set by the caller before parse. nullptr = file-scope field.
         const StructParser*              container{nullptr};
-        uint16_t                       id{0};
-        ConstValueParser*                    default_value{nullptr};
-        /// True when a constexpr struct, union, or container is kept but is not a
-        /// compile-time constant. Codegen should emit static const.
-        bool                           static_const{false};
+        ConstValueParser*                default_value{nullptr};
 
     private:
         bool skip_gap(Lexer<ExpressionLexer>& lexer);

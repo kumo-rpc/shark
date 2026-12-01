@@ -17,6 +17,7 @@
 
 #include <shark/parser/node.h>
 #include <shark/parser/fwd.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 
 namespace shark::parser {
@@ -25,6 +26,12 @@ namespace shark::parser {
     public:
 
         bool emit_to_pool();
+        /// Copy SymbolNode names / location onto the parallel *Base (P5).
+        void sync_base_identity();
+        /// *Base view when this parser also inherits a schema *Base; else nullptr.
+        shark::SymbolBase* as_schema_symbol();
+        /// TypeInfo view for bind targets (struct/enum/primitive/alias/function/servlet).
+        shark::TypeInfo* as_type_info();
 
         mutable std::string      full_name;
         mutable std::string      full_name_without_package;

@@ -58,20 +58,22 @@ namespace shark::parser {
         void add_parameter_field(RegistryPool& pool, StructParser* owner, std::string_view parameter) {
             auto* field = pool.create_symbol<FieldParser>(nullptr);
             field->container = owner;
-            field->type_ref.name = parameter;
-            field->type_ref.is_parameter = true;
+            field->container_ = owner;
+            field->type_ref_.name_ = parameter;
+            field->type_ref_.is_parameter_ = true;
             field->name = parameter;
             field->full_name_without_package = owner->full_name_without_package + "." + std::string(parameter);
             field->full_name = field->full_name_without_package;
             field->bind = true;
             field->emit_to_pool();
             owner->fields.push_back(field);
+            owner->fields_.push_back(field);
 
             TypeName argument;
-            argument.name = parameter;
-            argument.is_parameter = true;
-            owner->declared_name.arguments.push_back(std::move(argument));
-            owner->generic = true;
+            argument.name_ = parameter;
+            argument.is_parameter_ = true;
+            owner->declared_name.arguments_.push_back(std::move(argument));
+            owner->generic_ = true;
         }
 
         StructParser* add_container(RegistryPool& pool, std::string_view name, PhysicalType type) {
@@ -80,9 +82,9 @@ namespace shark::parser {
             }
             auto* node = pool.create_symbol<StructParser>(nullptr);
             node->builtin = true;
-            node->generic = true;
-            node->phy_type = type;
-            node->declared_name.name = name;
+            node->generic_ = true;
+            node->phy_type_ = type;
+            node->declared_name.name_ = name;
             export_symbol(node, name);
             return node;
         }
@@ -118,7 +120,7 @@ namespace shark::parser {
             }
             auto* node = pool.create_symbol<StructParser>(nullptr);
             node->builtin = true;
-            node->phy_type = spec.type;
+            node->phy_type_ = spec.type;
             export_symbol(node, spec.name);
         }
 

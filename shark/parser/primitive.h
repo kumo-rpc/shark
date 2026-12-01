@@ -19,23 +19,23 @@
 #include <shark/parser/comment.h>
 #include <shark/io/lexer.h>
 #include <shark/parser/symbol.h>
-#include <shark/schema/schema_defines.h>
+#include <shark/schema/schema_pool.h>
 
 #include <vector>
 
 namespace shark::parser {
 
     ////////////////////////////////////////////////
-    /// Primitive type declarations.
-    ///
-    /// annotation.builtin phy_type = "INT32";
-    /// type int32;
-    ///
+    /// Primitive type declarations. P4: also PrimitiveBase (TypeInfo::phy_type_).
     ////////////////////////////////////////////////
-    class PrimitiveParser : public SymbolNode {
+    class PrimitiveParser : public SymbolNode, public shark::PrimitiveBase {
     public:
         friend class RegistryPool;
-        PrimitiveParser(const FileParser* f, RegistryPool* pool) : SymbolNode(SymbolType::PRIMITIVE, f, pool) {}
+        PrimitiveParser(const FileParser* f, RegistryPool* pool)
+            : SymbolNode(SymbolType::PRIMITIVE, f, pool)
+            , PrimitiveBase() {
+            symbol_type_ = SymbolType::PRIMITIVE;
+        }
         ~PrimitiveParser() override = default;
 
         bool parse(Lexer<ExpressionLexer>& lexer);
@@ -43,7 +43,6 @@ namespace shark::parser {
         std::vector<CommentParser*>    leading_comment;
         CommentParser*                 tailing_comment{nullptr};
         std::vector<AnnotationParser*> annotations;
-        PhysicalType                   phy_type{PhysicalType::VOID};
         const StructParser*            container{nullptr};
 
     private:

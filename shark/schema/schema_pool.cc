@@ -44,10 +44,6 @@ namespace shark {
                     return static_cast<ServletBase*>(symbol)->full_name_;
                 case SymbolType::TYPE_ALIAS:
                     return static_cast<TypeAlias*>(symbol)->full_name_;
-                case SymbolType::FUNCTION_ALIAS:
-                    return static_cast<FunctionAlias*>(symbol)->full_name_;
-                case SymbolType::SERVLET_ALIAS:
-                    return static_cast<ServletAlias*>(symbol)->full_name_;
                 default:
                     return {};
             }
@@ -56,6 +52,14 @@ namespace shark {
     }  // namespace
 
     SchemaPoolBase::SchemaPoolBase() {
+        register_constrain(this);
+    }
+
+    void SchemaPoolBase::clear() {
+        symbols_.clear();
+        files_.clear();
+        nodes_.clear();
+        constrains_.clear();
         register_constrain(this);
     }
 
@@ -68,7 +72,11 @@ namespace shark {
             return false;
         }
         auto inserted = symbols_.insert(std::make_pair(std::string(name), symbol));
-        return inserted.second;
+        if (inserted.second) {
+            return true;
+        }
+        // Same pointer already registered (emit + publish) is OK.
+        return inserted.first->second == symbol;
     }
 
     bool SchemaPoolBase::add_symbol_name(std::string_view name, SymbolBase* symbol) {
@@ -76,7 +84,10 @@ namespace shark {
             return false;
         }
         auto inserted = symbols_.insert(std::make_pair(std::string(name), symbol));
-        return inserted.second;
+        if (inserted.second) {
+            return true;
+        }
+        return inserted.first->second == symbol;
     }
 
     SymbolBase* SchemaPoolBase::get_symbol(std::string_view full_name) {
@@ -100,7 +111,10 @@ namespace shark {
             return false;
         }
         auto inserted = files_.insert(std::make_pair(file->path_, file));
-        return inserted.second;
+        if (inserted.second) {
+            return true;
+        }
+        return inserted.first->second == file;
     }
 
     FileBase* SchemaPoolBase::get_file(std::string_view path) {

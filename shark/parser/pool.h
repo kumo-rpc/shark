@@ -147,6 +147,8 @@ namespace shark::parser {
         }
 
 
+        /// Compile-time symbol authority is schema_pool_ (K3). `_symbols` remains a
+        /// transitional SymbolNode* index until Parser subclasses inherit *Base (P4).
         SchemaPoolBase& schema_pool() {
             return schema_pool_;
         }
@@ -176,6 +178,9 @@ namespace shark::parser {
             }
             return build_file_recursive(file);
         }
+
+        /// Test harness: wipe indexes/arenas so cases can share the process singleton.
+        void reset_for_test();
 
     private:
         RegistryPool();

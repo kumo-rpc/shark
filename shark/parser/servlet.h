@@ -21,6 +21,7 @@
 #include <shark/parser/annotation.h>
 #include <shark/io/lexer.h>
 #include <shark/parser/type_name.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -30,27 +31,16 @@
 namespace shark::parser {
 
     ////////////////////////////////////////////////
-    /// Servlet declarations.
-    ///
-    /// A servlet is a business unit. It groups functions that process data.
-    /// It does not describe a transport protocol.
-    /// Leading comments and annotations are set by the caller.
-    /// Bases after `:` are dotted names and are not bound here.
-    /// A trailing comma in the base list is allowed.
-    ///
-    /// servlet MyStraits<T> {
-    ///     function int64 get(required string key @ 1);
-    /// }
-    ///
-    /// servlet Query : shark.Read, shark.Write<int32>, {
-    ///     function void ping();
-    /// }
-    ///
+    /// Servlet declarations. P4: also ServletBase.
     ////////////////////////////////////////////////
-    class ServletParser : public SymbolNode {
+    class ServletParser : public SymbolNode, public shark::ServletBase {
     public:
         friend class RegistryPool;
-        ServletParser(const FileParser* f, RegistryPool * pool) :SymbolNode(SymbolType::SERVLET, f, pool) {}
+        ServletParser(const FileParser* f, RegistryPool * pool)
+            : SymbolNode(SymbolType::SERVLET, f, pool)
+            , ServletBase() {
+            symbol_type_ = SymbolType::SERVLET;
+        }
         ~ServletParser() override = default;
 
         bool parse(Lexer<ExpressionLexer> &lexer);
@@ -66,9 +56,8 @@ namespace shark::parser {
         std::vector<CommentParser*>    leading_comment;
         CommentParser                  *tailing_comment{nullptr};
         std::vector<AnnotationParser*>  annotations;
-        /// Declaration name, including generic arguments. `name` stays the bare symbol name.
+        /// Declaration name, including generic arguments. SymbolNode::name stays bare.
         TypeName                        declared_name;
-        std::vector<TypeName>           base_names;
         std::vector<const ServletParser*> bases;
         std::vector<FunctionParser*>    method;
         const StructParser*            container{nullptr};

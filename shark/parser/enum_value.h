@@ -21,6 +21,7 @@
 #include <shark/io/lexer.h>
 #include <shark/parser/annotation.h>
 #include <shark/parser/fwd.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -31,21 +32,9 @@ namespace shark::parser {
 
     ////////////////////////////////////////////////
     /// enum value declarations.
-    /// enum abc {
-    ///     annotation key1 = "value1";
-    ///     annotation key2 = "value2";
-    ///     annotation.go key2 = "value2";
-    ///     /// leading comment
-    ///     ENUM_VALUE0 = 0;
-    ///     /// leading comment
-    ///     annotation key1 = "value1";
-    ///     annotation key2 = "value2";
-    ///     annotation.go key2 = "value2";
-    ///     ENUM_VALUE1 = 5;  ///! tailing comment
-    ///     ENUM_VALUE2 = SOME_CONSTEXPR;
-    /// }[;]
+    /// P4: also EnumValueBase — value lives on the base; SymbolNode kept for Registry.
     ////////////////////////////////////////////////
-    class EnumValueParser : public SymbolNode {
+    class EnumValueParser : public SymbolNode, public shark::EnumValueBase {
     public:
         ~EnumValueParser() override = default;
 
@@ -53,10 +42,9 @@ namespace shark::parser {
 
         std::vector<CommentParser*>      leading_comment;
         CommentParser                   *tailing_comment{nullptr};
-        int64_t                       value{0};
-        /// Empty when `value` is an integer literal. Otherwise a constexpr name
-        /// viewed from the source buffer. `bind_enum` resolves it into `value`
-        /// and stores the field in `constexpr_field`.
+        /// Empty when value_ is an integer literal. Otherwise a constexpr name
+        /// viewed from the source buffer. `bind_enum` resolves it into value_
+        /// and stores the field in constexpr_field.
         std::string_view              constexpr_ref;
         FieldParser                  *constexpr_field{nullptr};
         std::vector<AnnotationParser*>  annotations;
@@ -64,7 +52,11 @@ namespace shark::parser {
 
     private:
         friend class RegistryPool;
-        EnumValueParser(const FileParser* f, RegistryPool *pool) :SymbolNode(SymbolType::ENUM_VALUE, f, pool) {}
+        EnumValueParser(const FileParser* f, RegistryPool *pool)
+            : SymbolNode(SymbolType::ENUM_VALUE, f, pool)
+            , EnumValueBase() {
+            symbol_type_ = SymbolType::ENUM_VALUE;
+        }
         bool parse_leading(Lexer<ExpressionLexer> &lexer);
 
         bool parse_value(Lexer<ExpressionLexer> &lexer);

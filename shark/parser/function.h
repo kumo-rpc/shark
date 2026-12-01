@@ -21,6 +21,7 @@
 #include <shark/parser/annotation.h>
 #include <shark/io/lexer.h>
 #include <shark/parser/type_name.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -32,25 +33,18 @@ namespace shark::parser {
     class ServletParser;
 
     ////////////////////////////////////////////////
-    /// Function declarations.
-    ///
-    /// Leading comments and annotations are set by the caller.
-    /// The return type and parameter types are dotted names.
-    /// They are not bound here.
-    /// Parameters use the same form as struct fields.
-    /// A trailing comma inside the parameter list is allowed.
-    ///
-    /// /// Add two numbers.
-    /// annotation key = "add";
-    /// function<K[is_integer]> K add(K a, K b);
-    /// function int64 add(required int64 a @ 1);
-    /// function void ping();
-    ///
+    /// Function declarations. P4: also FunctionBase.
+    /// return_type_ on base; parse-time type params stay as TypeName list
+    /// (base parameters_ is GenericParam, filled at export/bind).
     ////////////////////////////////////////////////
-    class FunctionParser : public SymbolNode {
+    class FunctionParser : public SymbolNode, public shark::FunctionBase {
     public:
         friend class RegistryPool;
-        FunctionParser(const FileParser* f, RegistryPool * pool) :SymbolNode(SymbolType::FUNCTION, f, pool) {}
+        FunctionParser(const FileParser* f, RegistryPool * pool)
+            : SymbolNode(SymbolType::FUNCTION, f, pool)
+            , FunctionBase() {
+            symbol_type_ = SymbolType::FUNCTION;
+        }
         ~FunctionParser() override = default;
 
         bool parse(Lexer<ExpressionLexer> &lexer);
@@ -60,7 +54,6 @@ namespace shark::parser {
         std::vector<AnnotationParser*>     annotations;
         /// Type parameters or specialization arguments written after `function`.
         std::vector<TypeName>              parameters;
-        TypeName                           return_type;
         std::vector<FieldParser*>          params;
         std::vector<const StructParser*>   args;
         SymbolNode*                        ret_type{nullptr};

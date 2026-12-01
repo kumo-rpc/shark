@@ -20,6 +20,7 @@
 #include <shark/parser/enum_value.h>
 #include <shark/parser/annotation.h>
 #include <shark/io/lexer.h>
+#include <shark/schema/schema_pool.h>
 #include <string>
 #include <vector>
 #include <optional>
@@ -28,76 +29,20 @@
 namespace shark::parser {
 
     ////////////////////////////////////////////////
-    /// Enum declarations.
-    ///
-    /// enum Color {
-    ///     RED = 0;
-    ///     GREEN = 1;
-    ///     BLUE = 2;
-    /// }
-    ///
-    /// Enum declarations can use the `class` keyword.
-    /// The default underlying type is `int32`.
-    ///
-    /// enum class Color {
-    ///     RED = 0;
-    ///     GREEN = 1;
-    /// }
-    ///
-    /// An explicit underlying integer type can be specified
-    /// for enum class declarations.
-    ///
-    /// enum class Color : uint16 {
-    ///     RED = 0;
-    ///     GREEN = 1;
-    /// }
-    ///
-    /// Supported underlying types:
-    ///     int8
-    ///     uint8
-    ///     int16
-    ///     uint16
-    ///     int32
-    ///     uint32
-    ///
-    /// Enum declarations support leading comments and annotations.
-    /// Comments and annotations can appear before the enum declaration.
-    ///
-    /// /// Enum comment.
-    /// annotation key = "value";
-    /// enum class Color {
-    ///     RED = 0;
-    /// }
-    ///
-    /// Enum values also support leading comments, annotations,
-    /// and trailing comments.
-    ///
-    /// enum Color {
-    ///     /// Value comment.
-    ///     annotation key = "value";
-    ///     RED = 0;
-    ///
-    ///     GREEN = 1;  ///! Value trailing comment.
-    /// }
-    ///
-    /// The closing brace can optionally be followed by a semicolon.
-    ///
+    /// Enum declarations. P4: also EnumBase.
     ////////////////////////////////////////////////
-    class EnumParser : public SymbolNode {
+    class EnumParser : public SymbolNode, public shark::EnumBase {
     public:
         friend class RegistryPool;
-        EnumParser(const FileParser* f, RegistryPool * pool) :SymbolNode(SymbolType::ENUM, f, pool) {}
+        EnumParser(const FileParser* f, RegistryPool * pool)
+            : SymbolNode(SymbolType::ENUM, f, pool)
+            , EnumBase() {
+            symbol_type_ = SymbolType::ENUM;
+        }
         ~EnumParser() override = default;
 
-        enum class UnderlyingType {
-            NONE,
-            INT8,
-            UINT8,
-            INT16,
-            UINT16,
-            INT32,
-            UINT32
-        };
+        using UnderlyingType = shark::EnumBase::UnderlyingType;
+
         bool parse(Lexer<ExpressionLexer> &lexer);
         bool bind_enum();
 
@@ -105,8 +50,6 @@ namespace shark::parser {
         CommentParser                 *tailing_comment{nullptr};
         std::vector<AnnotationParser*> annotations;
         std::vector<EnumValueParser*>  values;
-        bool                         is_class{false};
-        UnderlyingType               underlying{UnderlyingType::NONE};
         const StructParser*            container{nullptr};
     private:
         bool parse_underlying(Lexer<ExpressionLexer> &lexer);

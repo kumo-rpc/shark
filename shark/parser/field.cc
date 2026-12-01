@@ -39,10 +39,10 @@ namespace shark::parser {
     }
 
     bool FieldParser::parse_type_name(Lexer<ExpressionLexer>& lexer) {
-        if (!parse_type_ref(*this, lexer, type_ref)) {
+        if (!parse_type_ref(*this, lexer, type_ref_)) {
             return false;
         }
-        generic = !type_ref.arguments.empty();
+        generic_ = !type_ref_.arguments_.empty();
         return true;
     }
 
@@ -54,17 +54,17 @@ namespace shark::parser {
         }
 
         if (t.type != TokenType::BareWord) {
-            report_error(ErrorType::SYNTAX, "expected a field label, but got `%s`", t.view());
+            report_error(ErrorType::SYNTAX, "expected a field label_, but got `%s`", t.view());
             return false;
         }
         if (t == kRequiredKey) {
-            label = FieldLabel::REQUIRED;
+            label_ = FieldLabel::REQUIRED;
         } else if (t == kOptionalKey) {
-            label = FieldLabel::OPTIONAL;
+            label_ = FieldLabel::OPTIONAL;
         } else if (t == kConstExprKey) {
-            label = FieldLabel::CONSTEXPR;
+            label_ = FieldLabel::CONSTEXPR;
         } else {
-            report_error(ErrorType::SYNTAX, "expected a field label, but got `%s`", t.view());
+            report_error(ErrorType::SYNTAX, "expected a field label_, but got `%s`", t.view());
             return false;
         }
         start_location = {t.line, t.column};
@@ -119,7 +119,7 @@ namespace shark::parser {
                 report_error(ErrorType::SYNTAX, "field number `%s` must be in 1..%llu", t.view(), kMax);
                 return false;
             }
-            id = static_cast<uint16_t>(parsed);
+            id_ = static_cast<uint16_t>(parsed);
         }
         lexer.consume();
 
@@ -137,7 +137,7 @@ namespace shark::parser {
                 return false;
             }
             t = lexer.look_at();
-        } else if (label == FieldLabel::CONSTEXPR) {
+        } else if (label_ == FieldLabel::CONSTEXPR) {
             report_error(ErrorType::SYNTAX, "constexpr field `%s` requires a value", name);
             return false;
         }
@@ -148,7 +148,7 @@ namespace shark::parser {
             }
             t = lexer.look_at();
             if (t.type == TokenType::Comma || t.type == TokenType::ClosingRoundBracket) {
-                report_debug(ErrorType::NONE, "field `%s` generic `%d` type `%s`", name, static_cast<int>(generic), format_type_ref(type_ref).c_str());
+                report_debug(ErrorType::NONE, "field `%s` generic_ `%d` type `%s`", name, static_cast<int>(generic_), format_type_ref(type_ref_).c_str());
                 return true;
             }
             report_error(ErrorType::SYNTAX, "expected `,` or `)`, but got `%s`", t.view());
@@ -165,7 +165,7 @@ namespace shark::parser {
         if (!tailing_comment->parse_tailing(lexer)) {
             return false;
         }
-        report_debug(ErrorType::NONE, "field `%s` generic `%d` type `%s`", name, static_cast<int>(generic), format_type_ref(type_ref).c_str());
+        report_debug(ErrorType::NONE, "field `%s` generic_ `%d` type `%s`", name, static_cast<int>(generic_), format_type_ref(type_ref_).c_str());
         return true;
     }
 

@@ -68,15 +68,16 @@ namespace shark::parser {
             return true;
         }
         const bool type_target = is_type_symbol(concrete);
-        if (!is_using && !type_target) {
+        if (!is_using_ && !type_target) {
             report_error(ErrorType::SEMANTIC, "typedef `%s` target `%s` is not a type", name, target_name);
             return false;
         }
-        if (concrete == nullptr || (is_using && !type_target && concrete->node_type != SymbolType::FUNCTION && concrete->node_type != SymbolType::SERVLET)) {
+        if (concrete == nullptr || (is_using_ && !type_target && concrete->node_type != SymbolType::FUNCTION && concrete->node_type != SymbolType::SERVLET)) {
             report_error(ErrorType::SEMANTIC, "alias `%s` target `%s` was not found", name, target_name);
             return false;
         }
         target = symbol;
+        target_ = symbol->as_type_info();
         bind = true;
         if (!emit_to_pool()) {
             return false;
@@ -148,16 +149,16 @@ namespace shark::parser {
 
         tailing_comment = pool->create_node<CommentParser>(file);
         if (!tailing_comment->parse_tailing(lexer)) {
-            report_debug(ErrorType::NONE, "%s `%s` = `%s`", is_using ? "using" : "typedef", name, target_name);
+            report_debug(ErrorType::NONE, "%s `%s` = `%s`", is_using_ ? "using" : "typedef", name, target_name);
             return false;
         }
-        report_debug(ErrorType::NONE, "%s `%s` = `%s`", is_using ? "using" : "typedef", name, target_name);
+        report_debug(ErrorType::NONE, "%s `%s` = `%s`", is_using_ ? "using" : "typedef", name, target_name);
         return true;
     }
 
     bool AliasParser::parse_using(Lexer<ExpressionLexer>& lexer) {
         auto t = lexer.look_at();
-        is_using = true;
+        is_using_ = true;
         start_location = {t.line, t.column};
         lexer.consume();
 
@@ -190,7 +191,7 @@ namespace shark::parser {
 
     bool AliasParser::parse_typedef(Lexer<ExpressionLexer>& lexer) {
         auto t = lexer.look_at();
-        is_using = false;
+        is_using_ = false;
         start_location = {t.line, t.column};
         lexer.consume();
 

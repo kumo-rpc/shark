@@ -26,4 +26,28 @@ namespace testing {
     inline std::string lexer_markdown_dir() {
         return testing_root() + "/parser/md/lexer";
     }
+
+    inline std::string parse_markdown_dir() {
+        return testing_root() + "/parser/md/parse";
+    }
+
+    inline std::string bind_markdown_dir() {
+        return testing_root() + "/parser/md/bind";
+    }
+
+    inline std::string text_markdown_dir() {
+        return testing_root() + "/persist/md/text";
+    }
+
+    inline std::string json_markdown_dir() {
+        return testing_root() + "/persist/md/json";
+    }
+
+    inline std::string toml_markdown_dir() {
+        return testing_root() + "/persist/md/toml";
+    }
+
+    inline std::string project_source_dir() {
+        return "@PROJECT_SOURCE_DIR@";
+    }
 }  // namespace testing

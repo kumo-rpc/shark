@@ -40,6 +40,11 @@ namespace shark::parser {
             return _queue;
         }
 
+        void clear() {
+            _nodes.clear();
+            _queue.clear();
+        }
+
     private:
         struct Entry {
             FileParser* file{nullptr};

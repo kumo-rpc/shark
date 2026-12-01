@@ -550,45 +550,6 @@ namespace shark {
         }
     }
 
-    void SchemaFunctionAlias::export_to(::shark::schema::FunctionAlias* out) const {
-        if (out == nullptr) {
-            return;
-        }
-        out->name = name_;
-        out->mark_name();
-        out->full_name = full_name_;
-        out->mark_full_name();
-        out->full_name_without_package = full_name_without_package_;
-        out->mark_full_name_without_package();
-        if (const SchemaFunction* node = target()) {
-            out->target = node->full_name();
-        }
-        out->mark_target();
-        out->is_using = is_using_;
-        out->mark_is_using();
-        if (!parameters_.empty()) {
-            out->parameters.resize(parameters_.size());
-            for (size_t i = 0; i < parameters_.size(); ++i) {
-                export_generic_param(parameters_[i], &out->parameters[i]);
-            }
-            out->mark_parameters();
-        }
-        SchemaTypeName::from(&return_type_)->export_to(&out->return_type);
-        out->mark_return_type();
-        if (const SchemaStruct* node = SchemaStruct::from(container_)) {
-            out->container = node->full_name();
-            out->mark_container();
-        }
-        export_ptrs<SchemaAnnotation>(&out->annotations, annotations_);
-        out->mark_annotations();
-        export_comment_list(&out->leading_comments, leading_comment_);
-        out->mark_leading_comments();
-        if (tailing_comment_ != nullptr) {
-            out->tailing_comment = comment_text(tailing_comment_);
-            out->mark_tailing_comment();
-        }
-    }
-
     void SchemaServlet::export_to(::shark::schema::Servlet* out) const {
         if (out == nullptr) {
             return;
@@ -631,36 +592,6 @@ namespace shark {
         }
     }
 
-    void SchemaServletAlias::export_to(::shark::schema::ServletAlias* out) const {
-        if (out == nullptr) {
-            return;
-        }
-        SchemaTypeName::from(&name_)->export_to(&out->name);
-        out->mark_name();
-        out->full_name = full_name_;
-        out->mark_full_name();
-        out->full_name_without_package = full_name_without_package_;
-        out->mark_full_name_without_package();
-        if (const SchemaServlet* node = target()) {
-            out->target = node->full_name();
-        }
-        out->mark_target();
-        out->is_using = is_using_;
-        out->mark_is_using();
-        if (const SchemaStruct* node = SchemaStruct::from(container_)) {
-            out->container = node->full_name();
-            out->mark_container();
-        }
-        export_ptrs<SchemaAnnotation>(&out->annotations, annotations_);
-        out->mark_annotations();
-        export_comment_list(&out->leading_comments, leading_comment_);
-        out->mark_leading_comments();
-        if (tailing_comment_ != nullptr) {
-            out->tailing_comment = comment_text(tailing_comment_);
-            out->mark_tailing_comment();
-        }
-    }
-
     void SchemaStruct::export_to(::shark::schema::Struct* out) const {
         if (out == nullptr) {
             return;
@@ -685,10 +616,6 @@ namespace shark {
         out->mark_nested_enums();
         export_ptrs<SchemaTypeAlias>(&out->aliases, aliases_);
         out->mark_aliases();
-        export_ptrs<SchemaFunctionAlias>(&out->function_aliases, function_aliases_);
-        out->mark_function_aliases();
-        export_ptrs<SchemaServletAlias>(&out->servlet_aliases, servlet_aliases_);
-        out->mark_servlet_aliases();
         export_ptrs<SchemaAnnotation>(&out->annotations, annotations_);
         out->mark_annotations();
         export_comment_list(&out->leading_comments, leading_comment_);

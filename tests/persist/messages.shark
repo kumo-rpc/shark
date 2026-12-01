@@ -1,0 +1,89 @@
+// Copyright (C) 2026 Kumo inc. and its affiliates. All Rights Reserved.
+//
+// Test IDL for persist/wire unit tests (generated via shark_schema_generate).
+//
+
+edition = "sk2026";
+package "shark.test";
+
+enum class ConstKind : uint8 {
+    NONE = 0;
+    BOOL = 1;
+    INT64 = 2;
+    FLOAT64 = 3;
+    STRING = 4;
+    IDENT = 5;
+    LIST = 6;
+    MAP = 7;
+    STRUCT = 8;
+}
+
+struct TypeName {
+    optional string name @ 1;
+    optional bool is_parameter @ 2;
+    optional list<TypeName> arguments @ 3;
+}
+
+struct ConstIdent {
+    optional string name @ 1;
+    optional string enum_type @ 2;
+    optional string enumerator @ 3;
+}
+
+struct ConstValue {
+    optional ConstKind kind @ 1;
+    optional bool bool_value @ 2;
+    optional int64 int_value @ 3;
+    optional float64 float_value @ 4;
+    optional string string_value @ 5;
+    optional ConstIdent ident @ 6;
+    optional list<ConstValue> elements @ 7;
+    optional list<ConstMapEntry> entries @ 8;
+    optional list<ConstStructField> fields @ 9;
+}
+
+struct ConstMapEntry {
+    optional ConstValue key @ 1;
+    optional ConstValue value @ 2;
+}
+
+struct ConstStructField {
+    optional string field @ 1;
+    optional ConstValue value @ 2;
+}
+
+struct Package {
+    optional string classify @ 1;
+    optional string package @ 2;
+    optional list<string> leading_comments @ 3;
+}
+
+struct Import {
+    optional string classify @ 1;
+    optional string path @ 2;
+}
+
+struct EnumValue {
+    optional string name @ 1;
+    optional string full_name @ 2;
+    optional string full_name_without_package @ 3;
+    optional int64 value @ 4;
+}
+
+struct Enum {
+    optional string name @ 1;
+    optional list<EnumValue> values @ 7;
+}
+
+struct Field {
+    optional string name @ 1;
+    optional string full_name @ 2;
+    optional uint16 id @ 5;
+    optional bool generic @ 6;
+    optional TypeName type_ref @ 8;
+}
+
+struct Tagged {
+    optional map<string, string> labels @ 1;
+    optional map<string, int64> scores @ 2;
+}

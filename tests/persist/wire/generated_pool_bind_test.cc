@@ -13,7 +13,7 @@
 // limitations under the License.
 //
 
-#include <shark/schema/schema.sk.h>
+#include <tests/persist/messages.sk.h>
 #include <shark/schema/schema_pool_api.h>
 #include <shark/type_info_trait.h>
 
@@ -36,7 +36,7 @@ TEST(GeneratedPoolBind, BuiltinAndListFieldTypesAreBound) {
     ASSERT_NE(TypeInfoTrait<std::string>::schema(), nullptr);
     ASSERT_NE(generated_type_info("shark.__builtin.string"), nullptr);
 
-    const TypeInfo* info = schema::Package::schema();
+    const TypeInfo* info = test::Package::schema();
     ASSERT_NE(info, nullptr);
     const SchemaStruct* structured = SchemaType::from(info)->as_struct();
     ASSERT_NE(structured, nullptr);
@@ -53,7 +53,7 @@ TEST(GeneratedPoolBind, BuiltinAndListFieldTypesAreBound) {
 }
 
 TEST(GeneratedPoolBind, BoolAndUint16FieldsAreBound) {
-    const TypeInfo* info = schema::Field::schema();
+    const TypeInfo* info = test::Field::schema();
     ASSERT_NE(info, nullptr);
     const SchemaStruct* structured = SchemaType::from(info)->as_struct();
     ASSERT_NE(structured, nullptr);

@@ -44,52 +44,52 @@ namespace shark::parser {
         void append_constraint(std::string& out, const TypeConstraint& constraint);
 
         void append_type_name(std::string& out, const TypeName& type) {
-            out.append(type.name.data(), type.name.size());
-            if (!type.arguments.empty()) {
+            out.append(type.name_);
+            if (!type.arguments_.empty()) {
                 out.push_back('<');
-                for (std::size_t i = 0; i < type.arguments.size(); ++i) {
+                for (std::size_t i = 0; i < type.arguments_.size(); ++i) {
                     if (i != 0) {
                         out.append(", ");
                     }
-                    append_type_name(out, type.arguments[i]);
+                    append_type_name(out, type.arguments_[i]);
                 }
                 out.push_back('>');
             }
-            if (type.constraint.has_value()) {
+            if (type.constraint_.has_value()) {
                 out.push_back('[');
-                append_constraint(out, *type.constraint);
+                append_constraint(out, *type.constraint_);
                 out.push_back(']');
             }
         }
 
         void append_constraint(std::string& out, const TypeConstraint& constraint) {
-            switch (constraint.op) {
+            switch (constraint.op_) {
             case TypeConstraint::Op::CALL:
-                out.append(constraint.function.name.data(), constraint.function.name.size());
-                if (!constraint.function.arguments.empty()) {
+                out.append(constraint.function_.name_);
+                if (!constraint.function_.arguments_.empty()) {
                     out.push_back('<');
-                    for (std::size_t i = 0; i < constraint.function.arguments.size(); ++i) {
+                    for (std::size_t i = 0; i < constraint.function_.arguments_.size(); ++i) {
                         if (i != 0) {
                             out.append(", ");
                         }
-                        append_type_name(out, constraint.function.arguments[i]);
+                        append_type_name(out, constraint.function_.arguments_[i]);
                     }
                     out.push_back('>');
                 }
                 break;
             case TypeConstraint::Op::NOT:
                 out.append("not ");
-                append_constraint(out, constraint.operands[0]);
+                append_constraint(out, constraint.operands_[0]);
                 break;
             case TypeConstraint::Op::AND:
-                append_constraint(out, constraint.operands[0]);
+                append_constraint(out, constraint.operands_[0]);
                 out.append(" and ");
-                append_constraint(out, constraint.operands[1]);
+                append_constraint(out, constraint.operands_[1]);
                 break;
             case TypeConstraint::Op::OR:
-                append_constraint(out, constraint.operands[0]);
+                append_constraint(out, constraint.operands_[0]);
                 out.append(" or ");
-                append_constraint(out, constraint.operands[1]);
+                append_constraint(out, constraint.operands_[1]);
                 break;
             }
         }
@@ -121,8 +121,8 @@ namespace shark::parser {
                 node.report_error(ErrorType::SYNTAX, "expected a constraint, but got `%s`", t.view());
                 return false;
             }
-            out.op = TypeConstraint::Op::CALL;
-            out.function.name = t.view();
+            out.op_ = TypeConstraint::Op::CALL;
+            out.function_.name_.assign(t.begin, static_cast<size_t>(t.end - t.begin));
             lexer.consume();
             if (!skip_gap(node, lexer)) {
                 return false;
@@ -144,7 +144,7 @@ namespace shark::parser {
                 if (!parse_type_ref(node, lexer, arg)) {
                     return false;
                 }
-                out.function.arguments.push_back(std::move(arg));
+                out.function_.arguments_.push_back(std::move(arg));
                 if (!skip_gap(node, lexer)) {
                     return false;
                 }
@@ -159,11 +159,11 @@ namespace shark::parser {
                 if (t.type == TokenType::Greater) {
                     break;
                 }
-                node.report_error(ErrorType::SYNTAX, "expected `,` or `>` in constraint `%s`, but got `%s`", out.function.name, t.view());
+                node.report_error(ErrorType::SYNTAX, "expected `,` or `>` in constraint `%s`, but got `%s`", out.function_.name_, t.view());
                 return false;
             }
-            if (out.function.arguments.empty()) {
-                node.report_error(ErrorType::SYNTAX, "constraint `%s` requires type arguments", out.function.name);
+            if (out.function_.arguments_.empty()) {
+                node.report_error(ErrorType::SYNTAX, "constraint `%s` requires type arguments", out.function_.name_);
                 return false;
             }
             lexer.consume();
@@ -183,8 +183,8 @@ namespace shark::parser {
             if (!parse_constraint_not(node, lexer, operand)) {
                 return false;
             }
-            out.op = TypeConstraint::Op::NOT;
-            out.operands.push_back(std::move(operand));
+            out.op_ = TypeConstraint::Op::NOT;
+            out.operands_.push_back(std::move(operand));
             return true;
         }
 
@@ -206,9 +206,9 @@ namespace shark::parser {
                     return false;
                 }
                 TypeConstraint combined;
-                combined.op = TypeConstraint::Op::AND;
-                combined.operands.push_back(std::move(out));
-                combined.operands.push_back(std::move(right));
+                combined.op_ = TypeConstraint::Op::AND;
+                combined.operands_.push_back(std::move(out));
+                combined.operands_.push_back(std::move(right));
                 out = std::move(combined);
             }
         }
@@ -231,9 +231,9 @@ namespace shark::parser {
                     return false;
                 }
                 TypeConstraint combined;
-                combined.op = TypeConstraint::Op::OR;
-                combined.operands.push_back(std::move(out));
-                combined.operands.push_back(std::move(right));
+                combined.op_ = TypeConstraint::Op::OR;
+                combined.operands_.push_back(std::move(out));
+                combined.operands_.push_back(std::move(right));
                 out = std::move(combined);
             }
         }
@@ -256,11 +256,11 @@ namespace shark::parser {
             }
             t = lexer.look_at();
             if (t.type != TokenType::ClosingSquareBracket) {
-                node.report_error(ErrorType::SYNTAX, "expected `]` after constraint on `%s`, but got `%s`", type.name, t.view());
+                node.report_error(ErrorType::SYNTAX, "expected `]` after constraint on `%s`, but got `%s`", type.name_, t.view());
                 return false;
             }
             lexer.consume();
-            type.constraint = std::move(constraint);
+            type.constraint_ = std::move(constraint);
             return true;
         }
 
@@ -300,7 +300,7 @@ namespace shark::parser {
         }
 
         out = TypeName{};
-        out.name = std::string_view(begin, static_cast<size_t>(end - begin));
+        out.name_.assign(begin, static_cast<size_t>(end - begin));
         if (!skip_gap(node, lexer)) {
             return false;
         }
@@ -319,7 +319,7 @@ namespace shark::parser {
                 if (!parse_type_ref(node, lexer, arg)) {
                     return false;
                 }
-                out.arguments.push_back(std::move(arg));
+                out.arguments_.push_back(std::move(arg));
                 if (!skip_gap(node, lexer)) {
                     return false;
                 }
@@ -334,18 +334,18 @@ namespace shark::parser {
                 if (t.type == TokenType::Greater) {
                     break;
                 }
-                node.report_error(ErrorType::SYNTAX, "expected `,` or `>` in type `%s`, but got `%s`", out.name, t.view());
+                node.report_error(ErrorType::SYNTAX, "expected `,` or `>` in type `%s`, but got `%s`", out.name_, t.view());
                 return false;
             }
-            if (out.arguments.empty()) {
-                node.report_error(ErrorType::SYNTAX, "type `%s` requires type arguments", out.name);
+            if (out.arguments_.empty()) {
+                node.report_error(ErrorType::SYNTAX, "type `%s` requires type arguments", out.name_);
                 return false;
             }
-            if ((out.name == "list" || out.name == "set") && out.arguments.size() != 1) {
-                node.report_error(ErrorType::SYNTAX, "type `%s` requires 1 type argument", out.name);
+            if ((out.name_ == "list" || out.name_ == "set") && out.arguments_.size() != 1) {
+                node.report_error(ErrorType::SYNTAX, "type `%s` requires 1 type argument", out.name_);
                 return false;
             }
-            if (out.name == "map" && out.arguments.size() != 2) {
+            if (out.name_ == "map" && out.arguments_.size() != 2) {
                 node.report_error(ErrorType::SYNTAX, "type `map` requires 2 type arguments");
                 return false;
             }

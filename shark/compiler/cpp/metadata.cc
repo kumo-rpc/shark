@@ -47,14 +47,12 @@ namespace shark::compiler::cpp {
         using ::shark::schema::FieldLabel;
         using ::shark::schema::File;
         using ::shark::schema::Function;
-        using ::shark::schema::FunctionAlias;
         using ::shark::schema::GenericParam;
         using ::shark::schema::Import;
         using ::shark::schema::Package;
         using ::shark::schema::PhysicalType;
         using ::shark::schema::Primitive;
         using ::shark::schema::Servlet;
-        using ::shark::schema::ServletAlias;
         using ::shark::schema::Struct;
         using ::shark::schema::TypeAlias;
         using ::shark::schema::TypeConstraint;
@@ -357,9 +355,7 @@ namespace shark::compiler::cpp {
             void emit_primitive(const std::string& expr, const Primitive& value);
             void emit_alias(const std::string& expr, const TypeAlias& value);
             void emit_function(const std::string& expr, const Function& value);
-            void emit_function_alias(const std::string& expr, const FunctionAlias& value);
             void emit_servlet(const std::string& expr, const Servlet& value);
-            void emit_servlet_alias(const std::string& expr, const ServletAlias& value);
             void emit_struct(const std::string& expr, const Struct& value);
             void emit_file_body(const std::string& expr, const File& value);
 
@@ -758,47 +754,6 @@ namespace shark::compiler::cpp {
             }
         }
 
-        void Emitter::emit_function_alias(const std::string& expr, const FunctionAlias& value) {
-            if (value.has_name()) {
-                assign_string(expr, "name", value.name);
-            }
-            if (value.has_full_name()) {
-                assign_string(expr, "full_name", value.full_name);
-            }
-            if (value.has_full_name_without_package()) {
-                assign_string(expr, "full_name_without_package", value.full_name_without_package);
-            }
-            if (value.has_target()) {
-                assign_string(expr, "target", value.target);
-            }
-            if (value.has_is_using()) {
-                assign_bool(expr, "is_using", value.is_using);
-            }
-            if (value.has_parameters()) {
-                emit_vec(expr, "parameters", "::shark::schema::GenericParam", value.parameters, [this](const std::string& item, const GenericParam& nested) {
-                    emit_generic_param(item, nested);
-                });
-            }
-            if (value.has_return_type()) {
-                emit_type_name(expr + ".return_type", value.return_type);
-                line(expr + ".mark_return_type();");
-            }
-            if (value.has_container()) {
-                assign_string(expr, "container", value.container);
-            }
-            if (value.has_annotations()) {
-                emit_vec(expr, "annotations", "::shark::schema::Annotation", value.annotations, [this](const std::string& item, const Annotation& nested) {
-                    emit_annotation(item, nested);
-                });
-            }
-            if (value.has_leading_comments()) {
-                emit_strings(expr, "leading_comments", value.leading_comments);
-            }
-            if (value.has_tailing_comment()) {
-                assign_string(expr, "tailing_comment", value.tailing_comment);
-            }
-        }
-
         void Emitter::emit_servlet(const std::string& expr, const Servlet& value) {
             if (value.has_name()) {
                 emit_type_name(expr + ".name", value.name);
@@ -841,39 +796,6 @@ namespace shark::compiler::cpp {
                 emit_vec(expr, "parameters", "::shark::schema::GenericParam", value.parameters, [this](const std::string& item, const GenericParam& nested) {
                     emit_generic_param(item, nested);
                 });
-            }
-        }
-
-        void Emitter::emit_servlet_alias(const std::string& expr, const ServletAlias& value) {
-            if (value.has_name()) {
-                emit_type_name(expr + ".name", value.name);
-                line(expr + ".mark_name();");
-            }
-            if (value.has_full_name()) {
-                assign_string(expr, "full_name", value.full_name);
-            }
-            if (value.has_full_name_without_package()) {
-                assign_string(expr, "full_name_without_package", value.full_name_without_package);
-            }
-            if (value.has_target()) {
-                assign_string(expr, "target", value.target);
-            }
-            if (value.has_is_using()) {
-                assign_bool(expr, "is_using", value.is_using);
-            }
-            if (value.has_container()) {
-                assign_string(expr, "container", value.container);
-            }
-            if (value.has_annotations()) {
-                emit_vec(expr, "annotations", "::shark::schema::Annotation", value.annotations, [this](const std::string& item, const Annotation& nested) {
-                    emit_annotation(item, nested);
-                });
-            }
-            if (value.has_leading_comments()) {
-                emit_strings(expr, "leading_comments", value.leading_comments);
-            }
-            if (value.has_tailing_comment()) {
-                assign_string(expr, "tailing_comment", value.tailing_comment);
             }
         }
 
@@ -933,16 +855,6 @@ namespace shark::compiler::cpp {
             if (value.has_aliases()) {
                 emit_vec(expr, "aliases", "::shark::schema::TypeAlias", value.aliases, [this](const std::string& item, const TypeAlias& nested) {
                     emit_alias(item, nested);
-                });
-            }
-            if (value.has_function_aliases()) {
-                emit_vec(expr, "function_aliases", "::shark::schema::FunctionAlias", value.function_aliases, [this](const std::string& item, const FunctionAlias& nested) {
-                    emit_function_alias(item, nested);
-                });
-            }
-            if (value.has_servlet_aliases()) {
-                emit_vec(expr, "servlet_aliases", "::shark::schema::ServletAlias", value.servlet_aliases, [this](const std::string& item, const ServletAlias& nested) {
-                    emit_servlet_alias(item, nested);
                 });
             }
             if (value.has_annotations()) {

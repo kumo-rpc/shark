@@ -13,6 +13,36 @@
 # limitations under the License.
 #
 
+include(shark_cc_generate)
+
+# Generate tests/persist/messages.sk.{h,cc} in-tree (gitignored) so IDEs resolve includes.
+# Custom commands are directory-scoped, so compile them into a library here
+# and link that library from subdirectory tests.
+shark_schema_generate(PERSIST_TEST_MESSAGE_SRCS PERSIST_TEST_MESSAGE_HDRS
+        SCHEMAS
+        ${CMAKE_CURRENT_SOURCE_DIR}/messages.shark
+        OUTDIR
+        ${PROJECT_SOURCE_DIR}
+        PREFIX
+        ${PROJECT_SOURCE_DIR}
+)
+
+kmcmake_cc_library(
+        NAME persist_test_messages
+        NAMESPACE shark
+        SOURCES
+        ${PERSIST_TEST_MESSAGE_SRCS}
+        ${PERSIST_TEST_MESSAGE_HDRS}
+        CXXOPTS
+        ${KMCMAKE_CXX_OPTIONS}
+        DEPS
+        shark::sharkc
+        LINKS
+        ${PROJECT_NAME}::shark_static
+        ${KMCMAKE_DEPS_LINK}
+)
+
 add_subdirectory(wire)
 add_subdirectory(toml)
 add_subdirectory(text)
+add_subdirectory(json)

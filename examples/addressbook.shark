@@ -1,0 +1,29 @@
+// Copyright (C) 2026 Kumo inc. and its affiliates. All Rights Reserved.
+//
+// Example shark IDL used by examples/addressbook_main.cc.
+//
+
+edition = "sk2026";
+package "example.addressbook";
+
+enum class PhoneType : int32 {
+    MOBILE = 0;
+    HOME = 1;
+    WORK = 2;
+};
+
+struct PhoneNumber {
+    required string number @ 1;
+    optional PhoneType type @ 2;
+};
+
+struct Person {
+    required string name @ 1;
+    required int32 id @ 2;
+    optional string email @ 3;
+    optional list<PhoneNumber> phones @ 4;
+};
+
+struct AddressBook {
+    optional list<Person> people @ 1;
+};

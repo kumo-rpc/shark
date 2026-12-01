@@ -104,11 +104,11 @@ namespace shark {
 namespace shark {
     static const ::shark::schema::File shark_schema_shark_schema_types_shark_shark___builtin = [] {
         ::shark::schema::File out;
-        out.name = "";
+        out.name = "shark/schema/types.shark";
         out.mark_name();
-        out.full_name = "";
+        out.full_name = "shark.__builtin";
         out.mark_full_name();
-        out.full_name_without_package = "";
+        out.full_name_without_package = "shark.__builtin";
         out.mark_full_name_without_package();
         out.path = "shark/schema/types.shark";
         out.mark_path();
@@ -203,8 +203,6 @@ namespace shark {
             shark_schema_value_0.mark_nested_types();
             shark_schema_value_0.mark_nested_enums();
             shark_schema_value_0.mark_aliases();
-            shark_schema_value_0.mark_function_aliases();
-            shark_schema_value_0.mark_servlet_aliases();
             {
                 ::shark::schema::Annotation shark_schema_value_1;
                 shark_schema_value_1.classify = "builtin";
@@ -348,8 +346,6 @@ namespace shark {
             shark_schema_value_0.mark_nested_types();
             shark_schema_value_0.mark_nested_enums();
             shark_schema_value_0.mark_aliases();
-            shark_schema_value_0.mark_function_aliases();
-            shark_schema_value_0.mark_servlet_aliases();
             {
                 ::shark::schema::Annotation shark_schema_value_1;
                 shark_schema_value_1.classify = "builtin";
@@ -493,8 +489,6 @@ namespace shark {
             shark_schema_value_0.mark_nested_types();
             shark_schema_value_0.mark_nested_enums();
             shark_schema_value_0.mark_aliases();
-            shark_schema_value_0.mark_function_aliases();
-            shark_schema_value_0.mark_servlet_aliases();
             {
                 ::shark::schema::Annotation shark_schema_value_1;
                 shark_schema_value_1.classify = "builtin";
@@ -672,8 +666,6 @@ namespace shark {
             shark_schema_value_0.mark_nested_types();
             shark_schema_value_0.mark_nested_enums();
             shark_schema_value_0.mark_aliases();
-            shark_schema_value_0.mark_function_aliases();
-            shark_schema_value_0.mark_servlet_aliases();
             {
                 ::shark::schema::Annotation shark_schema_value_1;
                 shark_schema_value_1.classify = "builtin";

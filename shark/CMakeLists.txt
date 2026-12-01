@@ -57,11 +57,12 @@ kmcmake_cc_library(
         parser/function.cc
         parser/alias.cc
         parser/servlet.cc
-        parser/export.cc
+        parser/publish.cc
         schema/schema_pool.cc
         schema/schema_pool_api.cc
         schema/generated_pool.cc
         schema/constrain.cc
+        schema/bind.cc
         schema/pass_check.cc
         schema/uri.cc
         schema/annotation.cc
@@ -118,6 +119,7 @@ kmcmake_cc_library(
         schema/schema_pool_api.cc
         schema/generated_pool.cc
         schema/constrain.cc
+        schema/bind.cc
         schema/pass_check.cc
         schema/uri.cc
         schema/annotation.cc

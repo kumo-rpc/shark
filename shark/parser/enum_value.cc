@@ -55,7 +55,7 @@ namespace shark::parser {
                     return false;
                 }
 
-                if (annotation->file_level) {
+                if (annotation->file_level_) {
                     annotation->report_warn(
                         ErrorType::SYNTAX,
                         "file-level annotation belongs in the file scope, not inside an object definition");
@@ -183,7 +183,7 @@ namespace shark::parser {
                 return false;
             }
 
-            value = negative ? -parsed : parsed;
+            value_ = negative ? -parsed : parsed;
             lexer.consume();
         }
         lexer.consume_white_space(true);
@@ -205,11 +205,11 @@ namespace shark::parser {
         // Parse trailing comment.
         tailing_comment = pool->create_node<CommentParser>(file);
         if (!tailing_comment->parse_tailing(lexer)) {
-            report_debug(ErrorType::NONE, "enum value `%s` = `%lld`", name, static_cast<long long>(value));
+            report_debug(ErrorType::NONE, "enum value `%s` = `%lld`", name, static_cast<long long>(value_));
             return false;
         }
 
-        report_debug(ErrorType::NONE, "enum value `%s` = `%lld`", name, static_cast<long long>(value));
+        report_debug(ErrorType::NONE, "enum value `%s` = `%lld`", name, static_cast<long long>(value_));
         return true;
     }
 

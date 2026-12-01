@@ -16,7 +16,9 @@
 #pragma once
 
 #include <cstdio>
+#include <string>
 #include <string_view>
+#include <vector>
 
 #include <turbo/base/log_severity.h>
 #include <turbo/log/log_sink.h>
@@ -98,4 +100,7 @@ namespace shark::common {
     void report_error(std::string_view msg);
 
     void clog_enable_debug();
+
+    /// Test harness: when non-null, report_* also appends the raw message.
+    void set_report_sink(std::vector<std::string>* sink);
 } // namespace shark::common

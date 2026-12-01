@@ -33,8 +33,6 @@ namespace shark {
     class SchemaTypeConstraint;
     class SchemaField;
     class SchemaTypeAlias;
-    class SchemaFunctionAlias;
-    class SchemaServletAlias;
     class SchemaStruct;
     class SchemaPrimitive;
     class SchemaFunction;
@@ -391,10 +389,6 @@ namespace shark {
         [[nodiscard]] const SchemaEnum* nested_enum(uint32_t index) const { return SchemaEnum::from(nested_enums_[index]); }
         [[nodiscard]] uint32_t alias_size() const { return static_cast<uint32_t>(aliases_.size()); }
         [[nodiscard]] const SchemaTypeAlias* alias(uint32_t index) const { return SchemaTypeAlias::from(aliases_[index]); }
-        [[nodiscard]] uint32_t function_alias_size() const { return static_cast<uint32_t>(function_aliases_.size()); }
-        [[nodiscard]] const SchemaFunctionAlias* function_alias(uint32_t index) const;
-        [[nodiscard]] uint32_t servlet_alias_size() const { return static_cast<uint32_t>(servlet_aliases_.size()); }
-        [[nodiscard]] const SchemaServletAlias* servlet_alias(uint32_t index) const;
         [[nodiscard]] const SchemaStruct* container() const { return from(container_); }
         [[nodiscard]] bool is_union() const { return is_union_; }
         [[nodiscard]] bool generic() const { return generic_; }
@@ -520,31 +514,6 @@ namespace shark {
         [[nodiscard]] const SchemaStruct* container() const { return SchemaStruct::from(container_); }
     };
 
-    class SchemaFunctionAlias : protected FunctionAlias {
-    public:
-        SchemaFunctionAlias() = delete;
-        static const SchemaFunctionAlias* from(const FunctionAlias* node) {
-            return static_cast<const SchemaFunctionAlias*>(node);
-        }
-        void export_to(::shark::schema::FunctionAlias* out) const;
-        [[nodiscard]] const std::string& name() const { return name_; }
-        [[nodiscard]] const std::string& full_name() const { return full_name_; }
-        [[nodiscard]] const SchemaFunction* target() const { return SchemaFunction::from(target_); }
-        [[nodiscard]] bool is_using() const { return is_using_; }
-    };
-
-    class SchemaServletAlias : protected ServletAlias {
-    public:
-        SchemaServletAlias() = delete;
-        static const SchemaServletAlias* from(const ServletAlias* node) {
-            return static_cast<const SchemaServletAlias*>(node);
-        }
-        void export_to(::shark::schema::ServletAlias* out) const;
-        [[nodiscard]] const std::string& full_name() const { return full_name_; }
-        [[nodiscard]] const SchemaServlet* target() const { return SchemaServlet::from(target_); }
-        [[nodiscard]] bool is_using() const { return is_using_; }
-    };
-
     class SchemaFile : protected FileBase {
     public:
         SchemaFile() = delete;
@@ -647,12 +616,6 @@ namespace shark {
     }
     inline const SchemaStruct* SchemaField::container() const {
         return SchemaStruct::from(container_);
-    }
-    inline const SchemaFunctionAlias* SchemaStruct::function_alias(uint32_t index) const {
-        return SchemaFunctionAlias::from(function_aliases_[index]);
-    }
-    inline const SchemaServletAlias* SchemaStruct::servlet_alias(uint32_t index) const {
-        return SchemaServletAlias::from(servlet_aliases_[index]);
     }
     inline const SchemaStruct* SchemaTypeAlias::container() const {
         return SchemaStruct::from(container_);

@@ -63,7 +63,10 @@ kmcmake_cc_test(
         SOURCES
         wire_serializer_test.cc
         CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        DEPS
+        shark::persist_test_messages_static
         LINKS
+        shark::persist_test_messages_static
         ${PROJECT_NAME}::shark_static
         GTest::gmock_main
 )
@@ -74,7 +77,10 @@ kmcmake_cc_test(
         SOURCES
         generated_pool_bind_test.cc
         CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        DEPS
+        shark::persist_test_messages_static
         LINKS
+        shark::persist_test_messages_static
         ${PROJECT_NAME}::shark_static
         GTest::gmock_main
 )
@@ -85,7 +91,10 @@ kmcmake_cc_test(
         SOURCES
         wire_deserializer_test.cc
         CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        DEPS
+        shark::persist_test_messages_static
         LINKS
+        shark::persist_test_messages_static
         ${PROJECT_NAME}::shark_static
         GTest::gmock_main
 )
