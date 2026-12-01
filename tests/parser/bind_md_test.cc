@@ -62,6 +62,9 @@ std::string_view strip_quotes(std::string_view text) {
 }
 
 std::string type_label(const shark::parser::FieldParser* field) {
+    if (field->type_ref_.is_parameter_ || !field->type_ref_.arguments_.empty()) {
+        return shark::parser::format_type_ref(field->type_ref_);
+    }
     if (field->type_ != nullptr) {
         if (!field->type_->full_name_without_package_.empty()) {
             return field->type_->full_name_without_package_;
@@ -100,10 +103,14 @@ void dump_alias(const shark::parser::AliasParser* node, std::string_view scope, 
     out.push_back("alias " + qualified + " -> " + alias_target_label(node));
 }
 
+std::string struct_name(const shark::parser::StructParser* node) {
+    const std::string formatted = shark::parser::format_type_ref(node->declared_name);
+    return formatted.empty() ? std::string(node->name) : formatted;
+}
+
 void dump_struct(const shark::parser::StructParser* node, std::string_view scope, std::vector<std::string>& out) {
-    const std::string qualified = scope.empty()
-        ? std::string(node->name)
-        : std::string(scope) + "." + std::string(node->name);
+    const std::string bare = struct_name(node);
+    const std::string qualified = scope.empty() ? bare : std::string(scope) + "." + bare;
     out.push_back(std::string(node->is_union_ ? "union " : "struct ") + qualified);
     for (const shark::parser::FieldParser* field : node->fields) {
         out.push_back(
@@ -218,7 +225,7 @@ const std::vector<md_test::MdTestParam> kParams = [] {
     filter.default_type = kSuite.default_type;
     const std::vector<md_test::MdCase> cases = md_test::load_md_cases(
         testing::bind_markdown_dir(),
-        {"types.md", "alias.md", "errors.md"},
+        {"types.md", "alias.md", "containers.md", "nested.md", "errors.md"},
         &filter);
     return md_test::MdSuiteRegistry::instance().expand_params(kSuite.name, cases);
 }();

@@ -16,9 +16,11 @@
 #include <shark/common/clog.h>
 #include <shark/io/lexer.h>
 #include <shark/parser/alias.h>
+#include <shark/parser/const_value.h>
 #include <shark/parser/enum.h>
 #include <shark/parser/field.h>
 #include <shark/parser/file.h>
+#include <shark/parser/import.h>
 #include <shark/parser/package.h>
 #include <shark/parser/pool.h>
 #include <shark/parser/primitive.h>
@@ -29,6 +31,7 @@
 #include <cctype>
 #include <string>
 #include <string_view>
+#include <variant>
 #include <vector>
 
 #include <gtest/gtest.h>
@@ -77,16 +80,45 @@ void dump_alias(const shark::parser::AliasParser* node, std::string_view scope, 
     out.push_back("alias " + qualified + " -> " + std::string(node->target_name));
 }
 
+std::string format_default(const shark::parser::ConstValueParser* value) {
+    if (value == nullptr) {
+        return {};
+    }
+    if (const auto* flag = std::get_if<bool>(&value->value)) {
+        return *flag ? "true" : "false";
+    }
+    if (const auto* number = std::get_if<int64_t>(&value->value)) {
+        return std::to_string(*number);
+    }
+    if (const auto* real = std::get_if<double>(&value->value)) {
+        return std::to_string(*real);
+    }
+    if (const auto* text = std::get_if<std::string_view>(&value->value)) {
+        return std::string(*text);
+    }
+    return {};
+}
+
+std::string struct_name(const shark::parser::StructParser* node) {
+    const std::string formatted = shark::parser::format_type_ref(node->declared_name);
+    return formatted.empty() ? std::string(node->name) : formatted;
+}
+
 void dump_struct(const shark::parser::StructParser* node, std::string_view scope, std::vector<std::string>& out) {
-    const std::string qualified = scope.empty()
-        ? std::string(node->name)
-        : std::string(scope) + "." + std::string(node->name);
+    const std::string bare = struct_name(node);
+    const std::string qualified = scope.empty() ? bare : std::string(scope) + "." + bare;
     out.push_back(std::string(node->is_union_ ? "union " : "struct ") + qualified);
     for (const shark::parser::FieldParser* field : node->fields) {
-        out.push_back(
+        std::string line =
             "field " + qualified + "." + std::string(field->name)
             + " @" + std::to_string(field->id_)
-            + " : " + shark::parser::format_type_ref(field->type_ref_));
+            + " : " + shark::parser::format_type_ref(field->type_ref_);
+        const std::string def = format_default(field->default_value);
+        if (!def.empty()) {
+            line += " = ";
+            line += def;
+        }
+        out.push_back(std::move(line));
     }
     for (const shark::parser::EnumParser* nested : node->nested_enums) {
         dump_enum(nested, qualified, out);
@@ -105,7 +137,24 @@ std::vector<std::string> dump_outline(const shark::parser::FileParser* file) {
         out.push_back("edition " + std::string(strip_quotes(file->edition->edition)));
     }
     for (const shark::parser::PackageParser* package : file->packages) {
-        out.push_back("package " + std::string(strip_quotes(package->package)));
+        std::string line = "package";
+        if (!package->classify.empty()) {
+            line.push_back('.');
+            line.append(package->classify);
+        }
+        line.push_back(' ');
+        line.append(strip_quotes(package->package));
+        out.push_back(std::move(line));
+    }
+    for (const shark::parser::ImportParser* import : file->imports) {
+        std::string line = "import";
+        if (!import->classify.empty()) {
+            line.push_back('.');
+            line.append(import->classify);
+        }
+        line.push_back(' ');
+        line.append(strip_quotes(import->path));
+        out.push_back(std::move(line));
     }
     for (const shark::parser::PrimitiveParser* primitive : file->primitives) {
         out.push_back("type " + std::string(primitive->name));
@@ -184,7 +233,7 @@ const std::vector<md_test::MdTestParam> kParams = [] {
     filter.default_type = kSuite.default_type;
     const std::vector<md_test::MdCase> cases = md_test::load_md_cases(
         testing::parse_markdown_dir(),
-        {"struct.md", "enum.md", "alias.md", "errors.md"},
+        {"struct.md", "enum.md", "alias.md", "field.md", "generic.md", "header.md", "errors.md"},
         &filter);
     return md_test::MdSuiteRegistry::instance().expand_params(kSuite.name, cases);
 }();

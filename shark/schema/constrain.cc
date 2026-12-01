@@ -494,12 +494,12 @@ namespace shark {
         }
 
         void bind_parameter_refs(TypeName& type, const std::vector<GenericParam>& parameters) {
-            if (type.is_parameter_) {
-                for (const GenericParam& parameter : parameters) {
-                    if (parameter.name_ == type.name_) {
-                        type.type_ = parameter.type_;
-                        break;
-                    }
+            // In-place Parser==Base publish may leave is_parameter_ unset; match by name.
+            for (const GenericParam& parameter : parameters) {
+                if (parameter.name_ == type.name_) {
+                    type.is_parameter_ = true;
+                    type.type_ = parameter.type_;
+                    break;
                 }
             }
             for (TypeName& argument : type.arguments_) {
