@@ -580,6 +580,34 @@ void emit_message_field_access(io::Printer& printer, const SchemaStruct* item, b
     printer.print("return nullptr;\n");
     printer.outdent();
     printer.print("}\n");
+    printer.print("bool has_field(uint16_t field_id) const override {\n");
+    printer.indent();
+    printer.print("switch (field_id) {\n");
+    for (const SchemaField* field : fields) {
+        std::map<std::string, std::string> vars;
+        vars["id"] = std::to_string(field->id());
+        vars["name"] = escape_printer_text(field->name());
+        if (as_union) {
+            printer.print(vars, "case $id$: return is_$name$();\n");
+        } else {
+            printer.print(vars, "case $id$: return has_$name$();\n");
+        }
+    }
+    printer.print("default: return false;\n");
+    printer.print("}\n");
+    printer.outdent();
+    printer.print("}\n");
+    printer.print("bool has_field(std::string_view field_name) const override {\n");
+    printer.indent();
+    for (const SchemaField* field : fields) {
+        std::map<std::string, std::string> vars;
+        vars["id"] = std::to_string(field->id());
+        vars["name"] = escape_printer_text(field->name());
+        printer.print(vars, "if (field_name == \"$name$\") return has_field(static_cast<uint16_t>($id$));\n");
+    }
+    printer.print("return false;\n");
+    printer.outdent();
+    printer.print("}\n");
     printer.print("turbo::Status serialize(::shark::Serializer* serializer) override {\n");
     printer.indent();
     printer.print("if (serializer == nullptr) {\n");

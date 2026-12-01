@@ -154,6 +154,18 @@ namespace shark::schema{
             if (field_name == "arguments") return mark(static_cast<uint16_t>(2), flag);
             return nullptr;
         }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_arguments();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "arguments") return has_field(static_cast<uint16_t>(2));
+            return false;
+        }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
                 return turbo::ok_status();
@@ -267,6 +279,20 @@ namespace shark::schema{
             if (field_name == "function") return mark(static_cast<uint16_t>(2), flag);
             if (field_name == "operands") return mark(static_cast<uint16_t>(3), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_op();
+            case 2: return has_function();
+            case 3: return has_operands();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "op") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "function") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "operands") return has_field(static_cast<uint16_t>(3));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -418,6 +444,24 @@ namespace shark::schema{
             if (field_name == "constraint") return mark(static_cast<uint16_t>(4), flag);
             if (field_name == "resolved_type") return mark(static_cast<uint16_t>(5), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_is_parameter();
+            case 3: return has_arguments();
+            case 4: return has_constraint();
+            case 5: return has_resolved_type();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "is_parameter") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "arguments") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "constraint") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "resolved_type") return has_field(static_cast<uint16_t>(5));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -596,6 +640,20 @@ namespace shark::schema{
             if (field_name == "enumerator") return mark(static_cast<uint16_t>(3), flag);
             return nullptr;
         }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_enum_type();
+            case 3: return has_enumerator();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "enum_type") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "enumerator") return has_field(static_cast<uint16_t>(3));
+            return false;
+        }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
                 return turbo::ok_status();
@@ -746,6 +804,32 @@ namespace shark::schema{
             if (field_name == "entries") return mark(static_cast<uint16_t>(8), flag);
             if (field_name == "fields") return mark(static_cast<uint16_t>(9), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_kind();
+            case 2: return has_bool_value();
+            case 3: return has_int_value();
+            case 4: return has_float_value();
+            case 5: return has_string_value();
+            case 6: return has_ident();
+            case 7: return has_elements();
+            case 8: return has_entries();
+            case 9: return has_fields();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "kind") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "bool_value") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "int_value") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "float_value") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "string_value") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "ident") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "elements") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "entries") return has_field(static_cast<uint16_t>(8));
+            if (field_name == "fields") return has_field(static_cast<uint16_t>(9));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -1028,6 +1112,18 @@ namespace shark::schema{
             if (field_name == "value") return mark(static_cast<uint16_t>(2), flag);
             return nullptr;
         }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_key();
+            case 2: return has_value();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "key") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "value") return has_field(static_cast<uint16_t>(2));
+            return false;
+        }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
                 return turbo::ok_status();
@@ -1129,6 +1225,18 @@ namespace shark::schema{
             if (field_name == "field") return mark(static_cast<uint16_t>(1), flag);
             if (field_name == "value") return mark(static_cast<uint16_t>(2), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_field();
+            case 2: return has_value();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "field") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "value") return has_field(static_cast<uint16_t>(2));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -1251,6 +1359,28 @@ namespace shark::schema{
             if (field_name == "leading_comments") return mark(static_cast<uint16_t>(6), flag);
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(7), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_classify();
+            case 2: return has_key();
+            case 3: return has_type_name();
+            case 4: return has_value();
+            case 5: return has_file_level();
+            case 6: return has_leading_comments();
+            case 7: return has_tailing_comment();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "classify") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "key") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "type_name") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "value") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "file_level") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(7));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -1475,6 +1605,22 @@ namespace shark::schema{
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(4), flag);
             return nullptr;
         }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_classify();
+            case 2: return has_package();
+            case 3: return has_leading_comments();
+            case 4: return has_tailing_comment();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "classify") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "package") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(4));
+            return false;
+        }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
                 return turbo::ok_status();
@@ -1638,6 +1784,24 @@ namespace shark::schema{
             if (field_name == "leading_comments") return mark(static_cast<uint16_t>(4), flag);
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(5), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_classify();
+            case 2: return has_path();
+            case 3: return has_annotations();
+            case 4: return has_leading_comments();
+            case 5: return has_tailing_comment();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "classify") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "path") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(5));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -1843,6 +2007,30 @@ namespace shark::schema{
             if (field_name == "leading_comments") return mark(static_cast<uint16_t>(7), flag);
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(8), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_value();
+            case 5: return has_constexpr_field();
+            case 6: return has_annotations();
+            case 7: return has_leading_comments();
+            case 8: return has_tailing_comment();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "value") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "constexpr_field") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(8));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -2119,6 +2307,34 @@ namespace shark::schema{
             if (field_name == "leading_comments") return mark(static_cast<uint16_t>(9), flag);
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(10), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_is_class();
+            case 5: return has_underlying();
+            case 6: return has_phy_type();
+            case 7: return has_values();
+            case 8: return has_annotations();
+            case 9: return has_leading_comments();
+            case 10: return has_tailing_comment();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "is_class") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "underlying") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "phy_type") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "values") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(8));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(9));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(10));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -2485,6 +2701,46 @@ namespace shark::schema{
             if (field_name == "container") return mark(static_cast<uint16_t>(15), flag);
             if (field_name == "file") return mark(static_cast<uint16_t>(16), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_label();
+            case 5: return has_id();
+            case 6: return has_generic();
+            case 7: return has_static_const();
+            case 8: return has_type_ref();
+            case 9: return has_resolved_type();
+            case 10: return has_phy_type();
+            case 11: return has_default_value();
+            case 12: return has_leading_comments();
+            case 13: return has_tailing_comment();
+            case 14: return has_annotations();
+            case 15: return has_container();
+            case 16: return has_file();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "label") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "id") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "generic") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "static_const") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "type_ref") return has_field(static_cast<uint16_t>(8));
+            if (field_name == "resolved_type") return has_field(static_cast<uint16_t>(9));
+            if (field_name == "phy_type") return has_field(static_cast<uint16_t>(10));
+            if (field_name == "default_value") return has_field(static_cast<uint16_t>(11));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(12));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(13));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(14));
+            if (field_name == "container") return has_field(static_cast<uint16_t>(15));
+            if (field_name == "file") return has_field(static_cast<uint16_t>(16));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -2934,6 +3190,28 @@ namespace shark::schema{
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(7), flag);
             return nullptr;
         }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_phy_type();
+            case 5: return has_annotations();
+            case 6: return has_leading_comments();
+            case 7: return has_tailing_comment();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "phy_type") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(7));
+            return false;
+        }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
                 return turbo::ok_status();
@@ -3192,6 +3470,32 @@ namespace shark::schema{
             if (field_name == "leading_comments") return mark(static_cast<uint16_t>(8), flag);
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(9), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_target();
+            case 5: return has_is_using();
+            case 6: return has_phy_type();
+            case 7: return has_annotations();
+            case 8: return has_leading_comments();
+            case 9: return has_tailing_comment();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "target") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "is_using") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "phy_type") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(8));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(9));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -3509,6 +3813,40 @@ namespace shark::schema{
             if (field_name == "leading_comments") return mark(static_cast<uint16_t>(12), flag);
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(13), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_parameters();
+            case 5: return has_return_type();
+            case 6: return has_params();
+            case 7: return has_args();
+            case 8: return has_ret_type();
+            case 9: return has_container();
+            case 10: return has_servlet();
+            case 11: return has_annotations();
+            case 12: return has_leading_comments();
+            case 13: return has_tailing_comment();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "parameters") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "return_type") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "params") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "args") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "ret_type") return has_field(static_cast<uint16_t>(8));
+            if (field_name == "container") return has_field(static_cast<uint16_t>(9));
+            if (field_name == "servlet") return has_field(static_cast<uint16_t>(10));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(11));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(12));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(13));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -3919,6 +4257,36 @@ namespace shark::schema{
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(11), flag);
             return nullptr;
         }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_target();
+            case 5: return has_is_using();
+            case 6: return has_parameters();
+            case 7: return has_return_type();
+            case 8: return has_container();
+            case 9: return has_annotations();
+            case 10: return has_leading_comments();
+            case 11: return has_tailing_comment();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "target") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "is_using") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "parameters") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "return_type") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "container") return has_field(static_cast<uint16_t>(8));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(9));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(10));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(11));
+            return false;
+        }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
                 return turbo::ok_status();
@@ -4269,6 +4637,36 @@ namespace shark::schema{
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(10), flag);
             if (field_name == "parameters") return mark(static_cast<uint16_t>(11), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_base_names();
+            case 5: return has_bases();
+            case 6: return has_method();
+            case 7: return has_container();
+            case 8: return has_annotations();
+            case 9: return has_leading_comments();
+            case 10: return has_tailing_comment();
+            case 11: return has_parameters();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "base_names") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "bases") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "method") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "container") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(8));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(9));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(10));
+            if (field_name == "parameters") return has_field(static_cast<uint16_t>(11));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -4637,6 +5035,32 @@ namespace shark::schema{
             if (field_name == "tailing_comment") return mark(static_cast<uint16_t>(9), flag);
             return nullptr;
         }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_target();
+            case 5: return has_is_using();
+            case 6: return has_container();
+            case 7: return has_annotations();
+            case 8: return has_leading_comments();
+            case 9: return has_tailing_comment();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "target") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "is_using") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "container") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(8));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(9));
+            return false;
+        }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
                 return turbo::ok_status();
@@ -4910,6 +5334,22 @@ namespace shark::schema{
             if (field_name == "subs") return mark(static_cast<uint16_t>(4), flag);
             return nullptr;
         }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_type();
+            case 3: return has_constraint();
+            case 4: return has_subs();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "type") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "constraint") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "subs") return has_field(static_cast<uint16_t>(4));
+            return false;
+        }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
                 return turbo::ok_status();
@@ -5121,6 +5561,48 @@ namespace shark::schema{
             if (field_name == "parameters") return mark(static_cast<uint16_t>(16), flag);
             if (field_name == "is_type") return mark(static_cast<uint16_t>(17), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_is_union();
+            case 5: return has_generic();
+            case 6: return has_phy_type();
+            case 7: return has_fields();
+            case 8: return has_nested_types();
+            case 9: return has_nested_enums();
+            case 10: return has_aliases();
+            case 11: return has_function_aliases();
+            case 12: return has_servlet_aliases();
+            case 13: return has_annotations();
+            case 14: return has_leading_comments();
+            case 15: return has_tailing_comment();
+            case 16: return has_parameters();
+            case 17: return has_is_type();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "is_union") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "generic") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "phy_type") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "fields") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "nested_types") return has_field(static_cast<uint16_t>(8));
+            if (field_name == "nested_enums") return has_field(static_cast<uint16_t>(9));
+            if (field_name == "aliases") return has_field(static_cast<uint16_t>(10));
+            if (field_name == "function_aliases") return has_field(static_cast<uint16_t>(11));
+            if (field_name == "servlet_aliases") return has_field(static_cast<uint16_t>(12));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(13));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(14));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(15));
+            if (field_name == "parameters") return has_field(static_cast<uint16_t>(16));
+            if (field_name == "is_type") return has_field(static_cast<uint16_t>(17));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {
@@ -5690,6 +6172,54 @@ namespace shark::schema{
             if (field_name == "aliases") return mark(static_cast<uint16_t>(19), flag);
             if (field_name == "dependencies") return mark(static_cast<uint16_t>(20), flag);
             return nullptr;
+        }
+        bool has_field(uint16_t field_id) const override {
+            switch (field_id) {
+            case 1: return has_name();
+            case 2: return has_full_name();
+            case 3: return has_full_name_without_package();
+            case 4: return has_path();
+            case 5: return has_absolute_path();
+            case 6: return has_package();
+            case 7: return has_edition();
+            case 8: return has_packages();
+            case 9: return has_imports();
+            case 10: return has_leading_comments();
+            case 11: return has_tailing_comment();
+            case 12: return has_annotations();
+            case 13: return has_enums();
+            case 14: return has_structs();
+            case 15: return has_primitives();
+            case 16: return has_servlets();
+            case 17: return has_functions();
+            case 18: return has_constexprs();
+            case 19: return has_aliases();
+            case 20: return has_dependencies();
+            default: return false;
+            }
+        }
+        bool has_field(std::string_view field_name) const override {
+            if (field_name == "name") return has_field(static_cast<uint16_t>(1));
+            if (field_name == "full_name") return has_field(static_cast<uint16_t>(2));
+            if (field_name == "full_name_without_package") return has_field(static_cast<uint16_t>(3));
+            if (field_name == "path") return has_field(static_cast<uint16_t>(4));
+            if (field_name == "absolute_path") return has_field(static_cast<uint16_t>(5));
+            if (field_name == "package") return has_field(static_cast<uint16_t>(6));
+            if (field_name == "edition") return has_field(static_cast<uint16_t>(7));
+            if (field_name == "packages") return has_field(static_cast<uint16_t>(8));
+            if (field_name == "imports") return has_field(static_cast<uint16_t>(9));
+            if (field_name == "leading_comments") return has_field(static_cast<uint16_t>(10));
+            if (field_name == "tailing_comment") return has_field(static_cast<uint16_t>(11));
+            if (field_name == "annotations") return has_field(static_cast<uint16_t>(12));
+            if (field_name == "enums") return has_field(static_cast<uint16_t>(13));
+            if (field_name == "structs") return has_field(static_cast<uint16_t>(14));
+            if (field_name == "primitives") return has_field(static_cast<uint16_t>(15));
+            if (field_name == "servlets") return has_field(static_cast<uint16_t>(16));
+            if (field_name == "functions") return has_field(static_cast<uint16_t>(17));
+            if (field_name == "constexprs") return has_field(static_cast<uint16_t>(18));
+            if (field_name == "aliases") return has_field(static_cast<uint16_t>(19));
+            if (field_name == "dependencies") return has_field(static_cast<uint16_t>(20));
+            return false;
         }
         turbo::Status serialize(::shark::Serializer* serializer) override {
             if (serializer == nullptr) {

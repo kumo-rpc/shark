@@ -16,6 +16,7 @@
 #pragma once
 
 #include <shark/message.h>
+#include <turbo/status/result.h>
 #include <turbo/status/status.h>
 
 #include <cstdint>
@@ -53,6 +54,13 @@ namespace shark {
         virtual turbo::Status write_field(const Message& value) = 0;
 
         virtual turbo::Status write_unknown_fields(const std::vector<Message::Entity>& fields) = 0;
+
+        // Format-specific sizing. Default: unsupported. Wire (etc.) may override
+        // and walk TypeInfo + values without a generated Message::byte_size.
+        virtual turbo::Result<uint64_t> measure(const Message* message) {
+            (void)message;
+            return turbo::unimplemented_error("Serializer::measure");
+        }
     };
 
     class Deserializer {

@@ -180,6 +180,9 @@ namespace shark {
                 out.constraint_ = shark::TypeConstraint{};
                 load_constraint(*out.constraint_, in.constraint);
             }
+            if (in.has_resolved_type()) {
+                out.resolved_type_ = in.resolved_type;
+            }
         }
 
         void load_constraint(shark::TypeConstraint& out, const ::shark::schema::TypeConstraint& in) {

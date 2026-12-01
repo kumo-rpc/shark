@@ -49,6 +49,15 @@ namespace shark {
         virtual void* mark(uint16_t field_id, bool flag) = 0;
         virtual void* mark(std::string_view field_name, bool flag) = 0;
 
+        [[nodiscard]] virtual bool has_field(uint16_t field_id) const {
+            (void)field_id;
+            return false;
+        }
+        [[nodiscard]] virtual bool has_field(std::string_view field_name) const {
+            (void)field_name;
+            return false;
+        }
+
         virtual void* value_ptr(uint16_t field_id) = 0;
         virtual void* value_ptr(std::string_view field_name) = 0;
 

@@ -268,6 +268,7 @@ namespace shark {
         bool                             is_parameter_{false};
         std::vector<TypeName>            arguments_;
         std::optional<TypeConstraint>    constraint_;
+        std::string                      resolved_type_;
         const TypeInfo                  *type_{nullptr};
     };
 

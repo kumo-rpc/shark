@@ -23,3 +23,47 @@ kmcmake_cc_test(
         ${PROJECT_NAME}::shark_static
         GTest::gmock_main
 )
+
+kmcmake_cc_test(
+        NAME measure_test
+        MODULE wire
+        SOURCES
+        measure_test.cc
+        CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        LINKS
+        ${PROJECT_NAME}::shark_static
+        GTest::gmock_main
+)
+
+kmcmake_cc_test(
+        NAME wire_plan_test
+        MODULE wire
+        SOURCES
+        wire_plan_test.cc
+        CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        LINKS
+        ${PROJECT_NAME}::shark_static
+        GTest::gmock_main
+)
+
+kmcmake_cc_test(
+        NAME wire_serializer_test
+        MODULE wire
+        SOURCES
+        wire_serializer_test.cc
+        CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        LINKS
+        ${PROJECT_NAME}::shark_static
+        GTest::gmock_main
+)
+
+kmcmake_cc_test(
+        NAME generated_pool_bind_test
+        MODULE wire
+        SOURCES
+        generated_pool_bind_test.cc
+        CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        LINKS
+        ${PROJECT_NAME}::shark_static
+        GTest::gmock_main
+)

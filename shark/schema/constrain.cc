@@ -124,8 +124,20 @@ namespace shark {
             if (pool == nullptr || type.is_parameter_) {
                 return nullptr;
             }
-            SymbolBase* symbol = pool->get_symbol(type.name_);
-            if (symbol == nullptr && file != nullptr && !file->package_.empty()) {
+            SymbolBase* symbol = nullptr;
+            if (!type.resolved_type_.empty()) {
+                symbol = pool->get_symbol(type.resolved_type_);
+                if (symbol == nullptr) {
+                    const std::size_t angle = type.resolved_type_.find('<');
+                    if (angle != std::string::npos && angle > 0) {
+                        symbol = pool->get_symbol(type.resolved_type_.substr(0, angle));
+                    }
+                }
+            }
+            if (symbol == nullptr && !type.name_.empty()) {
+                symbol = pool->get_symbol(type.name_);
+            }
+            if (symbol == nullptr && file != nullptr && !file->package_.empty() && !type.name_.empty()) {
                 symbol = pool->get_symbol(file->package_ + "." + type.name_);
             }
             return symbol;
@@ -412,6 +424,14 @@ namespace shark {
         bool bind_type_name(SchemaPoolBase* pool, const FileBase* file, TypeName& type, const SourceLocation& location) {
             if (!type.is_parameter_) {
                 type.type_ = lookup_type(pool, file, type);
+                if (type.type_ == nullptr) {
+                    const std::string display = !type.resolved_type_.empty()
+                        ? type.resolved_type_
+                        : (!type.name_.empty() ? type.name_ : "<anonymous>");
+                    shark::common::report_error(
+                        located(file, location, "error", "type `" + display + "` was not bound"));
+                    return false;
+                }
             }
             for (TypeName& argument : type.arguments_) {
                 if (!bind_type_name(pool, file, argument, location)) {

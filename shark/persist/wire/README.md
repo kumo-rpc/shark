@@ -28,11 +28,9 @@ on the wire). The logical layout (bit 0 = LSB) is:
 | `inline_value`  | `[7:0]`   | 8     | Inline payload when `I == 1` (bool / small integer). Ignored when `I == 0`. |
 | `I` (inline)    | `[8]`     | 1     | `1` = value is carried in `inline_value` (no following payload for that scalar). `0` = a payload follows the tag. |
 | `S` (set)       | `[9]`     | 1     | Presence relative to SQL-style NULL (see below). |
-| `V` (varint)    | `[10]`    | 1     | Payload encoding mode when `I == 0` (see below). |
-| `type`          | `[15:11]` | 5     | Logical / physical kind (0–31). Not a separate “wire type” enum: encoding width is chosen with `V` / `I`. |
+| `V` (varint)    | `[10]`    | 1     | Payload encoding mode when `I == 0` (reserved; **v1 always writes `V = 0`**). |
+| `type`          | `[15:11]` | 5     | Logical / physical kind (0–31). |
 | `field_number`  | `[31:16]` | 16    | Schema field id (`uint16_t`). |
-
-`type` was narrowed from 6 bits to **5 bits** so the tag can carry an explicit **`V` (varint)** flag without growing past 32 bits.
 
 Byte order on the wire (address increasing left → right):
 
@@ -45,85 +43,109 @@ Byte order on the wire (address increasing left → right):
 
 ### Set flag (`S`) vs omission
 
-Omission and `S` are different states (similar to SQL NULL vs “column not in row”):
-
 | Situation                         | On the wire                         |
 |-----------------------------------|-------------------------------------|
 | Field never written               | No tag for that `field_number`      |
-| Explicit empty / NULL             | Tag present, `S == 0`               |
+| Explicit empty / NULL             | Tag present, `S == 0`, no payload   |
 | Field has a value                 | Tag present, `S == 1`               |
 
-When `S == 0`, consumers must not treat `inline_value` or a following payload as a
-real value (payload rules for NULL tags may omit the body; implementation TBD).
+### Inline (`I`) and varint (`V`)
 
-### Inline flag (`I`) and varint flag (`V`)
+| `S` | `I` | `V` | Meaning (v1) |
+|-----|-----|-----|--------------|
+| 0   | *   | *   | Explicit NULL; no payload. |
+| 1   | 1   | 0   | Value in `inline_value` (bool / int8 / uint8). |
+| 1   | 0   | 0   | Fixed-width or length-delimited payload after the tag. |
+| 1   | 0   | 1   | Reserved (varint); **not produced by v1 writers**. |
 
-One decode path covers scalars: branch on `I`, then on `V`.
+## v1 payload rules
 
-| `S` | `I` | `V` | Meaning |
-|-----|-----|-----|---------|
-| 0   | *   | *   | Explicit NULL (see above). |
-| 1   | 1   | *   | Value is in `inline_value`. `V` is unused / should be `0`. |
-| 1   | 0   | 1   | Payload after the tag is a **varint** (signed forms use zigzag where applicable). |
-| 1   | 0   | 0   | Payload after the tag is **not** varint: fixed32/fixed64, or length-delimited (`uint32` length + bytes) for string / bytes / message / list / map, as implied by `type`. |
+v1 does **not** use varint or zigzag. Integers are either inline (1-byte kinds) or
+fixed little-endian widths.
+
+| Type | `I` | Payload when `S == 1` |
+|------|-----|------------------------|
+| bool / int8 / uint8 | 1 | none (`inline_value`) |
+| int16 / uint16 | 0 | 2 bytes LE |
+| int32 / uint32 / float32 | 0 | 4 bytes LE |
+| int64 / uint64 / float64 | 0 | 8 bytes LE |
+| int128 / uint128 | 0 | 16 bytes LE |
+| string / bytes | 0 | **u32 LE length** + raw bytes |
+| message | 0 | **u32 LE length** + child wire bytes |
+| list / set / map | 0 | **u32 LE length** + element stream |
+| enum | follows underlying integer | same as that integer |
+
+`WireType` and schema `PhysicalType` differ for struct/message (`STRUCT=15` vs
+`kMessage=16`); encoding uses an explicit mapping (`wire_plan.h`).
+
+### Length-delimited layout
 
 ```text
-  Inline scalar (e.g. bool):
-
-  |<---- 4-byte tag ---->|
-  +----------------------+
-  | field|type|V|S=1|I=1 |  inline_value holds the value
-  +----------------------+
-
-  Varint payload (e.g. int32 / int64):
-
-  |<---- 4-byte tag ---->|<-- varint -->|
-  +----------------------+--------------+
-  | field|type|V=1|S=1|I=0|   value     |
-  +----------------------+--------------+
-
-  Non-varint payload (fixed or length-delimited):
-
-  |<---- 4-byte tag ---->|<-------- payload -------->|
-  +----------------------+---------------------------+
-  | field|type|V=0|S=1|I=0| fixed* or len + bytes    |
-  +----------------------+---------------------------+
+  |<---- 4-byte tag ---->|<-- u32 LE len -->|<----- len bytes ----->|
+  +----------------------+------------------+-----------------------+
+  | field|type|V=0|S=1|I=0|   body size     |  string / msg / list  |
+  +----------------------+------------------+-----------------------+
 ```
 
-This keeps a **single** reader/writer shape: read tag → if `I` take inline → else if `V` read varint → else read fixed / length-delimited by `type`. There is no parallel “varint type vs fixed type” ladder in the type enum.
+`len` is the number of **following content bytes**, not element count.
+
+## Containers
+
+Inside a list/set/map body, elements have **no field tag**. Encoding matches the
+field value with the outer tag stripped:
+
+| Element kind | On the wire |
+|--------------|-------------|
+| bool / int8 / uint8 | 1 raw byte |
+| fixed integer / float | N-byte LE |
+| string / bytes / message / nested list|set|map | u32 LE length + content |
+| map entry | `key_payload` then `value_payload` |
+
+## Sizing (`Serializer::measure`)
+
+Wire `measure` walks the same encode path as `serialize` (via TypeInfo-driven
+`Message::serialize`) and sums:
+
+```text
+per written field: 4 (tag) + payload bytes (0 if inline; N if fixed; 4+body if len-delimited)
++ unknown field raw blobs (already full tag+payload)
+```
+
+Nested message/list fields: `body = measure(child)` then on write
+`write_u32(body)` + serialize child (two passes, no body copy buffer).
 
 ## WireType (5-bit placeholders)
 
-Tag encode/decode helpers live in `shark/persist/wire/wire_tag.h` (`shark::wire::WireTag`).
-`type` codes (0–31):
+Helpers: `shark/persist/wire/wire_tag.h` (`shark::wire::WireTag`).
 
 | Code | Name        | Notes |
 |------|-------------|-------|
 | 0    | `kVoid`     | placeholder |
-| 1    | `kBool`     | often `I=1` |
-| 2    | `kInt8`     | often `I=1` |
-| 3    | `kUint8`    | often `I=1` |
-| 4    | `kInt16`    | |
-| 5    | `kUint16`   | |
-| 6    | `kInt32`    | |
-| 7    | `kUint32`   | |
-| 8    | `kInt64`    | |
-| 9    | `kUint64`   | |
-| 10   | `kInt128`   | |
-| 11   | `kUint128`  | |
-| 12   | `kFloat32`  | |
-| 13   | `kFloat64`  | |
-| 14   | `kString`   | length-delimited when `V=0` |
-| 15   | `kBytes`    | placeholder |
-| 16   | `kMessage`  | |
-| 17   | `kList`     | |
-| 18   | `kSet`      | |
-| 19   | `kMap`      | |
+| 1    | `kBool`     | v1: `I=1` |
+| 2    | `kInt8`     | v1: `I=1` |
+| 3    | `kUint8`    | v1: `I=1` |
+| 4    | `kInt16`    | fixed 2 |
+| 5    | `kUint16`   | fixed 2 |
+| 6    | `kInt32`    | fixed 4 |
+| 7    | `kUint32`   | fixed 4 |
+| 8    | `kInt64`    | fixed 8 |
+| 9    | `kUint64`   | fixed 8 |
+| 10   | `kInt128`   | fixed 16 |
+| 11   | `kUint128`  | fixed 16 |
+| 12   | `kFloat32`  | fixed 4 |
+| 13   | `kFloat64`  | fixed 8 |
+| 14   | `kString`   | length-delimited |
+| 15   | `kBytes`    | length-delimited |
+| 16   | `kMessage`  | length-delimited |
+| 17   | `kList`     | length-delimited |
+| 18   | `kSet`      | length-delimited |
+| 19   | `kMap`      | length-delimited |
 | 20–31 | reserved   | |
 
 ## Notes
 
-- Tags are always 4 bytes; there is no varint compression of the **tag word** itself.
-- Unknown fields: retain the full 4-byte tag plus any payload required by `I` / `V` / `type`
-  so a later serialize can write them back unchanged.
-- Per-type payload layouts will be specified alongside the wire serializer / deserializer.
+- Tags are always 4 bytes; the tag word itself is never varint-compressed.
+- Unknown fields: retain the full 4-byte tag plus any payload so serialize can
+  write them back unchanged.
+- Future versions may enable `V=1` / zigzag via serializer options; v1 writers
+  keep `V=0` and fixed/inline only.
