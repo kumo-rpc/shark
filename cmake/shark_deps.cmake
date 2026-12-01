@@ -63,6 +63,8 @@ kmcmake_private_find_package(Threads REQUIRED)
 list(APPEND KMCMAKE_SYSTEM_DYLINK Threads::Threads)
 find_package(turbo REQUIRED)
 find_package(fermat REQUIRED)
+find_package(tomlplusplus CONFIG REQUIRED)
+kmcmake_private_find_package(tomlplusplus CONFIG REQUIRED)
 ############################################################
 #
 # add you libs to the KMCMAKE_DEPS_LINK variable eg as turbo
@@ -74,6 +76,7 @@ list(APPEND KMCMAKE_DEPS_LINK
         #${TURBO_LIB}
         fermat::fermat_static
         turbo::turbo_static
+        tomlplusplus::tomlplusplus
         ${KMCMAKE_SYSTEM_DYLINK}
         )
 list(REMOVE_DUPLICATES KMCMAKE_DEPS_LINK)

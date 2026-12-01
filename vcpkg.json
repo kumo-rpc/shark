@@ -3,6 +3,7 @@
     "fermat",
     "qtest",
     "turbo",
-    "rapidjson"
+    "rapidjson",
+    "tomlplusplus"
   ]
 }
