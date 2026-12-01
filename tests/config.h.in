@@ -35,6 +35,18 @@ namespace testing {
         return testing_root() + "/parser/md/bind";
     }
 
+    inline std::string text_markdown_dir() {
+        return testing_root() + "/persist/md/text";
+    }
+
+    inline std::string json_markdown_dir() {
+        return testing_root() + "/persist/md/json";
+    }
+
+    inline std::string toml_markdown_dir() {
+        return testing_root() + "/persist/md/toml";
+    }
+
     inline std::string project_source_dir() {
         return "@PROJECT_SOURCE_DIR@";
     }

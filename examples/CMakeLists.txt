@@ -13,5 +13,30 @@
 # limitations under the License.
 #
 
-# Stub. Teaching binaries are in CMakeLists.examples.txt
-# (installed when generating with -DKMCMAKE_GEN_EXAMPLES=ON).
+include(shark_cc_generate)
+
+# Generate examples/addressbook.sk.{h,cc} under PROJECT_BINARY_DIR.
+shark_schema_generate(ADDRESSBOOK_SRCS ADDRESSBOOK_HDRS
+        SCHEMAS
+        ${CMAKE_CURRENT_SOURCE_DIR}/addressbook.shark
+        OUTDIR
+        ${PROJECT_BINARY_DIR}
+        PREFIX
+        ${PROJECT_SOURCE_DIR}
+)
+
+kmcmake_cc_binary(
+        NAME addressbook
+        SOURCES
+        addressbook_main.cc
+        ${ADDRESSBOOK_SRCS}
+        ${ADDRESSBOOK_HDRS}
+        CXXOPTS
+        ${KMCMAKE_CXX_OPTIONS}
+        INCLUDES
+        ${PROJECT_BINARY_DIR}
+        LINKS
+        ${PROJECT_NAME}::shark_static
+        DEPS
+        shark::sharkc
+)

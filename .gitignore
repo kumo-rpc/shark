@@ -58,6 +58,10 @@ _skbuild
 **/xxd_gen.h
 **/xxd_gen.cc
 
+# shark_schema_generate under tests/ (IDE-friendly source-tree output)
+tests/**/*.sk.h
+tests/**/*.sk.cc
+
 # CPM (optional; lock file if written under source tree)
 cpm-package-lock.cmake
 refs

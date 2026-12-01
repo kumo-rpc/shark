@@ -18,7 +18,7 @@
 #include <shark/persist/wire/wire_deserializer.h>
 #include <shark/persist/wire/wire_serializer.h>
 #include <shark/persist/wire/wire_tag.h>
-#include <shark/schema/schema.sk.h>
+#include <tests/persist/messages.sk.h>
 
 #include <cstdint>
 #include <string>
@@ -49,26 +49,26 @@ turbo::Status deserialize_from_string(std::string_view bytes, Message* message) 
 }
 
 TEST(WireDeserializer, RoundTripSmallString) {
-    schema::Package original;
+    test::Package original;
     original.package = "hi";
     original.mark_package();
 
     const std::string bytes = serialize_to_string(original);
-    schema::Package decoded;
+    test::Package decoded;
     ASSERT_TRUE(deserialize_from_string(bytes, &decoded).ok());
     EXPECT_TRUE(decoded.has_package());
     EXPECT_EQ(decoded.package, "hi");
 }
 
 TEST(WireDeserializer, RoundTripInlineUint16AndBool) {
-    schema::Field original;
+    test::Field original;
     original.id = 3;
     original.mark_id();
     original.generic = true;
     original.mark_generic();
 
     const std::string bytes = serialize_to_string(original);
-    schema::Field decoded;
+    test::Field decoded;
     ASSERT_TRUE(deserialize_from_string(bytes, &decoded).ok());
     EXPECT_TRUE(decoded.has_id());
     EXPECT_EQ(decoded.id, 3);
@@ -77,21 +77,21 @@ TEST(WireDeserializer, RoundTripInlineUint16AndBool) {
 }
 
 TEST(WireDeserializer, RoundTripWidthDowngradeInt64) {
-    schema::ConstValue original;
+    test::ConstValue original;
     original.int_value = 257;
     original.mark_int_value();
 
     const std::string bytes = serialize_to_string(original);
     ASSERT_EQ(bytes.size(), 6u);
 
-    schema::ConstValue decoded;
+    test::ConstValue decoded;
     ASSERT_TRUE(deserialize_from_string(bytes, &decoded).ok());
     EXPECT_TRUE(decoded.has_int_value());
     EXPECT_EQ(decoded.int_value, 257);
 }
 
 TEST(WireDeserializer, RoundTripNestedMessage) {
-    schema::ConstStructField original;
+    test::ConstStructField original;
     original.field = "n";
     original.mark_field();
     original.value.string_value = "x";
@@ -99,7 +99,7 @@ TEST(WireDeserializer, RoundTripNestedMessage) {
     original.mark_value();
 
     const std::string bytes = serialize_to_string(original);
-    schema::ConstStructField decoded;
+    test::ConstStructField decoded;
     ASSERT_TRUE(deserialize_from_string(bytes, &decoded).ok());
     EXPECT_EQ(decoded.field, "n");
     EXPECT_TRUE(decoded.has_value());
@@ -108,12 +108,12 @@ TEST(WireDeserializer, RoundTripNestedMessage) {
 }
 
 TEST(WireDeserializer, RoundTripListOfStrings) {
-    schema::Package original;
+    test::Package original;
     original.leading_comments = {"a", "bc"};
     original.mark_leading_comments();
 
     const std::string bytes = serialize_to_string(original);
-    schema::Package decoded;
+    test::Package decoded;
     ASSERT_TRUE(deserialize_from_string(bytes, &decoded).ok());
     ASSERT_EQ(decoded.leading_comments.size(), 2u);
     EXPECT_EQ(decoded.leading_comments[0], "a");
@@ -121,17 +121,17 @@ TEST(WireDeserializer, RoundTripListOfStrings) {
 }
 
 TEST(WireDeserializer, EmptyMessage) {
-    schema::Package original;
+    test::Package original;
     const std::string bytes = serialize_to_string(original);
     EXPECT_TRUE(bytes.empty());
-    schema::Package decoded;
+    test::Package decoded;
     ASSERT_TRUE(deserialize_from_string(bytes, &decoded).ok());
     EXPECT_FALSE(decoded.has_package());
 }
 
 TEST(WireDeserializer, TruncatedTagFails) {
     const std::string bytes("\x01\x02", 2);
-    schema::Package decoded;
+    test::Package decoded;
     EXPECT_FALSE(deserialize_from_string(bytes, &decoded).ok());
 }
 
@@ -145,7 +145,7 @@ TEST(WireDeserializer, IllegalInlineAndWidthFails) {
     bytes.push_back(static_cast<char>(raw >> 16));
     bytes.push_back(static_cast<char>(raw >> 24));
 
-    schema::ConstValue decoded;
+    test::ConstValue decoded;
     EXPECT_FALSE(deserialize_from_string(bytes, &decoded).ok());
 }
 

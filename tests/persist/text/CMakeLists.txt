@@ -19,8 +19,25 @@ kmcmake_cc_test(
         SOURCES
         text_roundtrip_test.cc
         CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        DEPS
+        shark::persist_test_messages_static
         LINKS
+        shark::persist_test_messages_static
         ${PROJECT_NAME}::shark_static
-        ${PROJECT_NAME}::shark-parser_static
         GTest::gmock_main
+)
+
+kmcmake_cc_test(
+        NAME text_md_test
+        MODULE text
+        SOURCES
+        text_md_test.cc
+        CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        DEPS
+        shark::persist_test_messages_static
+        LINKS
+        shark::persist_test_messages_static
+        ${PROJECT_NAME}::shark_static
+        GTest::gmock_main
+        qtest::qtest_static
 )

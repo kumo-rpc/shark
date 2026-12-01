@@ -15,7 +15,7 @@
 
 #include <shark/persist/text/text_deserializer.h>
 #include <shark/persist/text/text_serializer.h>
-#include <shark/schema/schema.sk.h>
+#include <tests/persist/messages.sk.h>
 
 #include <string>
 
@@ -41,7 +41,7 @@ turbo::Status deserialize_text(std::string_view text, Message* message) {
 }
 
 TEST(TextPersist, RoundTripPackageScalarsAndStringList) {
-    schema::Package original;
+    test::Package original;
     original.package = "demo";
     original.mark_package();
     original.leading_comments = {"a", "bc"};
@@ -52,7 +52,7 @@ TEST(TextPersist, RoundTripPackageScalarsAndStringList) {
     EXPECT_NE(text.find("leading_comments: \"a\""), std::string::npos);
     EXPECT_NE(text.find("leading_comments: \"bc\""), std::string::npos);
 
-    schema::Package decoded;
+    test::Package decoded;
     ASSERT_TRUE(deserialize_text(text, &decoded).ok());
     EXPECT_EQ(decoded.package, "demo");
     ASSERT_EQ(decoded.leading_comments.size(), 2u);
@@ -61,7 +61,7 @@ TEST(TextPersist, RoundTripPackageScalarsAndStringList) {
 }
 
 TEST(TextPersist, RoundTripNestedStruct) {
-    schema::ConstIdent original;
+    test::ConstIdent original;
     original.name = "kRed";
     original.mark_name();
     original.enum_type = "Color";
@@ -70,7 +70,7 @@ TEST(TextPersist, RoundTripNestedStruct) {
     original.mark_enumerator();
 
     const std::string text = serialize_text(original);
-    schema::ConstIdent decoded;
+    test::ConstIdent decoded;
     ASSERT_TRUE(deserialize_text(text, &decoded).ok());
     EXPECT_EQ(decoded.name, "kRed");
     EXPECT_EQ(decoded.enum_type, "Color");
@@ -78,10 +78,10 @@ TEST(TextPersist, RoundTripNestedStruct) {
 }
 
 TEST(TextPersist, RoundTripRepeatedMessages) {
-    schema::Enum original;
+    test::Enum original;
     original.name = "Color";
     original.mark_name();
-    schema::EnumValue red;
+    test::EnumValue red;
     red.name = "RED";
     red.mark_name();
     red.full_name = "Color.RED";
@@ -90,7 +90,7 @@ TEST(TextPersist, RoundTripRepeatedMessages) {
     red.mark_full_name_without_package();
     red.value = 1;
     red.mark_value();
-    schema::EnumValue blue;
+    test::EnumValue blue;
     blue.name = "BLUE";
     blue.mark_name();
     blue.full_name = "Color.BLUE";
@@ -105,7 +105,7 @@ TEST(TextPersist, RoundTripRepeatedMessages) {
     const std::string text = serialize_text(original);
     EXPECT_NE(text.find("values {"), std::string::npos);
 
-    schema::Enum decoded;
+    test::Enum decoded;
     ASSERT_TRUE(deserialize_text(text, &decoded).ok()) << text;
     ASSERT_EQ(decoded.values.size(), 2u);
     EXPECT_EQ(decoded.values[0].name, "RED");
@@ -115,7 +115,7 @@ TEST(TextPersist, RoundTripRepeatedMessages) {
 }
 
 TEST(TextPersist, ShortRepeatedForm) {
-    schema::Package decoded;
+    test::Package decoded;
     ASSERT_TRUE(deserialize_text(
                     "package: \"x\"\nleading_comments: [\"a\", \"b\"]\n", &decoded)
                     .ok());
@@ -126,7 +126,7 @@ TEST(TextPersist, ShortRepeatedForm) {
 }
 
 TEST(TextPersist, UnknownFieldKept) {
-    schema::Package decoded;
+    test::Package decoded;
     ASSERT_TRUE(deserialize_text("package: \"x\"\nnope: 1\n", &decoded).ok());
     EXPECT_EQ(decoded.package, "x");
     EXPECT_FALSE(decoded.unknown_fields().empty());

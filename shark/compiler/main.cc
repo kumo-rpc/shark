@@ -47,15 +47,20 @@ bool is_cpp_lang(std::string_view lang) {
 
 int main(int argc, char** argv) {
     xcli::App app{"shark compiler"};
+    // Bind include to a local vector: turbo::Flag add_option forces expected(1) and
+    // cannot take repeated -I. Local vector uses expected_max_vector_size.
+    std::vector<std::string> includes;
     app.add_flag("-D,--debug", FLAGS_debug);
     app.add_option("-F,--file", FLAGS_file)->required()->check(reject_empty);
-    app.add_option("-I,--include", FLAGS_include)->required()->expected(-1)->check(reject_empty);
+    app.add_option("-I,--include", includes, "include search path")
+        ->required()
+        ->check(reject_empty);
     app.add_option("-l,--lang", FLAGS_lang)->required()->check(reject_empty);
     app.add_option("-o,--out", FLAGS_out)->required()->check(reject_empty);
     XCLI_PARSE(app, argc, argv);
 
+    turbo::SetFlag(&FLAGS_include, includes);
     const std::string& file = turbo::GetFlag(FLAGS_file);
-    const std::vector<std::string>& includes = turbo::GetFlag(FLAGS_include);
     if (turbo::GetFlag(FLAGS_debug)) {
         shark::common::clog_enable_debug();
     }

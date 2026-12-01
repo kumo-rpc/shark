@@ -7,3 +7,4 @@
 subdirs("wire")
 subdirs("toml")
 subdirs("text")
+subdirs("json")

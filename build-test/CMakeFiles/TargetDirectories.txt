@@ -43,6 +43,8 @@
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/io/CMakeFiles/install.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/io/CMakeFiles/install/local.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/io/CMakeFiles/install/strip.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/CMakeFiles/persist_test_messages_OBJECT.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/CMakeFiles/persist_test_messages_static.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/CMakeFiles/test.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/CMakeFiles/edit_cache.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/CMakeFiles/rebuild_cache.dir
@@ -65,6 +67,7 @@
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/wire/CMakeFiles/install/local.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/wire/CMakeFiles/install/strip.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/CMakeFiles/toml_toml_roundtrip_test.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/CMakeFiles/toml_toml_md_test.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/CMakeFiles/test.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/CMakeFiles/edit_cache.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/CMakeFiles/rebuild_cache.dir
@@ -73,6 +76,7 @@
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/CMakeFiles/install/local.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/CMakeFiles/install/strip.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CMakeFiles/text_text_roundtrip_test.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CMakeFiles/text_text_md_test.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CMakeFiles/test.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CMakeFiles/edit_cache.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CMakeFiles/rebuild_cache.dir
@@ -80,3 +84,11 @@
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CMakeFiles/install.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CMakeFiles/install/local.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CMakeFiles/install/strip.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/json_json_md_test.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/test.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/edit_cache.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/rebuild_cache.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/list_install_components.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/install.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/install/local.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/install/strip.dir

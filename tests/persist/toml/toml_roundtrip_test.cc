@@ -15,7 +15,7 @@
 
 #include <shark/persist/toml/toml_deserializer.h>
 #include <shark/persist/toml/toml_serializer.h>
-#include <shark/schema/schema.sk.h>
+#include <tests/persist/messages.sk.h>
 
 #include <string>
 
@@ -41,7 +41,7 @@ turbo::Status deserialize_toml(std::string_view text, Message* message) {
 }
 
 TEST(TomlPersist, RoundTripPackageScalarsAndStringList) {
-    schema::Package original;
+    test::Package original;
     original.package = "demo";
     original.mark_package();
     original.leading_comments = {"a", "bc"};
@@ -50,7 +50,7 @@ TEST(TomlPersist, RoundTripPackageScalarsAndStringList) {
     const std::string text = serialize_toml(original);
     EXPECT_NE(text.find("demo"), std::string::npos);
 
-    schema::Package decoded;
+    test::Package decoded;
     ASSERT_TRUE(deserialize_toml(text, &decoded).ok());
     EXPECT_EQ(decoded.package, "demo");
     ASSERT_EQ(decoded.leading_comments.size(), 2u);
@@ -59,7 +59,7 @@ TEST(TomlPersist, RoundTripPackageScalarsAndStringList) {
 }
 
 TEST(TomlPersist, RoundTripNestedStruct) {
-    schema::ConstIdent original;
+    test::ConstIdent original;
     original.name = "kRed";
     original.mark_name();
     original.enum_type = "Color";
@@ -68,7 +68,7 @@ TEST(TomlPersist, RoundTripNestedStruct) {
     original.mark_enumerator();
 
     const std::string text = serialize_toml(original);
-    schema::ConstIdent decoded;
+    test::ConstIdent decoded;
     ASSERT_TRUE(deserialize_toml(text, &decoded).ok());
     EXPECT_EQ(decoded.name, "kRed");
     EXPECT_EQ(decoded.enum_type, "Color");
@@ -76,10 +76,10 @@ TEST(TomlPersist, RoundTripNestedStruct) {
 }
 
 TEST(TomlPersist, RoundTripArrayOfTables) {
-    schema::Enum original;
+    test::Enum original;
     original.name = "Color";
     original.mark_name();
-    schema::EnumValue red;
+    test::EnumValue red;
     red.name = "RED";
     red.mark_name();
     red.full_name = "Color.RED";
@@ -88,7 +88,7 @@ TEST(TomlPersist, RoundTripArrayOfTables) {
     red.mark_full_name_without_package();
     red.value = 1;
     red.mark_value();
-    schema::EnumValue blue;
+    test::EnumValue blue;
     blue.name = "BLUE";
     blue.mark_name();
     blue.full_name = "Color.BLUE";
@@ -103,7 +103,7 @@ TEST(TomlPersist, RoundTripArrayOfTables) {
     const std::string text = serialize_toml(original);
     EXPECT_NE(text.find("[[values]]"), std::string::npos);
 
-    schema::Enum decoded;
+    test::Enum decoded;
     ASSERT_TRUE(deserialize_toml(text, &decoded).ok());
     ASSERT_EQ(decoded.values.size(), 2u);
     EXPECT_EQ(decoded.values[0].name, "RED");
@@ -113,12 +113,12 @@ TEST(TomlPersist, RoundTripArrayOfTables) {
 }
 
 TEST(TomlPersist, UnknownKeyFails) {
-    schema::Package decoded;
+    test::Package decoded;
     EXPECT_FALSE(deserialize_toml("package = \"x\"\nnope = 1\n", &decoded).ok());
 }
 
 TEST(TomlPersist, ParseErrorFails) {
-    schema::Package decoded;
+    test::Package decoded;
     EXPECT_FALSE(deserialize_toml("package = ", &decoded).ok());
 }
 
