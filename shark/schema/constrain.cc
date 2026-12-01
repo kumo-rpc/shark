@@ -229,6 +229,7 @@ namespace shark {
             instance->aliases_ = generic->aliases_;
             instance->phy_type_ = generic->phy_type_;
             instance->generic_ = generic->generic_;
+            instance->is_type_ = generic->is_type_;
             instance->parameters_ = generic->parameters_;
             instance->is_union_ = generic->is_union_;
             instance->container_ = generic->container_;

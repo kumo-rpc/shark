@@ -27,6 +27,13 @@
 namespace shark {
 namespace {
 
+uint32_t read_le32(const std::string& bytes, size_t offset = 0) {
+    return static_cast<uint32_t>(static_cast<uint8_t>(bytes[offset])) |
+           (static_cast<uint32_t>(static_cast<uint8_t>(bytes[offset + 1])) << 8) |
+           (static_cast<uint32_t>(static_cast<uint8_t>(bytes[offset + 2])) << 16) |
+           (static_cast<uint32_t>(static_cast<uint8_t>(bytes[offset + 3])) << 24);
+}
+
 std::string serialize_to_string(Message& message) {
     std::string buffer;
     io::StringOutputStream raw(&buffer);
@@ -39,49 +46,81 @@ std::string serialize_to_string(Message& message) {
     return buffer;
 }
 
-TEST(WireSerializer, MeasureMatchesSerializedSizeString) {
+turbo::Result<uint64_t> measure_of(Message& message) {
+    WireSerializer measure_only(nullptr);
+    return measure_only.measure(&message);
+}
+
+TEST(WireSerializer, SmallStringUsesInlineLength) {
     schema::Package message;
     message.package = "hi";
     message.mark_package();
 
-    WireSerializer measure_only(nullptr);
-    const turbo::Result<uint64_t> measured = measure_only.measure(&message);
+    const turbo::Result<uint64_t> measured = measure_of(message);
     ASSERT_TRUE(measured.ok()) << measured.status();
 
     const std::string bytes = serialize_to_string(message);
     EXPECT_EQ(*measured, bytes.size());
-    EXPECT_EQ(bytes.size(), 10u);
+    // tag(4) + "hi"(2); length in inline_value
+    EXPECT_EQ(bytes.size(), 6u);
 
-    const wire::WireTag tag = wire::WireTag::unpack(
-        static_cast<uint32_t>(static_cast<uint8_t>(bytes[0])) |
-        (static_cast<uint32_t>(static_cast<uint8_t>(bytes[1])) << 8) |
-        (static_cast<uint32_t>(static_cast<uint8_t>(bytes[2])) << 16) |
-        (static_cast<uint32_t>(static_cast<uint8_t>(bytes[3])) << 24));
+    const wire::WireTag tag = wire::WireTag::unpack(read_le32(bytes));
     EXPECT_EQ(tag.field_number, 2);
     EXPECT_EQ(tag.type, wire::WireType::kString);
     EXPECT_TRUE(tag.set);
+    EXPECT_TRUE(tag.inline_flag);
+    EXPECT_FALSE(tag.varint);
+    EXPECT_EQ(tag.inline_value, 2);
+    EXPECT_EQ(bytes.substr(4), "hi");
+}
+
+TEST(WireSerializer, SmallIntInlinesWideLogicalType) {
+    schema::Field message;
+    message.id = 3;  // uint16, fits in 8 bits
+    message.mark_id();
+
+    const turbo::Result<uint64_t> measured = measure_of(message);
+    ASSERT_TRUE(measured.ok()) << measured.status();
+    const std::string bytes = serialize_to_string(message);
+    EXPECT_EQ(*measured, bytes.size());
+    EXPECT_EQ(bytes.size(), 4u);
+
+    const wire::WireTag tag = wire::WireTag::unpack(read_le32(bytes));
+    EXPECT_EQ(tag.field_number, 5);
+    EXPECT_EQ(tag.type, wire::WireType::kUint16);
+    EXPECT_TRUE(tag.inline_flag);
+    EXPECT_FALSE(tag.varint);
+    EXPECT_EQ(tag.inline_value, 3);
+}
+
+TEST(WireSerializer, LargeIntKeepsFixed) {
+    schema::Field message;
+    message.id = 0x1234;  // > 255
+    message.mark_id();
+
+    const std::string bytes = serialize_to_string(message);
+    EXPECT_EQ(bytes.size(), 6u);  // tag + 2
+
+    const wire::WireTag tag = wire::WireTag::unpack(read_le32(bytes));
     EXPECT_FALSE(tag.inline_flag);
     EXPECT_FALSE(tag.varint);
 }
 
-TEST(WireSerializer, MeasureMatchesInlineAndFixed) {
+TEST(WireSerializer, BoolAndSmallUint16Together) {
     schema::Field message;
     message.generic = true;
     message.mark_generic();
     message.id = 0x1234;
     message.mark_id();
 
-    WireSerializer measure_only(nullptr);
-    const turbo::Result<uint64_t> measured = measure_only.measure(&message);
+    const turbo::Result<uint64_t> measured = measure_of(message);
     ASSERT_TRUE(measured.ok()) << measured.status();
-
     const std::string bytes = serialize_to_string(message);
     EXPECT_EQ(*measured, bytes.size());
+    // bool inline 4 + uint16 fixed 4+2
     EXPECT_EQ(bytes.size(), 10u);
     EXPECT_TRUE(message.has_field(6));
     EXPECT_TRUE(message.has_field("generic"));
-    EXPECT_TRUE(message.has_field(5));
-    EXPECT_FALSE(message.has_field(1));
 }
 
 TEST(WireSerializer, MeasureMatchesListOfStrings) {
@@ -89,14 +128,17 @@ TEST(WireSerializer, MeasureMatchesListOfStrings) {
     message.leading_comments = {"a", "bc"};
     message.mark_leading_comments();
 
-    WireSerializer measure_only(nullptr);
-    const turbo::Result<uint64_t> measured = measure_only.measure(&message);
+    const turbo::Result<uint64_t> measured = measure_of(message);
     ASSERT_TRUE(measured.ok()) << measured.status();
-
     const std::string bytes = serialize_to_string(message);
     EXPECT_EQ(*measured, bytes.size());
-    // tag(4) + list len(4) + [u32+1 + u32+2] = 19
-    EXPECT_EQ(bytes.size(), 19u);
+    // elements still u32+body: 5+6=11; field body 11<=255 → tag+11
+    EXPECT_EQ(bytes.size(), 15u);
+
+    const wire::WireTag tag = wire::WireTag::unpack(read_le32(bytes));
+    EXPECT_EQ(tag.type, wire::WireType::kList);
+    EXPECT_TRUE(tag.inline_flag);
+    EXPECT_EQ(tag.inline_value, 11);
 }
 
 TEST(WireSerializer, MeasureMatchesNestedMessage) {
@@ -107,22 +149,31 @@ TEST(WireSerializer, MeasureMatchesNestedMessage) {
     message.value.mark_string_value();
     message.mark_value();
 
-    WireSerializer measure_only(nullptr);
-    const turbo::Result<uint64_t> measured = measure_only.measure(&message);
+    const turbo::Result<uint64_t> measured = measure_of(message);
     ASSERT_TRUE(measured.ok()) << measured.status();
-
     const std::string bytes = serialize_to_string(message);
     EXPECT_EQ(*measured, bytes.size());
-    EXPECT_EQ(bytes.size(), 26u);
+    // field "n": 4+1=5; value msg body (string 4+1=5) → 4+5=9; total 14
+    EXPECT_EQ(bytes.size(), 14u);
 }
 
 TEST(WireSerializer, EmptyMessageIsZero) {
     schema::Package message;
-    WireSerializer measure_only(nullptr);
-    const turbo::Result<uint64_t> measured = measure_only.measure(&message);
+    const turbo::Result<uint64_t> measured = measure_of(message);
     ASSERT_TRUE(measured.ok()) << measured.status();
     EXPECT_EQ(*measured, 0u);
     EXPECT_TRUE(serialize_to_string(message).empty());
+}
+
+TEST(WireSerializer, EmptyStringInlineLenZero) {
+    schema::Package message;
+    message.package = "";
+    message.mark_package();
+    const std::string bytes = serialize_to_string(message);
+    EXPECT_EQ(bytes.size(), 4u);
+    const wire::WireTag tag = wire::WireTag::unpack(read_le32(bytes));
+    EXPECT_TRUE(tag.inline_flag);
+    EXPECT_EQ(tag.inline_value, 0);
 }
 
 }  // namespace

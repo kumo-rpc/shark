@@ -151,8 +151,12 @@ namespace shark::wire {
             return wire_plan_for_enum_underlying(enumeration->underlying());
         }
         if (const SchemaStruct* structured = schema_type->as_struct()) {
+            const PhysicalType phy = schema_type->phy_type();
+            if (phy == PhysicalType::LIST || phy == PhysicalType::SET || phy == PhysicalType::MAP) {
+                return wire_plan_for_physical(phy);
+            }
             if (structured->is_type()) {
-                return wire_plan_for_physical(schema_type->phy_type());
+                return wire_plan_for_physical(phy);
             }
             return make_length_delimited(WireType::kMessage);
         }

@@ -17,6 +17,7 @@
 
 #include <shark/io/coded_stream.h>
 #include <shark/persist.h>
+#include <shark/persist/wire/wire_decide.h>
 #include <shark/persist/wire/wire_plan.h>
 #include <shark/persist/wire/wire_tag.h>
 
@@ -70,6 +71,9 @@ namespace shark {
         turbo::Status emit_u64(uint64_t value);
         turbo::Status write_inline_field(wire::WireType type, uint8_t value);
         turbo::Status write_fixed_field(wire::WireType type, const void* data, size_t size);
+        turbo::Status write_integer_field(wire::WireType logical_type,
+                                          const wire::IntegerEncodeDecision& decision,
+                                          const void* fixed_bytes);
         turbo::Status write_length_delimited_bytes(wire::WireType type, std::string_view data);
         [[nodiscard]] bool measuring() const { return size_sink_ != nullptr; }
 

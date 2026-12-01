@@ -25,21 +25,14 @@ on the wire). The logical layout (bit 0 = LSB) is:
 
 | Field           | Bits      | Width | Meaning |
 |-----------------|-----------|-------|---------|
-| `inline_value`  | `[7:0]`   | 8     | Inline payload when `I == 1` (bool / small integer). Ignored when `I == 0`. |
-| `I` (inline)    | `[8]`     | 1     | `1` = value is carried in `inline_value` (no following payload for that scalar). `0` = a payload follows the tag. |
-| `S` (set)       | `[9]`     | 1     | Presence relative to SQL-style NULL (see below). |
-| `V` (varint)    | `[10]`    | 1     | Payload encoding mode when `I == 0` (reserved; **v1 always writes `V = 0`**). |
-| `type`          | `[15:11]` | 5     | Logical / physical kind (0–31). |
+| `inline_value`  | `[7:0]`   | **8 bits** | When `I == 1`: scalar value, or length of a short length-delimited body (0–255). Ignored when `I == 0`. |
+| `I` (inline)    | `[8]`     | 1     | See encode rules below. |
+| `S` (set)       | `[9]`     | 1     | Presence relative to SQL-style NULL. |
+| `V` (varint)    | `[10]`    | 1     | Reserved for a later varint pass; **current writers always set `V = 0`**. |
+| `type`          | `[15:11]` | 5     | Logical kind (kept even when value is inlined). |
 | `field_number`  | `[31:16]` | 16    | Schema field id (`uint16_t`). |
 
-Byte order on the wire (address increasing left → right):
-
-```text
-  +------+------+------+------+
-  |  b0  |  b1  |  b2  |  b3  |   little-endian uint32
-  +------+------+------+------+
-     ^LSB                  MSB^
-```
+**Rule:** whenever `I == 1`, writers must set `V == 0` (inline path is never varint-compressed).
 
 ### Set flag (`S`) vs omission
 
@@ -51,101 +44,78 @@ Byte order on the wire (address increasing left → right):
 
 ### Inline (`I`) and varint (`V`)
 
-| `S` | `I` | `V` | Meaning (v1) |
-|-----|-----|-----|--------------|
+| `S` | `I` | `V` | Meaning |
+|-----|-----|-----|---------|
 | 0   | *   | *   | Explicit NULL; no payload. |
-| 1   | 1   | 0   | Value in `inline_value` (bool / int8 / uint8). |
-| 1   | 0   | 0   | Fixed-width or length-delimited payload after the tag. |
-| 1   | 0   | 1   | Reserved (varint); **not produced by v1 writers**. |
+| 1   | 1   | 0   | Inline: see payload rules (`inline_value` holds value or short length). |
+| 1   | 0   | 0   | Fixed-width or `u32` length-delimited payload after the tag. |
+| 1   | 0   | 1   | Reserved (varint); **not used in this stage**. |
 
-## v1 payload rules
+## Payload rules (current writers)
 
-v1 does **not** use varint or zigzag. Integers are either inline (1-byte kinds) or
-fixed little-endian widths.
+`type` in the tag is always the **logical** type. Whether a field is inlined depends on the **value** (integers) or **body size** (length-delimited).
 
-| Type | `I` | Payload when `S == 1` |
-|------|-----|------------------------|
-| bool / int8 / uint8 | 1 | none (`inline_value`) |
-| int16 / uint16 | 0 | 2 bytes LE |
-| int32 / uint32 / float32 | 0 | 4 bytes LE |
-| int64 / uint64 / float64 | 0 | 8 bytes LE |
-| int128 / uint128 | 0 | 16 bytes LE |
-| string / bytes | 0 | **u32 LE length** + raw bytes |
-| message | 0 | **u32 LE length** + child wire bytes |
-| list / set / map | 0 | **u32 LE length** + element stream |
-| enum | follows underlying integer | same as that integer |
-
-`WireType` and schema `PhysicalType` differ for struct/message (`STRUCT=15` vs
-`kMessage=16`); encoding uses an explicit mapping (`wire_plan.h`).
-
-### Length-delimited layout
+| Case | `I` | `V` | `inline_value` | Following payload |
+|------|-----|-----|----------------|-------------------|
+| bool / int8 / uint8 | 1 | 0 | value | none |
+| any integer whose value fits signed `[-128,127]` or unsigned `[0,255]` | 1 | 0 | 8-bit two's complement or raw byte | none; decoder widens using `type` |
+| integer that does not fit 8 bits | 0 | 0 | 0 | fixed LE 2/4/8/16 (by logical width) |
+| float32 / float64 | 0 | 0 | 0 | fixed 4 / 8 |
+| string / bytes / message / list / set / map with `body_len ≤ 255` | 1 | 0 | **`body_len` as u8** | exactly `body_len` bytes (**no** `u32` length) |
+| same kinds with `body_len > 255` | 0 | 0 | 0 | **u32 LE length** + body |
+| enum | same as underlying integer | | | |
 
 ```text
-  |<---- 4-byte tag ---->|<-- u32 LE len -->|<----- len bytes ----->|
-  +----------------------+------------------+-----------------------+
-  | field|type|V=0|S=1|I=0|   body size     |  string / msg / list  |
-  +----------------------+------------------+-----------------------+
+  Small string/message (len=2):
+
+  |<---- 4-byte tag I=1 ---->|<-- 2 bytes -->|
+  +--------------------------+---------------+
+  | ... inline_value=2       |     body      |
+  +--------------------------+---------------+
+
+  Large length-delimited (len>255):
+
+  |<---- 4-byte tag I=0 ---->|<-- u32 LE -->|<-- body -->|
+  +--------------------------+--------------+------------+
 ```
 
-`len` is the number of **following content bytes**, not element count.
+`body_len` is the number of **content bytes**, not element count.
 
 ## Containers
 
-Inside a list/set/map body, elements have **no field tag**. Encoding matches the
-field value with the outer tag stripped:
-
-| Element kind | On the wire |
-|--------------|-------------|
-| bool / int8 / uint8 | 1 raw byte |
-| fixed integer / float | N-byte LE |
-| string / bytes / message / nested list|set|map | u32 LE length + content |
-| map entry | `key_payload` then `value_payload` |
+Inside a list/set/map body, elements have **no field tag**. Element encoding for this
+stage: bool/i8/u8 → 1 byte; other integers/floats → fixed width; nested
+string/message/list → `u32` + content (field-level short-inline applies only to
+**tagged** fields).
 
 ## Sizing (`Serializer::measure`)
 
-Wire `measure` walks the same encode path as `serialize` (via TypeInfo-driven
-`Message::serialize`) and sums:
+Same decisions as `serialize`:
 
 ```text
-per written field: 4 (tag) + payload bytes (0 if inline; N if fixed; 4+body if len-delimited)
-+ unknown field raw blobs (already full tag+payload)
+per written field: 4 (tag)
+  + 0 if scalar inline
+  + N if fixed N
+  + body_len if short length-delimited inline
+  + 4 + body_len if u32 length-delimited
++ unknown field raw blobs
 ```
 
-Nested message/list fields: `body = measure(child)` then on write
-`write_u32(body)` + serialize child (two passes, no body copy buffer).
+## WireType (5-bit)
 
-## WireType (5-bit placeholders)
+| Code | Name | Notes |
+|------|------|-------|
+| 0 | `kVoid` | |
+| 1 | `kBool` | often inline |
+| 2–3 | `kInt8` / `kUint8` | always inline |
+| 4–11 | wider integers | inline if value fits 8 bits; else fixed |
+| 12–13 | floats | fixed |
+| 14–19 | string/bytes/message/list/set/map | short body → inline length |
 
-Helpers: `shark/persist/wire/wire_tag.h` (`shark::wire::WireTag`).
-
-| Code | Name        | Notes |
-|------|-------------|-------|
-| 0    | `kVoid`     | placeholder |
-| 1    | `kBool`     | v1: `I=1` |
-| 2    | `kInt8`     | v1: `I=1` |
-| 3    | `kUint8`    | v1: `I=1` |
-| 4    | `kInt16`    | fixed 2 |
-| 5    | `kUint16`   | fixed 2 |
-| 6    | `kInt32`    | fixed 4 |
-| 7    | `kUint32`   | fixed 4 |
-| 8    | `kInt64`    | fixed 8 |
-| 9    | `kUint64`   | fixed 8 |
-| 10   | `kInt128`   | fixed 16 |
-| 11   | `kUint128`  | fixed 16 |
-| 12   | `kFloat32`  | fixed 4 |
-| 13   | `kFloat64`  | fixed 8 |
-| 14   | `kString`   | length-delimited |
-| 15   | `kBytes`    | length-delimited |
-| 16   | `kMessage`  | length-delimited |
-| 17   | `kList`     | length-delimited |
-| 18   | `kSet`      | length-delimited |
-| 19   | `kMap`      | length-delimited |
-| 20–31 | reserved   | |
+Helpers: `wire_tag.h`, `wire_plan.h`, `wire_decide.h`.
 
 ## Notes
 
-- Tags are always 4 bytes; the tag word itself is never varint-compressed.
-- Unknown fields: retain the full 4-byte tag plus any payload so serialize can
-  write them back unchanged.
-- Future versions may enable `V=1` / zigzag via serializer options; v1 writers
-  keep `V=0` and fixed/inline only.
+- Tags are always 4 bytes.
+- Unknown fields: retain full tag + payload for round-trip.
+- Varint (`V=1`) is intentionally out of scope for this stage.

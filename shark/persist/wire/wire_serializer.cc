@@ -16,6 +16,7 @@
 #include <shark/persist/wire/wire_serializer.h>
 
 #include <shark/message.h>
+#include <shark/persist/wire/wire_decide.h>
 #include <shark/schema/schema_pool_api.h>
 
 #include <cstring>
@@ -192,21 +193,63 @@ turbo::Status WireSerializer::write_fixed_field(wire::WireType type, const void*
     return emit_raw(data, size);
 }
 
-turbo::Status WireSerializer::write_length_delimited_bytes(wire::WireType type, std::string_view data) {
-    if (data.size() > std::numeric_limits<uint32_t>::max()) {
-        return turbo::invalid_argument_error("wire length-delimited value too large");
-    }
+turbo::Status WireSerializer::write_integer_field(wire::WireType logical_type,
+                                                  const wire::IntegerEncodeDecision& decision,
+                                                  const void* fixed_bytes) {
     if (!stack_.empty() && stack_.back().in_field) {
         if (!stack_.back().field_plan.ok()) {
             return turbo::failed_precondition_error("wire field type is unbound");
         }
-        turbo::Status status = emit_tag(
-            wire::WireTag::make_payload(stack_.back().field_id, stack_.back().field_plan.type));
+        const wire::WireType tag_type = stack_.back().field_plan.type;
+        if (decision.kind == wire::IntegerEncodeKind::kInline) {
+            return emit_tag(
+                wire::WireTag::make_inline(stack_.back().field_id, tag_type, decision.inline_value));
+        }
+        turbo::Status status =
+            emit_tag(wire::WireTag::make_payload(stack_.back().field_id, tag_type));
         if (!status.ok()) {
             return status;
         }
+        return emit_raw(fixed_bytes, decision.fixed_size);
+    }
+    if (decision.kind == wire::IntegerEncodeKind::kInline) {
+        return emit_raw(&decision.inline_value, 1);
+    }
+    (void)logical_type;
+    return emit_raw(fixed_bytes, decision.fixed_size);
+}
+
+turbo::Status WireSerializer::write_length_delimited_bytes(wire::WireType type,
+                                                           std::string_view data) {
+    if (data.size() > std::numeric_limits<uint32_t>::max()) {
+        return turbo::invalid_argument_error("wire length-delimited value too large");
+    }
+    const wire::LengthEncodeDecision decision = wire::decide_length_delimited(data.size());
+    if (!stack_.empty() && stack_.back().in_field) {
+        if (!stack_.back().field_plan.ok()) {
+            return turbo::failed_precondition_error("wire field type is unbound");
+        }
+        const wire::WireType tag_type = stack_.back().field_plan.type;
+        if (decision.kind == wire::LengthEncodeKind::kInlineLength) {
+            turbo::Status status = emit_tag(wire::WireTag::make_inline(
+                stack_.back().field_id, tag_type, static_cast<uint8_t>(decision.body_len)));
+            if (!status.ok()) {
+                return status;
+            }
+            return emit_raw(data.data(), data.size());
+        }
+        turbo::Status status = emit_tag(wire::WireTag::make_payload(stack_.back().field_id, tag_type));
+        if (!status.ok()) {
+            return status;
+        }
+        status = emit_u32(static_cast<uint32_t>(data.size()));
+        if (!status.ok()) {
+            return status;
+        }
+        return emit_raw(data.data(), data.size());
     }
     (void)type;
+    // Untagged element: always u32 + body in this stage.
     turbo::Status status = emit_u32(static_cast<uint32_t>(data.size()));
     if (!status.ok()) {
         return status;
@@ -227,51 +270,65 @@ turbo::Status WireSerializer::write_field(uint8_t value) {
 }
 
 turbo::Status WireSerializer::write_field(int16_t value) {
+    const wire::IntegerEncodeDecision decision =
+        wire::decide_signed_integer(value, /*fixed_width=*/2);
     uint8_t bytes[2];
     store_le16(bytes, static_cast<uint16_t>(value));
-    return write_fixed_field(wire::WireType::kInt16, bytes, 2);
+    return write_integer_field(wire::WireType::kInt16, decision, bytes);
 }
 
 turbo::Status WireSerializer::write_field(uint16_t value) {
+    const wire::IntegerEncodeDecision decision =
+        wire::decide_unsigned_integer(value, /*fixed_width=*/2);
     uint8_t bytes[2];
     store_le16(bytes, value);
-    return write_fixed_field(wire::WireType::kUint16, bytes, 2);
+    return write_integer_field(wire::WireType::kUint16, decision, bytes);
 }
 
 turbo::Status WireSerializer::write_field(int32_t value) {
+    const wire::IntegerEncodeDecision decision =
+        wire::decide_signed_integer(value, /*fixed_width=*/4);
     uint8_t bytes[4];
     store_le32(bytes, static_cast<uint32_t>(value));
-    return write_fixed_field(wire::WireType::kInt32, bytes, 4);
+    return write_integer_field(wire::WireType::kInt32, decision, bytes);
 }
 
 turbo::Status WireSerializer::write_field(uint32_t value) {
+    const wire::IntegerEncodeDecision decision =
+        wire::decide_unsigned_integer(value, /*fixed_width=*/4);
     uint8_t bytes[4];
     store_le32(bytes, value);
-    return write_fixed_field(wire::WireType::kUint32, bytes, 4);
+    return write_integer_field(wire::WireType::kUint32, decision, bytes);
 }
 
 turbo::Status WireSerializer::write_field(int64_t value) {
+    const wire::IntegerEncodeDecision decision =
+        wire::decide_signed_integer(value, /*fixed_width=*/8);
     uint8_t bytes[8];
     store_le64(bytes, static_cast<uint64_t>(value));
-    return write_fixed_field(wire::WireType::kInt64, bytes, 8);
+    return write_integer_field(wire::WireType::kInt64, decision, bytes);
 }
 
 turbo::Status WireSerializer::write_field(uint64_t value) {
+    const wire::IntegerEncodeDecision decision =
+        wire::decide_unsigned_integer(value, /*fixed_width=*/8);
     uint8_t bytes[8];
     store_le64(bytes, value);
-    return write_fixed_field(wire::WireType::kUint64, bytes, 8);
+    return write_integer_field(wire::WireType::kUint64, decision, bytes);
 }
 
 turbo::Status WireSerializer::write_field(__int128 value) {
+    const wire::IntegerEncodeDecision decision = wire::decide_signed128(value);
     uint8_t bytes[16];
     store_i128(bytes, static_cast<unsigned __int128>(value));
-    return write_fixed_field(wire::WireType::kInt128, bytes, 16);
+    return write_integer_field(wire::WireType::kInt128, decision, bytes);
 }
 
 turbo::Status WireSerializer::write_field(unsigned __int128 value) {
+    const wire::IntegerEncodeDecision decision = wire::decide_unsigned128(value);
     uint8_t bytes[16];
     store_i128(bytes, value);
-    return write_fixed_field(wire::WireType::kUint128, bytes, 16);
+    return write_integer_field(wire::WireType::kUint128, decision, bytes);
 }
 
 turbo::Status WireSerializer::write_field(float value) {
@@ -317,16 +374,33 @@ turbo::Status WireSerializer::write_field(const Message& value) {
         return turbo::invalid_argument_error("wire nested message too large");
     }
 
+    const wire::LengthEncodeDecision decision = wire::decide_length_delimited(*body);
+
     if (tagged) {
-        turbo::Status status = emit_tag(wire::WireTag::make_payload(stack_.back().field_id, type));
+        if (decision.kind == wire::LengthEncodeKind::kInlineLength) {
+            turbo::Status status = emit_tag(wire::WireTag::make_inline(
+                stack_.back().field_id, type, static_cast<uint8_t>(decision.body_len)));
+            if (!status.ok()) {
+                return status;
+            }
+        } else {
+            turbo::Status status = emit_tag(wire::WireTag::make_payload(stack_.back().field_id, type));
+            if (!status.ok()) {
+                return status;
+            }
+            status = emit_u32(static_cast<uint32_t>(*body));
+            if (!status.ok()) {
+                return status;
+            }
+        }
+    } else {
+        // Untagged element: always u32 + body.
+        turbo::Status status = emit_u32(static_cast<uint32_t>(*body));
         if (!status.ok()) {
             return status;
         }
     }
-    turbo::Status status = emit_u32(static_cast<uint32_t>(*body));
-    if (!status.ok()) {
-        return status;
-    }
+
     if (measuring()) {
         *size_sink_ += *body;
         return turbo::ok_status();
@@ -336,7 +410,7 @@ turbo::Status WireSerializer::write_field(const Message& value) {
     if (tagged) {
         stack_.back().in_field = false;
     }
-    status = const_cast<Message&>(value).serialize(this);
+    turbo::Status status = const_cast<Message&>(value).serialize(this);
     if (previous_in_field) {
         stack_.back().in_field = true;
     }

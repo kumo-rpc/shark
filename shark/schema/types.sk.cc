@@ -3144,15 +3144,24 @@ namespace shark {
     extern const FileTable shark_schema_table_shark_schema_types_shark_shark___builtin = {nullptr, 0, shark_schema_load_shark_schema_types_shark_shark___builtin};
     FileBase* shark_schema_load_shark_schema_types_shark_shark___builtin() {
         static FileBase* loaded = nullptr;
-        static bool once = false;
-        if (once) {
+        if (loaded != nullptr) {
             return loaded;
         }
-        once = true;
+        // Retry until success: other TUs may call us before this File static is constructed.
+        if (!shark_schema_shark_schema_types_shark_shark___builtin.has_path() ||
+            shark_schema_shark_schema_types_shark_shark___builtin.path.empty()) {
+            return nullptr;
+        }
+        static bool in_progress = false;
+        if (in_progress) {
+            return nullptr;
+        }
+        in_progress = true;
         for (int i = 0; i < shark_schema_table_shark_schema_types_shark_shark___builtin.dep_count; ++i) {
             shark_schema_table_shark_schema_types_shark_shark___builtin.deps[i]->load();
         }
         loaded = load_generated_file(&shark_schema_shark_schema_types_shark_shark___builtin);
+        in_progress = false;
         return loaded;
     }
     static const bool shark_schema_init_shark_schema_types_shark_shark___builtin = (shark_schema_load_shark_schema_types_shark_shark___builtin(), true);

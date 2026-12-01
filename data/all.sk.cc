@@ -4193,15 +4193,24 @@ namespace shark {
     extern const FileTable shark_schema_table_data_all_shark_shark_parser = {shark_schema_deps_data_all_shark_shark_parser, 2, shark_schema_load_data_all_shark_shark_parser};
     FileBase* shark_schema_load_data_all_shark_shark_parser() {
         static FileBase* loaded = nullptr;
-        static bool once = false;
-        if (once) {
+        if (loaded != nullptr) {
             return loaded;
         }
-        once = true;
+        // Retry until success: other TUs may call us before this File static is constructed.
+        if (!shark_schema_data_all_shark_shark_parser.has_path() ||
+            shark_schema_data_all_shark_shark_parser.path.empty()) {
+            return nullptr;
+        }
+        static bool in_progress = false;
+        if (in_progress) {
+            return nullptr;
+        }
+        in_progress = true;
         for (int i = 0; i < shark_schema_table_data_all_shark_shark_parser.dep_count; ++i) {
             shark_schema_table_data_all_shark_shark_parser.deps[i]->load();
         }
         loaded = load_generated_file(&shark_schema_data_all_shark_shark_parser);
+        in_progress = false;
         return loaded;
     }
     static const bool shark_schema_init_data_all_shark_shark_parser = (shark_schema_load_data_all_shark_shark_parser(), true);

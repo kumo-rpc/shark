@@ -47,6 +47,17 @@ kmcmake_cc_test(
 )
 
 kmcmake_cc_test(
+        NAME wire_decide_test
+        MODULE wire
+        SOURCES
+        wire_decide_test.cc
+        CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        LINKS
+        ${PROJECT_NAME}::shark_static
+        GTest::gmock_main
+)
+
+kmcmake_cc_test(
         NAME wire_serializer_test
         MODULE wire
         SOURCES
