@@ -52,11 +52,6 @@ namespace shark {
         turbo::Status container_next() override;
         void container_done_element() override;
 
-        [[nodiscard]] bool current_is_array() const override;
-        [[nodiscard]] std::size_t current_array_size() const override;
-        turbo::Status push_array_element(std::size_t index) override;
-        void pop_value() override;
-
     private:
         turbo::Status read_struct(Message* msg);
         turbo::Status read_container_message(Message* msg);

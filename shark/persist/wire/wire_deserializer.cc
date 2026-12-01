@@ -439,20 +439,6 @@ turbo::Status WireDeserializer::container_next() {
 
 void WireDeserializer::container_done_element() {}
 
-bool WireDeserializer::current_is_array() const {
-    return false;
-}
-
-std::size_t WireDeserializer::current_array_size() const {
-    return 0;
-}
-
-turbo::Status WireDeserializer::push_array_element(std::size_t) {
-    return turbo::unimplemented_error("wire does not support indexed arrays");
-}
-
-void WireDeserializer::pop_value() {}
-
 turbo::Status WireDeserializer::read_field(bool* value) {
     if (value == nullptr) {
         return turbo::invalid_argument_error("wire bool output is missing");

@@ -85,17 +85,11 @@ namespace shark {
         virtual turbo::Status read_field(std::string* value) = 0;
         virtual turbo::Status read_field(Message* value) = 0;
 
-        // Sequential container iteration (list/set/map body).
-        // JSON: indexed array; Wire: bytes remaining under the current limit.
+        // Sequential / streaming iteration over a list/set/map body.
+        // Formats may implement this via indexed arrays (JSON) or byte limits (wire).
         [[nodiscard]] virtual bool container_has_more() const = 0;
         virtual turbo::Status container_next() = 0;
         virtual void container_done_element() = 0;
-
-        // JSON array helpers (also used to implement container_* above).
-        [[nodiscard]] virtual bool current_is_array() const = 0;
-        [[nodiscard]] virtual std::size_t current_array_size() const = 0;
-        virtual turbo::Status push_array_element(std::size_t index) = 0;
-        virtual void pop_value() = 0;
     };
 
 }  // namespace shark

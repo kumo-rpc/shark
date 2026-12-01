@@ -54,11 +54,6 @@ namespace shark {
         turbo::Status container_next() override;
         void container_done_element() override;
 
-        [[nodiscard]] bool current_is_array() const override;
-        [[nodiscard]] std::size_t current_array_size() const override;
-        turbo::Status push_array_element(std::size_t index) override;
-        void pop_value() override;
-
     private:
         struct Frame {
             std::string_view value;
@@ -70,6 +65,12 @@ namespace shark {
         [[nodiscard]] std::string_view current() const;
         turbo::Status ensure_array_elements();
         turbo::Status read_object(Message* msg);
+
+        // JSON array helpers used only to implement container_*.
+        [[nodiscard]] bool current_is_array() const;
+        [[nodiscard]] std::size_t current_array_size() const;
+        turbo::Status push_array_element(std::size_t index);
+        void pop_value();
 
         std::string input_;
         std::vector<Frame> stack_;
