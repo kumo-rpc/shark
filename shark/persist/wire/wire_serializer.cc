@@ -205,18 +205,27 @@ turbo::Status WireSerializer::write_integer_field(wire::WireType logical_type,
             return emit_tag(
                 wire::WireTag::make_inline(stack_.back().field_id, tag_type, decision.inline_value));
         }
+        if (decision.kind == wire::IntegerEncodeKind::kWidth) {
+            turbo::Status status = emit_tag(wire::WireTag::make_width(
+                stack_.back().field_id, tag_type, decision.inline_value));
+            if (!status.ok()) {
+                return status;
+            }
+            return emit_raw(fixed_bytes, decision.payload_size);
+        }
         turbo::Status status =
             emit_tag(wire::WireTag::make_payload(stack_.back().field_id, tag_type));
         if (!status.ok()) {
             return status;
         }
-        return emit_raw(fixed_bytes, decision.fixed_size);
+        return emit_raw(fixed_bytes, decision.payload_size);
     }
     if (decision.kind == wire::IntegerEncodeKind::kInline) {
         return emit_raw(&decision.inline_value, 1);
     }
     (void)logical_type;
-    return emit_raw(fixed_bytes, decision.fixed_size);
+    // Untagged element: always full logical LE bytes (no V=1 on elements yet).
+    return emit_raw(fixed_bytes, decision.logical_width);
 }
 
 turbo::Status WireSerializer::write_length_delimited_bytes(wire::WireType type,

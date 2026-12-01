@@ -95,7 +95,7 @@ TEST(WireSerializer, SmallIntInlinesWideLogicalType) {
 
 TEST(WireSerializer, LargeIntKeepsFixed) {
     schema::Field message;
-    message.id = 0x1234;  // > 255
+    message.id = 0x1234;  // uint16 > 255; logical width 2 → V=0 fixed
     message.mark_id();
 
     const std::string bytes = serialize_to_string(message);
@@ -104,6 +104,41 @@ TEST(WireSerializer, LargeIntKeepsFixed) {
     const wire::WireTag tag = wire::WireTag::unpack(read_le32(bytes));
     EXPECT_FALSE(tag.inline_flag);
     EXPECT_FALSE(tag.varint);
+}
+
+TEST(WireSerializer, Int64UsesWidthDowngrade) {
+    schema::ConstValue message;
+    message.int_value = 257;  // fits int16, not int8
+    message.mark_int_value();
+
+    const turbo::Result<uint64_t> measured = measure_of(message);
+    ASSERT_TRUE(measured.ok()) << measured.status();
+    const std::string bytes = serialize_to_string(message);
+    EXPECT_EQ(*measured, bytes.size());
+    EXPECT_EQ(bytes.size(), 6u);  // tag + 2
+
+    const wire::WireTag tag = wire::WireTag::unpack(read_le32(bytes));
+    EXPECT_EQ(tag.field_number, 3);
+    EXPECT_EQ(tag.type, wire::WireType::kInt64);
+    EXPECT_TRUE(tag.set);
+    EXPECT_FALSE(tag.inline_flag);
+    EXPECT_TRUE(tag.varint);
+    EXPECT_EQ(tag.inline_value, 2);
+    EXPECT_EQ(static_cast<uint8_t>(bytes[4]), 0x01);
+    EXPECT_EQ(static_cast<uint8_t>(bytes[5]), 0x01);
+}
+
+TEST(WireSerializer, Int64UsesWidth4ThenFixed) {
+    schema::ConstValue message;
+    message.int_value = 100000;  // needs 4 bytes, not 2
+    message.mark_int_value();
+
+    const std::string bytes = serialize_to_string(message);
+    EXPECT_EQ(bytes.size(), 8u);  // tag + 4
+
+    const wire::WireTag tag = wire::WireTag::unpack(read_le32(bytes));
+    EXPECT_TRUE(tag.has_width_payload());
+    EXPECT_EQ(tag.inline_value, 4);
 }
 
 TEST(WireSerializer, BoolAndSmallUint16Together) {

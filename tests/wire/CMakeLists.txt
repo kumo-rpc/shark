@@ -78,3 +78,14 @@ kmcmake_cc_test(
         ${PROJECT_NAME}::shark_static
         GTest::gmock_main
 )
+
+kmcmake_cc_test(
+        NAME wire_deserializer_test
+        MODULE wire
+        SOURCES
+        wire_deserializer_test.cc
+        CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        LINKS
+        ${PROJECT_NAME}::shark_static
+        GTest::gmock_main
+)

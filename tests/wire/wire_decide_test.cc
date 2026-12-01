@@ -32,22 +32,47 @@ TEST(WireDecide, SignedIntegerInlineRange) {
     auto edge = decide_signed_integer(-128, 4);
     EXPECT_EQ(edge.kind, IntegerEncodeKind::kInline);
 
-    auto big = decide_signed_integer(128, 4);
-    EXPECT_EQ(big.kind, IntegerEncodeKind::kFixed);
-    EXPECT_EQ(big.fixed_size, 4);
+    auto needs_width2 = decide_signed_integer(128, 4);
+    EXPECT_EQ(needs_width2.kind, IntegerEncodeKind::kWidth);
+    EXPECT_EQ(needs_width2.inline_value, 2);
+    EXPECT_EQ(needs_width2.payload_size, 2);
 
-    auto larger = decide_signed_integer(1000, 4);
-    EXPECT_EQ(larger.kind, IntegerEncodeKind::kFixed);
+    auto mid = decide_signed_integer(1000, 4);
+    EXPECT_EQ(mid.kind, IntegerEncodeKind::kWidth);
+    EXPECT_EQ(mid.payload_size, 2);
+
+    auto needs_fixed = decide_signed_integer(100000, 4);
+    EXPECT_EQ(needs_fixed.kind, IntegerEncodeKind::kFixed);
+    EXPECT_EQ(needs_fixed.payload_size, 4);
 }
 
-TEST(WireDecide, UnsignedIntegerInlineRange) {
+TEST(WireDecide, SignedInteger64WidthLadder) {
+    auto w2 = decide_signed_integer(257, 8);
+    EXPECT_EQ(w2.kind, IntegerEncodeKind::kWidth);
+    EXPECT_EQ(w2.payload_size, 2);
+
+    auto w4 = decide_signed_integer(100000, 8);
+    EXPECT_EQ(w4.kind, IntegerEncodeKind::kWidth);
+    EXPECT_EQ(w4.payload_size, 4);
+
+    auto fixed = decide_signed_integer(static_cast<int64_t>(1) << 40, 8);
+    EXPECT_EQ(fixed.kind, IntegerEncodeKind::kFixed);
+    EXPECT_EQ(fixed.payload_size, 8);
+}
+
+TEST(WireDecide, UnsignedIntegerInlineAndWidth) {
     auto small = decide_unsigned_integer(255, 2);
     EXPECT_EQ(small.kind, IntegerEncodeKind::kInline);
     EXPECT_EQ(small.inline_value, 255);
 
-    auto big = decide_unsigned_integer(256, 2);
-    EXPECT_EQ(big.kind, IntegerEncodeKind::kFixed);
-    EXPECT_EQ(big.fixed_size, 2);
+    // logical_width=2: cannot downgrade below 2 → fixed
+    auto u16 = decide_unsigned_integer(256, 2);
+    EXPECT_EQ(u16.kind, IntegerEncodeKind::kFixed);
+    EXPECT_EQ(u16.payload_size, 2);
+
+    auto u32 = decide_unsigned_integer(256, 4);
+    EXPECT_EQ(u32.kind, IntegerEncodeKind::kWidth);
+    EXPECT_EQ(u32.payload_size, 2);
 }
 
 TEST(WireDecide, LengthDelimitedInlineThreshold) {

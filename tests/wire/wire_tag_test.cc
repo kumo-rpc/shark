@@ -63,12 +63,14 @@ TEST(WireTag, Factories) {
     EXPECT_FALSE(inline_tag.varint);
     EXPECT_EQ(inline_tag.inline_value, 1);
 
-    const WireTag varint_tag = WireTag::make_varint(9, WireType::kInt64);
-    EXPECT_TRUE(varint_tag.has_varint_payload());
-    EXPECT_FALSE(varint_tag.inline_flag);
+    const WireTag width_tag = WireTag::make_width(9, WireType::kInt64, 2);
+    EXPECT_TRUE(width_tag.has_width_payload());
+    EXPECT_FALSE(width_tag.inline_flag);
+    EXPECT_TRUE(width_tag.varint);
+    EXPECT_EQ(width_tag.inline_value, 2);
 
     const WireTag payload_tag = WireTag::make_payload(11, WireType::kMessage);
-    EXPECT_TRUE(payload_tag.has_non_varint_payload());
+    EXPECT_TRUE(payload_tag.has_fixed_payload());
     EXPECT_FALSE(payload_tag.varint);
 }
 

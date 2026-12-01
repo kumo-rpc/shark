@@ -69,6 +69,8 @@ namespace shark::wire {
 
         uint16_t field_number{0};
         WireType type{WireType::kVoid};
+        // V bit: width mode (payload size in inline_value). Kept name `varint` only as the
+        // historical bit field alias; it is not protobuf varint encoding.
         bool varint{false};
         bool set{false};
         bool inline_flag{false};
@@ -76,12 +78,14 @@ namespace shark::wire {
 
         [[nodiscard]] constexpr bool is_null() const { return !set; }
         [[nodiscard]] constexpr bool has_inline() const { return set && inline_flag; }
-        [[nodiscard]] constexpr bool has_varint_payload() const {
+        [[nodiscard]] constexpr bool has_width_payload() const {
             return set && !inline_flag && varint;
         }
-        [[nodiscard]] constexpr bool has_non_varint_payload() const {
+        [[nodiscard]] constexpr bool has_varint_payload() const { return has_width_payload(); }
+        [[nodiscard]] constexpr bool has_fixed_payload() const {
             return set && !inline_flag && !varint;
         }
+        [[nodiscard]] constexpr bool has_non_varint_payload() const { return has_fixed_payload(); }
 
         [[nodiscard]] constexpr uint32_t pack() const {
             return (static_cast<uint32_t>(field_number) << kFieldNumberShift) |
@@ -126,15 +130,21 @@ namespace shark::wire {
             return tag;
         }
 
-        [[nodiscard]] static constexpr WireTag make_varint(uint16_t field, WireType wire_type) {
+        // I=0, V=1: inline_value holds payload width N.
+        [[nodiscard]] static constexpr WireTag make_width(uint16_t field, WireType wire_type,
+                                                          uint8_t payload_width) {
             WireTag tag;
             tag.field_number = field;
             tag.type = wire_type;
             tag.set = true;
             tag.inline_flag = false;
             tag.varint = true;
-            tag.inline_value = 0;
+            tag.inline_value = payload_width;
             return tag;
+        }
+
+        [[nodiscard]] static constexpr WireTag make_varint(uint16_t field, WireType wire_type) {
+            return make_width(field, wire_type, 0);
         }
 
         [[nodiscard]] static constexpr WireTag make_payload(uint16_t field, WireType wire_type) {

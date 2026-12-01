@@ -465,6 +465,35 @@ turbo::Status JsonDeserializer::ensure_array_elements() {
     return turbo::ok_status();
 }
 
+bool JsonDeserializer::container_has_more() const {
+    if (!current_is_array()) {
+        return false;
+    }
+    auto* self = const_cast<JsonDeserializer*>(this);
+    if (!self->ensure_array_elements().ok()) {
+        return false;
+    }
+    const Frame& frame = stack_.back();
+    return frame.array_cursor < frame.array_elements.size();
+}
+
+turbo::Status JsonDeserializer::container_next() {
+    turbo::Status status = ensure_array_elements();
+    if (!status.ok()) {
+        return status;
+    }
+    Frame& frame = stack_.back();
+    if (frame.array_cursor >= frame.array_elements.size()) {
+        return turbo::outOf_range_error("json container cursor is out of range");
+    }
+    const std::size_t index = frame.array_cursor++;
+    return push_array_element(index);
+}
+
+void JsonDeserializer::container_done_element() {
+    pop_value();
+}
+
 bool JsonDeserializer::current_is_array() const {
     const std::string_view text = current();
     const std::size_t pos = skip_ws(text, 0);

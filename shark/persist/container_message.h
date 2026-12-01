@@ -303,20 +303,16 @@ namespace shark {
         if (deserializer == nullptr || items_ == nullptr) {
             return turbo::ok_status();
         }
-        if (!deserializer->current_is_array()) {
-            return turbo::invalid_argument_error("list json value is not an array");
-        }
         items_->clear();
         const TypeInfo* element = container_argument_type(type_, 0);
-        const std::size_t size = deserializer->current_array_size();
-        for (std::size_t i = 0; i < size; ++i) {
-            turbo::Status status = deserializer->push_array_element(i);
+        while (deserializer->container_has_more()) {
+            turbo::Status status = deserializer->container_next();
             if (!status.ok()) {
                 return status;
             }
             items_->emplace_back();
             status = read_element(deserializer, element, items_->back());
-            deserializer->pop_value();
+            deserializer->container_done_element();
             if (!status.ok()) {
                 return status;
             }
@@ -348,21 +344,17 @@ namespace shark {
         if (deserializer == nullptr || items_ == nullptr) {
             return turbo::ok_status();
         }
-        if (!deserializer->current_is_array()) {
-            return turbo::invalid_argument_error("set json value is not an array");
-        }
         items_->clear();
         const TypeInfo* element = container_argument_type(type_, 0);
         using Element = typename Container::value_type;
-        const std::size_t size = deserializer->current_array_size();
-        for (std::size_t i = 0; i < size; ++i) {
-            turbo::Status status = deserializer->push_array_element(i);
+        while (deserializer->container_has_more()) {
+            turbo::Status status = deserializer->container_next();
             if (!status.ok()) {
                 return status;
             }
             Element item{};
             status = read_element(deserializer, element, item);
-            deserializer->pop_value();
+            deserializer->container_done_element();
             if (!status.ok()) {
                 return status;
             }
@@ -400,36 +392,32 @@ namespace shark {
         if (deserializer == nullptr || items_ == nullptr) {
             return turbo::ok_status();
         }
-        if (!deserializer->current_is_array()) {
-            return turbo::invalid_argument_error("map json value is not an array");
-        }
         items_->clear();
         const TypeInfo* key_type = container_argument_type(type_, 0);
         const TypeInfo* value_type = container_argument_type(type_, 1);
         using Key = typename Container::key_type;
         using Mapped = typename Container::mapped_type;
-        const std::size_t size = deserializer->current_array_size();
-        if ((size % 2) != 0) {
-            return turbo::invalid_argument_error("map json array length is odd");
-        }
-        for (std::size_t i = 0; i < size; i += 2) {
-            turbo::Status status = deserializer->push_array_element(i);
+        while (deserializer->container_has_more()) {
+            turbo::Status status = deserializer->container_next();
             if (!status.ok()) {
                 return status;
             }
             Key key{};
             status = read_element(deserializer, key_type, key);
-            deserializer->pop_value();
+            deserializer->container_done_element();
             if (!status.ok()) {
                 return status;
             }
-            status = deserializer->push_array_element(i + 1);
+            if (!deserializer->container_has_more()) {
+                return turbo::invalid_argument_error("map container truncated after key");
+            }
+            status = deserializer->container_next();
             if (!status.ok()) {
                 return status;
             }
             Mapped mapped{};
             status = read_element(deserializer, value_type, mapped);
-            deserializer->pop_value();
+            deserializer->container_done_element();
             if (!status.ok()) {
                 return status;
             }

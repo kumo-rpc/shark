@@ -132,6 +132,7 @@ kmcmake_cc_library(
         persist/json/json_serializer.cc
         persist/json/json_deserializer.cc
         persist/wire/wire_serializer.cc
+        persist/wire/wire_deserializer.cc
         runtime.cc
         CXXOPTS
         ${KMCMAKE_CXX_OPTIONS}

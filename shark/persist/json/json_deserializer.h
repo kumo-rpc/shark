@@ -50,6 +50,10 @@ namespace shark {
         turbo::Status read_field(std::string* value) override;
         turbo::Status read_field(Message* value) override;
 
+        [[nodiscard]] bool container_has_more() const override;
+        turbo::Status container_next() override;
+        void container_done_element() override;
+
         [[nodiscard]] bool current_is_array() const override;
         [[nodiscard]] std::size_t current_array_size() const override;
         turbo::Status push_array_element(std::size_t index) override;
@@ -60,6 +64,7 @@ namespace shark {
             std::string_view value;
             std::vector<std::string_view> array_elements;
             bool array_parsed{false};
+            std::size_t array_cursor{0};
         };
 
         [[nodiscard]] std::string_view current() const;
