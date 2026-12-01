@@ -19,5 +19,4 @@ find_package(qtest REQUIRED)
 
 add_subdirectory(parser)
 add_subdirectory(io)
-add_subdirectory(wire)
-add_subdirectory(toml)
+add_subdirectory(persist)
