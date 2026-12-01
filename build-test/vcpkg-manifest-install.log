@@ -1,0 +1,51 @@
+Detecting compiler hash for triplet arm64-osx...
+Compiler found: /usr/bin/c++
+The following packages are already installed:
+    fermat:arm64-osx@0.6.3
+  * gtest:arm64-osx@1.18.0
+    qtest:arm64-osx@0.6.0
+    rapidjson:arm64-osx@2025-02-26
+    tomlplusplus:arm64-osx@3.4.0#1
+    turbo:arm64-osx@0.8.0
+  * vcpkg-cmake:arm64-osx@2025-08-07
+  * vcpkg-cmake-config:arm64-osx@2026-07-21
+  * vcpkg-cmake-get-vars:arm64-osx@2025-05-29
+  * vcpkg-tool-meson:arm64-osx@1.9.0#10
+turbo provides CMake targets:
+
+    find_package(turbo CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE turbo::turbo_static)
+
+fermat provides CMake targets:
+
+    find_package(fermat CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fermat::fermat_static)
+
+qtest provides CMake targets:
+
+    find_package(qtest CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE qtest::qtest_static)
+
+rapidjson provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(RapidJSON CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE RapidJSON rapidjson)
+
+rapidjson provides pkg-config modules:
+
+  # A fast JSON parser/generator for C++ with both SAX/DOM style API
+  RapidJSON
+
+tomlplusplus provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(tomlplusplus CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE tomlplusplus::tomlplusplus)
+
+tomlplusplus provides pkg-config modules:
+
+  # TOML config file parser and serializer for C++
+  tomlplusplus
+
+All requested installations completed successfully in: 89.6 us

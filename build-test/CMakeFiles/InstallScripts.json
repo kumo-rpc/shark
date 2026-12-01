@@ -1,0 +1,15 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/cyclone/github/kumo-rpc/shark/build-test/cmake_install.cmake",
+		"/Users/cyclone/github/kumo-rpc/shark/build-test/shark/cmake_install.cmake",
+		"/Users/cyclone/github/kumo-rpc/shark/build-test/tests/cmake_install.cmake",
+		"/Users/cyclone/github/kumo-rpc/shark/build-test/tests/parser/cmake_install.cmake",
+		"/Users/cyclone/github/kumo-rpc/shark/build-test/tests/io/cmake_install.cmake",
+		"/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/cmake_install.cmake",
+		"/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/wire/cmake_install.cmake",
+		"/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/cmake_install.cmake",
+		"/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

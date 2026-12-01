@@ -26,4 +26,16 @@ namespace testing {
     inline std::string lexer_markdown_dir() {
         return testing_root() + "/parser/md/lexer";
     }
+
+    inline std::string parse_markdown_dir() {
+        return testing_root() + "/parser/md/parse";
+    }
+
+    inline std::string bind_markdown_dir() {
+        return testing_root() + "/parser/md/bind";
+    }
+
+    inline std::string project_source_dir() {
+        return "@PROJECT_SOURCE_DIR@";
+    }
 }  // namespace testing

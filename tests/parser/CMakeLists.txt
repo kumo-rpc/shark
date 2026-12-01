@@ -37,3 +37,27 @@ kmcmake_cc_test(
         qtest::qtest_static
         GTest::gmock_main
 )
+
+kmcmake_cc_test(
+        NAME parse_md_test
+        MODULE parser
+        SOURCES
+        parse_md_test.cc
+        CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        LINKS
+        ${PROJECT_NAME}::shark-parser_static
+        qtest::qtest_static
+        GTest::gmock_main
+)
+
+kmcmake_cc_test(
+        NAME bind_md_test
+        MODULE parser
+        SOURCES
+        bind_md_test.cc
+        CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        LINKS
+        ${PROJECT_NAME}::shark-parser_static
+        qtest::qtest_static
+        GTest::gmock_main
+)

@@ -1,0 +1,19 @@
+{
+  "packages": [
+{
+  "SPDXID" : "SPDXRef-resource-0",
+  "checksums" : 
+  [
+    {
+      "algorithm" : "SHA512",
+      "checksumValue" : "70e573ffe50667dfaa50ec95db6c796b96f4c80d79c6b3fb92eb290745fec5ea2e883cb3ce14566da6ec6d2132780a8bc43806852cb2fe309828e7c34f462711"
+    }
+  ],
+  "copyrightText" : "NOASSERTION",
+  "downloadLocation" : "git+https://github.com/koomx/turbo@v0.8.0",
+  "licenseConcluded" : "NOASSERTION",
+  "licenseDeclared" : "NOASSERTION",
+  "name" : "koomx/turbo"
+}
+  ]
+}

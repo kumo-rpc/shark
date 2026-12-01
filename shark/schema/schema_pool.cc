@@ -55,6 +55,14 @@ namespace shark {
         register_constrain(this);
     }
 
+    void SchemaPoolBase::clear() {
+        symbols_.clear();
+        files_.clear();
+        nodes_.clear();
+        constrains_.clear();
+        register_constrain(this);
+    }
+
     bool SchemaPoolBase::add_symbol(SymbolBase* symbol) {
         if (symbol == nullptr) {
             return false;

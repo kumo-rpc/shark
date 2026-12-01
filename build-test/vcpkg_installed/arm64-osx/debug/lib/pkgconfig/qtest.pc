@@ -1,0 +1,14 @@
+prefix=${pcfiledir}/../..
+
+exec_prefix=${prefix}/bin
+libdir=${prefix}/lib
+includedir=${prefix}/../include
+sysconfdir=${prefix}/etc
+contact=
+
+Name: qtest
+Description: C++ GTest a Markdown-driven test framework.
+Version: 0.6.0
+
+Libs: 
+Cflags: -fPIC

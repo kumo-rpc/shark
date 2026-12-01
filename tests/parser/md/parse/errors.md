@@ -1,0 +1,35 @@
+# Parse syntax errors
+
+## Missing field number
+
+- type: shark-parse
+
+```input
+edition = "sk2026";
+package "demo";
+
+struct Foo {
+    required int32 x;
+}
+```
+
+```expect
+case.shark:5:5 [SYNTAX] error: expected `@`, but got `;`
+```
+
+## Bad field label
+
+- type: shark-parse
+
+```input
+edition = "sk2026";
+package "demo";
+
+struct Foo {
+    int32 x @ 1;
+}
+```
+
+```expect
+case.shark:4:1 [SYNTAX] error: expected a field, but got `int32`
+```

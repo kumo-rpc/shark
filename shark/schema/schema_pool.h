@@ -435,6 +435,9 @@ namespace shark {
         constrain_func* get_constrain(std::string_view name);
         const constrain_func* get_constrain(std::string_view name) const;
 
+        /// Test harness: drop owned symbols/files and re-register constraints.
+        void clear();
+
     private:
         std::vector<std::unique_ptr<SymbolBase>>          nodes_;
         fermat::btree_map<std::string, SymbolBase*>       symbols_;

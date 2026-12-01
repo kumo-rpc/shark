@@ -21,6 +21,7 @@ namespace shark::common {
 
     static std::once_flag clog_init;
     static bool clog_debug { false };
+    static std::vector<std::string>* report_sink { nullptr };
 
     MessageOnlySink clog_sink;
     static void init_clog_once() {
@@ -35,6 +36,13 @@ namespace shark::common {
 
     static void init_clog() {
         std::call_once(clog_init, init_clog_once);
+    }
+
+    static void capture(std::string_view msg) {
+        if (report_sink == nullptr) {
+            return;
+        }
+        report_sink->emplace_back(msg);
     }
 
     void report_debug(std::string_view msg) {
@@ -53,6 +61,7 @@ namespace shark::common {
     }
 
     void report_error(std::string_view msg) {
+        capture(msg);
         init_clog();
         KLOG(ERROR)<<msg;
     }
@@ -61,6 +70,10 @@ namespace shark::common {
         clog_debug = true;
         init_clog();
         turbo::set_min_log_level(turbo::LogSeverityAtLeast::kDebug);
+    }
+
+    void set_report_sink(std::vector<std::string>* sink) {
+        report_sink = sink;
     }
 }  // namespace shark::common
 

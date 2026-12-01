@@ -179,6 +179,9 @@ namespace shark::parser {
             return build_file_recursive(file);
         }
 
+        /// Test harness: wipe indexes/arenas so cases can share the process singleton.
+        void reset_for_test();
+
     private:
         RegistryPool();
         bool link_imports(FileParser* node);
