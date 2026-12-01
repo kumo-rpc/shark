@@ -135,10 +135,13 @@ kmcmake_cc_library(
         persist/wire/wire_deserializer.cc
         persist/toml/toml_serializer.cc
         persist/toml/toml_deserializer.cc
+        persist/text/text_serializer.cc
+        persist/text/text_deserializer.cc
         runtime.cc
         CXXOPTS
         ${KMCMAKE_CXX_OPTIONS}
         LINKS
+        shark::shark-parser_static
         ${KMCMAKE_DEPS_LINK}
         PUBLIC
 )

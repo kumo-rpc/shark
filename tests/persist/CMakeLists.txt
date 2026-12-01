@@ -15,3 +15,4 @@
 
 add_subdirectory(wire)
 add_subdirectory(toml)
+add_subdirectory(text)

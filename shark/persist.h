@@ -90,6 +90,10 @@ namespace shark {
         [[nodiscard]] virtual bool container_has_more() const = 0;
         virtual turbo::Status container_next() = 0;
         virtual void container_done_element() = 0;
+
+        // When true, List/Set/MapMessage::deserialize appends instead of clear().
+        // TextFormat repeated fields use mark + append.
+        [[nodiscard]] virtual bool container_append() const { return false; }
     };
 
 }  // namespace shark

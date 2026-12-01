@@ -303,7 +303,9 @@ namespace shark {
         if (deserializer == nullptr || items_ == nullptr) {
             return turbo::ok_status();
         }
-        items_->clear();
+        if (!deserializer->container_append()) {
+            items_->clear();
+        }
         const TypeInfo* element = container_argument_type(type_, 0);
         while (deserializer->container_has_more()) {
             turbo::Status status = deserializer->container_next();
@@ -344,7 +346,9 @@ namespace shark {
         if (deserializer == nullptr || items_ == nullptr) {
             return turbo::ok_status();
         }
-        items_->clear();
+        if (!deserializer->container_append()) {
+            items_->clear();
+        }
         const TypeInfo* element = container_argument_type(type_, 0);
         using Element = typename Container::value_type;
         while (deserializer->container_has_more()) {
@@ -392,7 +396,9 @@ namespace shark {
         if (deserializer == nullptr || items_ == nullptr) {
             return turbo::ok_status();
         }
-        items_->clear();
+        if (!deserializer->container_append()) {
+            items_->clear();
+        }
         const TypeInfo* key_type = container_argument_type(type_, 0);
         const TypeInfo* value_type = container_argument_type(type_, 1);
         using Key = typename Container::key_type;
