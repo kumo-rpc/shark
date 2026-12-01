@@ -38,6 +38,13 @@ struct ConstValue {
     optional string string_value @ 5;
     optional ConstIdent ident @ 6;
     optional list<ConstValue> elements @ 7;
+    optional list<ConstMapEntry> entries @ 8;
+    optional list<ConstStructField> fields @ 9;
+}
+
+struct ConstMapEntry {
+    optional ConstValue key @ 1;
+    optional ConstValue value @ 2;
 }
 
 struct ConstStructField {
@@ -74,4 +81,9 @@ struct Field {
     optional uint16 id @ 5;
     optional bool generic @ 6;
     optional TypeName type_ref @ 8;
+}
+
+struct Tagged {
+    optional map<string, string> labels @ 1;
+    optional map<string, int64> scores @ 2;
 }

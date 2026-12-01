@@ -48,4 +48,4 @@ tomlplusplus provides pkg-config modules:
   # TOML config file parser and serializer for C++
   tomlplusplus
 
-All requested installations completed successfully in: 71.9 us
+All requested installations completed successfully in: 94 us

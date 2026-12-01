@@ -102,6 +102,7 @@
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CMakeFiles/install/local.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CMakeFiles/install/strip.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/json_json_md_test.dir
+/Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/json_json_roundtrip_test.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/test.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/edit_cache.dir
 /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CMakeFiles/rebuild_cache.dir

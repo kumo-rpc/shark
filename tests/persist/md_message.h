@@ -43,6 +43,18 @@ inline std::unique_ptr<shark::Message> make_message(std::string_view name) {
     if (name == "Import") {
         return std::make_unique<shark::test::Import>();
     }
+    if (name == "ConstValue") {
+        return std::make_unique<shark::test::ConstValue>();
+    }
+    if (name == "ConstMapEntry") {
+        return std::make_unique<shark::test::ConstMapEntry>();
+    }
+    if (name == "ConstStructField") {
+        return std::make_unique<shark::test::ConstStructField>();
+    }
+    if (name == "Tagged") {
+        return std::make_unique<shark::test::Tagged>();
+    }
     return nullptr;
 }
 

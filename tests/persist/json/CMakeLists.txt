@@ -27,3 +27,17 @@ kmcmake_cc_test(
         GTest::gmock_main
         qtest::qtest_static
 )
+
+kmcmake_cc_test(
+        NAME json_roundtrip_test
+        MODULE json
+        SOURCES
+        json_roundtrip_test.cc
+        CXXOPTS ${KMCMAKE_CXX_OPTIONS}
+        DEPS
+        shark::persist_test_messages_static
+        LINKS
+        shark::persist_test_messages_static
+        ${PROJECT_NAME}::shark_static
+        GTest::gmock_main
+)

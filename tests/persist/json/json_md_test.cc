@@ -77,7 +77,7 @@ const std::vector<md_test::MdTestParam> kParams = [] {
     filter.default_type = kSuite.default_type;
     const std::vector<md_test::MdCase> cases = md_test::load_md_cases(
         testing::json_markdown_dir(),
-        {"smoke.md", "package.md", "nested.md", "enum.md", "errors.md"},
+        {"smoke.md", "package.md", "nested.md", "enum.md", "errors.md", "map.md", "const.md"},
         &filter);
     return md_test::MdSuiteRegistry::instance().expand_params(kSuite.name, cases);
 }();

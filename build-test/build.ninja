@@ -2742,6 +2742,45 @@ build tests/persist/json/json_json_md_test: CXX_EXECUTABLE_LINKER__json_json_md_
   TARGET_PDB = json_json_md_test.dbg
   TARGET_SUPPORT_DIR = tests/persist/json/CMakeFiles/json_json_md_test.dir
 
+# =============================================================================
+# Object build statements for EXECUTABLE target json_json_roundtrip_test
+
+
+#############################################
+# Order-only phony target for json_json_roundtrip_test
+
+build cmake_object_order_depends_target_json_json_roundtrip_test: phony || cmake_object_order_depends_target_persist_test_messages_static cmake_object_order_depends_target_shark-parser_static cmake_object_order_depends_target_shark_static
+
+build tests/persist/json/CMakeFiles/json_json_roundtrip_test.dir/json_roundtrip_test.cc.o: CXX_COMPILER__json_json_roundtrip_test_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/tests/persist/json/json_roundtrip_test.cc || cmake_object_order_depends_target_json_json_roundtrip_test
+  CONFIG = Release
+  DEFINES = -D_GLIBCXX_USE_CXX11_ABI=1
+  DEP_FILE = tests/persist/json/CMakeFiles/json_json_roundtrip_test.dir/json_roundtrip_test.cc.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -Wno-cast-qual -Wno-conversion -Wno-sign-compare -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wno-shadow -Wstring-conversion -Wtautological-overlap-compare -Wno-undef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wno-vla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-implicit-int-conversion -Wno-shorten-64-to-32 -Wno-sign-conversion -Wno-unused-parameter -Wno-unused-function -DNOMINMAX -march=armv8.1-a -march=armv8-a+crypto -DTOML_HEADER_ONLY=0
+  INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-test -isystem /Users/cyclone/github/kumo-rpc/shark/build-test/vcpkg_installed/arm64-osx/include
+  OBJECT_DIR = tests/persist/json/CMakeFiles/json_json_roundtrip_test.dir
+  OBJECT_FILE_DIR = tests/persist/json/CMakeFiles/json_json_roundtrip_test.dir
+  TARGET_SUPPORT_DIR = tests/persist/json/CMakeFiles/json_json_roundtrip_test.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target json_json_roundtrip_test
+
+
+#############################################
+# Link the executable tests/persist/json/json_json_roundtrip_test
+
+build tests/persist/json/json_json_roundtrip_test: CXX_EXECUTABLE_LINKER__json_json_roundtrip_test_Release tests/persist/json/CMakeFiles/json_json_roundtrip_test.dir/json_roundtrip_test.cc.o | tests/persist/libpersist_test_messages.a shark/libshark.a vcpkg_installed/arm64-osx/lib/manual-link/libgmock_main.a shark/libshark-parser.a vcpkg_installed/arm64-osx/lib/libfermat.a vcpkg_installed/arm64-osx/lib/libturbo.a vcpkg_installed/arm64-osx/lib/libtomlplusplus.a vcpkg_installed/arm64-osx/lib/libgmock.a vcpkg_installed/arm64-osx/lib/libgtest.a || shark/libshark-parser.a shark/libshark.a tests/persist/libpersist_test_messages.a
+  CONFIG = Release
+  FLAGS = -O3 -DNDEBUG -arch arm64
+  LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names
+  LINK_LIBRARIES = tests/persist/libpersist_test_messages.a  shark/libshark.a  vcpkg_installed/arm64-osx/lib/manual-link/libgmock_main.a  shark/libshark-parser.a  vcpkg_installed/arm64-osx/lib/libfermat.a  vcpkg_installed/arm64-osx/lib/libturbo.a  vcpkg_installed/arm64-osx/lib/libtomlplusplus.a  -framework CoreFoundation  vcpkg_installed/arm64-osx/lib/libgmock.a  vcpkg_installed/arm64-osx/lib/libgtest.a
+  OBJECT_DIR = tests/persist/json/CMakeFiles/json_json_roundtrip_test.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = tests/persist/json/json_json_roundtrip_test
+  TARGET_PDB = json_json_roundtrip_test.dbg
+  TARGET_SUPPORT_DIR = tests/persist/json/CMakeFiles/json_json_roundtrip_test.dir
+
 
 #############################################
 # Utility command for test
@@ -2828,6 +2867,8 @@ build compiler_compiler_smoke_test: phony tests/compiler/compiler_compiler_smoke
 build io_coded_stream_test: phony tests/io/io_coded_stream_test
 
 build json_json_md_test: phony tests/persist/json/json_json_md_test
+
+build json_json_roundtrip_test: phony tests/persist/json/json_json_roundtrip_test
 
 build libpersist_test_messages.a: phony tests/persist/libpersist_test_messages.a
 
@@ -3024,7 +3065,7 @@ build tests/persist/all: phony tests/persist/persist_test_messages_OBJECT tests/
 #############################################
 # Folder: /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json
 
-build tests/persist/json/all: phony tests/persist/json/json_json_md_test
+build tests/persist/json/all: phony tests/persist/json/json_json_md_test tests/persist/json/json_json_roundtrip_test
 
 # =============================================================================
 
