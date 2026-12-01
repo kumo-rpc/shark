@@ -81,3 +81,20 @@ import other.shark;
 ```expect
 case.shark:3:1 [SYNTAX] error: expected an import path in the form `import "path"` or `import 'path'`, but got `other`
 ```
+
+## Servlet missing name
+
+- type: shark-parse
+
+```input
+edition = "sk2026";
+package "demo";
+
+servlet {
+    function void ping();
+}
+```
+
+```expect
+case.shark:4:1 [SYNTAX] error: expected a type name, but got `{`
+```

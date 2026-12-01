@@ -15,11 +15,15 @@
 
 #include <shark/common/clog.h>
 #include <shark/parser/alias.h>
+#include <shark/parser/annotation.h>
 #include <shark/parser/enum.h>
 #include <shark/parser/field.h>
 #include <shark/parser/file.h>
+#include <shark/parser/function.h>
+#include <shark/parser/import.h>
 #include <shark/parser/package.h>
 #include <shark/parser/pool.h>
+#include <shark/parser/servlet.h>
 #include <shark/parser/struct.h>
 #include <shark/parser/type_name.h>
 #include <shark/schema/schema_pool.h>
@@ -86,7 +90,34 @@ std::string alias_target_label(const shark::parser::AliasParser* alias) {
     return std::string(alias->target_name);
 }
 
+void dump_annotation(const shark::parser::AnnotationParser* node, std::vector<std::string>& out) {
+    std::string line = "annotation";
+    if (node->file_level_) {
+        line.push_back('@');
+    }
+    if (!node->classify.empty()) {
+        line.push_back('.');
+        line.append(node->classify);
+    }
+    line.push_back(' ');
+    line.append(node->key);
+    if (node->typed) {
+        line.push_back('<');
+        line.append(shark::parser::format_type_ref(node->type_ref));
+        line.push_back('>');
+    }
+    out.push_back(std::move(line));
+}
+
+void dump_annotations(const std::vector<shark::parser::AnnotationParser*>& annotations,
+                      std::vector<std::string>& out) {
+    for (const shark::parser::AnnotationParser* annotation : annotations) {
+        dump_annotation(annotation, out);
+    }
+}
+
 void dump_enum(const shark::parser::EnumParser* node, std::string_view scope, std::vector<std::string>& out) {
+    dump_annotations(node->annotations, out);
     const std::string qualified = scope.empty()
         ? std::string(node->name)
         : std::string(scope) + "." + std::string(node->name);
@@ -97,6 +128,7 @@ void dump_enum(const shark::parser::EnumParser* node, std::string_view scope, st
 }
 
 void dump_alias(const shark::parser::AliasParser* node, std::string_view scope, std::vector<std::string>& out) {
+    dump_annotations(node->annotations, out);
     const std::string qualified = scope.empty()
         ? std::string(node->name)
         : std::string(scope) + "." + std::string(node->name);
@@ -108,11 +140,64 @@ std::string struct_name(const shark::parser::StructParser* node) {
     return formatted.empty() ? std::string(node->name) : formatted;
 }
 
+void dump_function(const shark::parser::FunctionParser* node, std::string_view scope, std::vector<std::string>& out) {
+    dump_annotations(node->annotations, out);
+    const std::string qualified = scope.empty()
+        ? std::string(node->name)
+        : std::string(scope) + "." + std::string(node->name);
+    const std::string ret = node->ret_type != nullptr
+        ? (node->ret_type->full_name_without_package.empty()
+               ? std::string(node->ret_type->name)
+               : node->ret_type->full_name_without_package)
+        : shark::parser::format_type_ref(node->return_type_);
+    out.push_back("function " + ret + " " + qualified);
+    for (const shark::parser::FieldParser* param : node->params) {
+        out.push_back(
+            "param " + qualified + "." + std::string(param->name)
+            + " @" + std::to_string(param->id_)
+            + " : " + type_label(param));
+    }
+}
+
+void dump_servlet(const shark::parser::ServletParser* node, std::vector<std::string>& out) {
+    dump_annotations(node->annotations, out);
+    const std::string bare = [&] {
+        const std::string formatted = shark::parser::format_type_ref(node->declared_name);
+        return formatted.empty() ? std::string(node->name) : formatted;
+    }();
+    std::string line = "servlet " + bare;
+    if (!node->bases.empty()) {
+        line += " :";
+        for (size_t i = 0; i < node->bases.size(); ++i) {
+            line.push_back(' ');
+            line.append(node->bases[i]->name);
+            if (i + 1 != node->bases.size()) {
+                line.push_back(',');
+            }
+        }
+    } else if (!node->base_names_.empty()) {
+        line += " :";
+        for (size_t i = 0; i < node->base_names_.size(); ++i) {
+            line.push_back(' ');
+            line.append(shark::parser::format_type_ref(node->base_names_[i]));
+            if (i + 1 != node->base_names_.size()) {
+                line.push_back(',');
+            }
+        }
+    }
+    out.push_back(std::move(line));
+    for (const shark::parser::FunctionParser* method : node->method) {
+        dump_function(method, bare, out);
+    }
+}
+
 void dump_struct(const shark::parser::StructParser* node, std::string_view scope, std::vector<std::string>& out) {
+    dump_annotations(node->annotations, out);
     const std::string bare = struct_name(node);
     const std::string qualified = scope.empty() ? bare : std::string(scope) + "." + bare;
     out.push_back(std::string(node->is_union_ ? "union " : "struct ") + qualified);
     for (const shark::parser::FieldParser* field : node->fields) {
+        dump_annotations(field->annotations, out);
         out.push_back(
             "field " + qualified + "." + std::string(field->name)
             + " @" + std::to_string(field->id_)
@@ -137,6 +222,22 @@ std::vector<std::string> dump_outline(const shark::parser::FileParser* file) {
     for (const shark::parser::PackageParser* package : file->packages) {
         out.push_back("package " + std::string(strip_quotes(package->package)));
     }
+    for (const shark::parser::ImportParser* import : file->imports) {
+        const std::string_view path = strip_quotes(import->path);
+        // Auto-loaded builtins are injected during bind; keep outline user-facing.
+        if (path == "shark/schema/std.shark" || path == "shark/schema/types.shark") {
+            continue;
+        }
+        std::string line = "import";
+        if (!import->classify.empty()) {
+            line.push_back('.');
+            line.append(import->classify);
+        }
+        line.push_back(' ');
+        line.append(path);
+        out.push_back(std::move(line));
+    }
+    dump_annotations(file->annotations, out);
     for (const shark::parser::EnumParser* node : file->enums) {
         dump_enum(node, {}, out);
     }
@@ -145,6 +246,12 @@ std::vector<std::string> dump_outline(const shark::parser::FileParser* file) {
     }
     for (const shark::parser::AliasParser* alias : file->aliases) {
         dump_alias(alias, {}, out);
+    }
+    for (const shark::parser::FunctionParser* function : file->functions) {
+        dump_function(function, {}, out);
+    }
+    for (const shark::parser::ServletParser* servlet : file->servlets) {
+        dump_servlet(servlet, out);
     }
     return out;
 }
@@ -225,7 +332,8 @@ const std::vector<md_test::MdTestParam> kParams = [] {
     filter.default_type = kSuite.default_type;
     const std::vector<md_test::MdCase> cases = md_test::load_md_cases(
         testing::bind_markdown_dir(),
-        {"types.md", "alias.md", "containers.md", "nested.md", "errors.md"},
+        {"types.md", "alias.md", "containers.md", "nested.md",
+         "servlet.md", "import.md", "errors.md"},
         &filter);
     return md_test::MdSuiteRegistry::instance().expand_params(kSuite.name, cases);
 }();

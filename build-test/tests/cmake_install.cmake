@@ -44,6 +44,16 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("/Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("/Users/cyclone/github/kumo-rpc/shark/build-test/tests/io/cmake_install.cmake")
 endif()
 

@@ -70,3 +70,41 @@ using Bar = Missing;
 ```expect
 case.shark:4:1 [SEMANTIC] error: alias `Bar` target `Missing` was not found
 ```
+
+## Servlet base missing
+
+- type: shark-bind
+
+```input
+edition = "sk2026";
+package "demo";
+
+servlet Query : Missing {
+    function void ping();
+}
+```
+
+```expect
+case.shark:4:1 [SEMANTIC] error: type `Missing` was not bound
+```
+
+## Constrain fail on string slot
+
+- type: shark-bind
+
+```input
+edition = "sk2026";
+package "demo";
+
+struct Slot<T[is_integer]> {
+    optional T n @ 1;
+}
+
+struct Holder {
+    optional Slot<string> slot @ 1;
+}
+```
+
+```expect
+case.shark:9:5 [SEMANTIC] error: constrain failed `Slot` argument `string`
+```

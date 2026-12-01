@@ -18,5 +18,7 @@ configure_file(${PROJECT_SOURCE_DIR}/tests/config.h.in ${PROJECT_SOURCE_DIR}/tes
 find_package(qtest REQUIRED)
 
 add_subdirectory(parser)
+add_subdirectory(schema)
+add_subdirectory(compiler)
 add_subdirectory(io)
 add_subdirectory(persist)

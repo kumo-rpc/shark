@@ -1456,6 +1456,308 @@ build tests/parser/install/strip: phony tests/parser/CMakeFiles/install/strip.ut
 # =============================================================================
 
 # =============================================================================
+# Object build statements for EXECUTABLE target schema_schema_pool_test
+
+
+#############################################
+# Order-only phony target for schema_schema_pool_test
+
+build cmake_object_order_depends_target_schema_schema_pool_test: phony || cmake_object_order_depends_target_shark-parser_static
+
+build tests/schema/CMakeFiles/schema_schema_pool_test.dir/schema_pool_test.cc.o: CXX_COMPILER__schema_schema_pool_test_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/tests/schema/schema_pool_test.cc || cmake_object_order_depends_target_schema_schema_pool_test
+  CONFIG = Release
+  DEFINES = -D_GLIBCXX_USE_CXX11_ABI=1
+  DEP_FILE = tests/schema/CMakeFiles/schema_schema_pool_test.dir/schema_pool_test.cc.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -Wno-cast-qual -Wno-conversion -Wno-sign-compare -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wno-shadow -Wstring-conversion -Wtautological-overlap-compare -Wno-undef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wno-vla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-implicit-int-conversion -Wno-shorten-64-to-32 -Wno-sign-conversion -Wno-unused-parameter -Wno-unused-function -DNOMINMAX -march=armv8.1-a -march=armv8-a+crypto -DTOML_HEADER_ONLY=0
+  INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-test -isystem /Users/cyclone/github/kumo-rpc/shark/build-test/vcpkg_installed/arm64-osx/include
+  OBJECT_DIR = tests/schema/CMakeFiles/schema_schema_pool_test.dir
+  OBJECT_FILE_DIR = tests/schema/CMakeFiles/schema_schema_pool_test.dir
+  TARGET_SUPPORT_DIR = tests/schema/CMakeFiles/schema_schema_pool_test.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target schema_schema_pool_test
+
+
+#############################################
+# Link the executable tests/schema/schema_schema_pool_test
+
+build tests/schema/schema_schema_pool_test: CXX_EXECUTABLE_LINKER__schema_schema_pool_test_Release tests/schema/CMakeFiles/schema_schema_pool_test.dir/schema_pool_test.cc.o | shark/libshark-parser.a vcpkg_installed/arm64-osx/lib/manual-link/libgmock_main.a vcpkg_installed/arm64-osx/lib/libfermat.a vcpkg_installed/arm64-osx/lib/libturbo.a vcpkg_installed/arm64-osx/lib/libtomlplusplus.a vcpkg_installed/arm64-osx/lib/libgmock.a vcpkg_installed/arm64-osx/lib/libgtest.a || shark/libshark-parser.a
+  CONFIG = Release
+  FLAGS = -O3 -DNDEBUG -arch arm64
+  LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names
+  LINK_LIBRARIES = shark/libshark-parser.a  vcpkg_installed/arm64-osx/lib/manual-link/libgmock_main.a  vcpkg_installed/arm64-osx/lib/libfermat.a  vcpkg_installed/arm64-osx/lib/libturbo.a  vcpkg_installed/arm64-osx/lib/libtomlplusplus.a  -framework CoreFoundation  vcpkg_installed/arm64-osx/lib/libgmock.a  vcpkg_installed/arm64-osx/lib/libgtest.a
+  OBJECT_DIR = tests/schema/CMakeFiles/schema_schema_pool_test.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = tests/schema/schema_schema_pool_test
+  TARGET_PDB = schema_schema_pool_test.dbg
+  TARGET_SUPPORT_DIR = tests/schema/CMakeFiles/schema_schema_pool_test.dir
+
+# =============================================================================
+# Object build statements for EXECUTABLE target schema_schema_bind_test
+
+
+#############################################
+# Order-only phony target for schema_schema_bind_test
+
+build cmake_object_order_depends_target_schema_schema_bind_test: phony || cmake_object_order_depends_target_shark-parser_static
+
+build tests/schema/CMakeFiles/schema_schema_bind_test.dir/schema_bind_test.cc.o: CXX_COMPILER__schema_schema_bind_test_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/tests/schema/schema_bind_test.cc || cmake_object_order_depends_target_schema_schema_bind_test
+  CONFIG = Release
+  DEFINES = -D_GLIBCXX_USE_CXX11_ABI=1
+  DEP_FILE = tests/schema/CMakeFiles/schema_schema_bind_test.dir/schema_bind_test.cc.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -Wno-cast-qual -Wno-conversion -Wno-sign-compare -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wno-shadow -Wstring-conversion -Wtautological-overlap-compare -Wno-undef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wno-vla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-implicit-int-conversion -Wno-shorten-64-to-32 -Wno-sign-conversion -Wno-unused-parameter -Wno-unused-function -DNOMINMAX -march=armv8.1-a -march=armv8-a+crypto -DTOML_HEADER_ONLY=0
+  INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-test -isystem /Users/cyclone/github/kumo-rpc/shark/build-test/vcpkg_installed/arm64-osx/include
+  OBJECT_DIR = tests/schema/CMakeFiles/schema_schema_bind_test.dir
+  OBJECT_FILE_DIR = tests/schema/CMakeFiles/schema_schema_bind_test.dir
+  TARGET_SUPPORT_DIR = tests/schema/CMakeFiles/schema_schema_bind_test.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target schema_schema_bind_test
+
+
+#############################################
+# Link the executable tests/schema/schema_schema_bind_test
+
+build tests/schema/schema_schema_bind_test: CXX_EXECUTABLE_LINKER__schema_schema_bind_test_Release tests/schema/CMakeFiles/schema_schema_bind_test.dir/schema_bind_test.cc.o | shark/libshark-parser.a vcpkg_installed/arm64-osx/lib/manual-link/libgmock_main.a vcpkg_installed/arm64-osx/lib/libfermat.a vcpkg_installed/arm64-osx/lib/libturbo.a vcpkg_installed/arm64-osx/lib/libtomlplusplus.a vcpkg_installed/arm64-osx/lib/libgmock.a vcpkg_installed/arm64-osx/lib/libgtest.a || shark/libshark-parser.a
+  CONFIG = Release
+  FLAGS = -O3 -DNDEBUG -arch arm64
+  LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names
+  LINK_LIBRARIES = shark/libshark-parser.a  vcpkg_installed/arm64-osx/lib/manual-link/libgmock_main.a  vcpkg_installed/arm64-osx/lib/libfermat.a  vcpkg_installed/arm64-osx/lib/libturbo.a  vcpkg_installed/arm64-osx/lib/libtomlplusplus.a  -framework CoreFoundation  vcpkg_installed/arm64-osx/lib/libgmock.a  vcpkg_installed/arm64-osx/lib/libgtest.a
+  OBJECT_DIR = tests/schema/CMakeFiles/schema_schema_bind_test.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = tests/schema/schema_schema_bind_test
+  TARGET_PDB = schema_schema_bind_test.dbg
+  TARGET_SUPPORT_DIR = tests/schema/CMakeFiles/schema_schema_bind_test.dir
+
+
+#############################################
+# Utility command for test
+
+build tests/schema/CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema && /Applications/CMake.app/Contents/bin/ctest
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build tests/schema/test: phony tests/schema/CMakeFiles/test.util
+
+
+#############################################
+# Utility command for edit_cache
+
+build tests/schema/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema && /Applications/CMake.app/Contents/bin/cmake-gui -S/Users/cyclone/github/kumo-rpc/shark -B/Users/cyclone/github/kumo-rpc/shark/build-test
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build tests/schema/edit_cache: phony tests/schema/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build tests/schema/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema && /Applications/CMake.app/Contents/bin/cmake --regenerate-during-build -S/Users/cyclone/github/kumo-rpc/shark -B/Users/cyclone/github/kumo-rpc/shark/build-test
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build tests/schema/rebuild_cache: phony tests/schema/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build tests/schema/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build tests/schema/CMakeFiles/install.util: CUSTOM_COMMAND tests/schema/all
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema && /Applications/CMake.app/Contents/bin/cmake -P cmake_install.cmake
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build tests/schema/install: phony tests/schema/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build tests/schema/CMakeFiles/install/local.util: CUSTOM_COMMAND tests/schema/all
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema && /Applications/CMake.app/Contents/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build tests/schema/install/local: phony tests/schema/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build tests/schema/CMakeFiles/install/strip.util: CUSTOM_COMMAND tests/schema/all
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema && /Applications/CMake.app/Contents/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build tests/schema/install/strip: phony tests/schema/CMakeFiles/install/strip.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /Users/cyclone/github/kumo-rpc/shark/tests/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for EXECUTABLE target compiler_compiler_smoke_test
+
+
+#############################################
+# Order-only phony target for compiler_compiler_smoke_test
+
+build cmake_object_order_depends_target_compiler_compiler_smoke_test: phony || /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.sk.cc /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.sk.h cmake_object_order_depends_target_shark-parser_static cmake_object_order_depends_target_shark_static shark/sharkc
+
+build tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir/compiler_smoke_test.cc.o: CXX_COMPILER__compiler_compiler_smoke_test_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/tests/compiler/compiler_smoke_test.cc || cmake_object_order_depends_target_compiler_compiler_smoke_test
+  CONFIG = Release
+  DEFINES = -D_GLIBCXX_USE_CXX11_ABI=1
+  DEP_FILE = tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir/compiler_smoke_test.cc.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -Wno-cast-qual -Wno-conversion -Wno-sign-compare -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wno-shadow -Wstring-conversion -Wtautological-overlap-compare -Wno-undef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wno-vla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-implicit-int-conversion -Wno-shorten-64-to-32 -Wno-sign-conversion -Wno-unused-parameter -Wno-unused-function -DNOMINMAX -march=armv8.1-a -march=armv8-a+crypto -DTOML_HEADER_ONLY=0
+  INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-test -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-test/vcpkg_installed/arm64-osx/include
+  OBJECT_DIR = tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir
+  OBJECT_FILE_DIR = tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir
+  TARGET_SUPPORT_DIR = tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir
+
+build tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir/smoke.sk.cc.o: CXX_COMPILER__compiler_compiler_smoke_test_unscanned_Release /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.sk.cc || cmake_object_order_depends_target_compiler_compiler_smoke_test
+  CONFIG = Release
+  DEFINES = -D_GLIBCXX_USE_CXX11_ABI=1
+  DEP_FILE = tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir/smoke.sk.cc.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -Wno-cast-qual -Wno-conversion -Wno-sign-compare -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wno-shadow -Wstring-conversion -Wtautological-overlap-compare -Wno-undef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wno-vla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-implicit-int-conversion -Wno-shorten-64-to-32 -Wno-sign-conversion -Wno-unused-parameter -Wno-unused-function -DNOMINMAX -march=armv8.1-a -march=armv8-a+crypto -DTOML_HEADER_ONLY=0
+  INCLUDES = -I/Users/cyclone/github/kumo-rpc/shark -I/Users/cyclone/github/kumo-rpc/shark/build-test -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /Users/cyclone/github/kumo-rpc/shark/build-test/vcpkg_installed/arm64-osx/include
+  OBJECT_DIR = tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir
+  OBJECT_FILE_DIR = tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir
+  TARGET_SUPPORT_DIR = tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target compiler_compiler_smoke_test
+
+
+#############################################
+# Link the executable tests/compiler/compiler_compiler_smoke_test
+
+build tests/compiler/compiler_compiler_smoke_test: CXX_EXECUTABLE_LINKER__compiler_compiler_smoke_test_Release tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir/compiler_smoke_test.cc.o tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir/smoke.sk.cc.o | shark/libshark.a vcpkg_installed/arm64-osx/lib/libfermat.a vcpkg_installed/arm64-osx/lib/libturbo.a vcpkg_installed/arm64-osx/lib/manual-link/libgmock_main.a shark/libshark-parser.a vcpkg_installed/arm64-osx/lib/libtomlplusplus.a vcpkg_installed/arm64-osx/lib/libgmock.a vcpkg_installed/arm64-osx/lib/libgtest.a || shark/libshark-parser.a shark/libshark.a shark/sharkc
+  CONFIG = Release
+  FLAGS = -O3 -DNDEBUG -arch arm64
+  LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names
+  LINK_LIBRARIES = shark/libshark.a  vcpkg_installed/arm64-osx/lib/libfermat.a  vcpkg_installed/arm64-osx/lib/libturbo.a  vcpkg_installed/arm64-osx/lib/manual-link/libgmock_main.a  shark/libshark-parser.a  vcpkg_installed/arm64-osx/lib/libtomlplusplus.a  -framework CoreFoundation  vcpkg_installed/arm64-osx/lib/libgmock.a  vcpkg_installed/arm64-osx/lib/libgtest.a
+  OBJECT_DIR = tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = tests/compiler/compiler_compiler_smoke_test
+  TARGET_PDB = compiler_compiler_smoke_test.dbg
+  TARGET_SUPPORT_DIR = tests/compiler/CMakeFiles/compiler_compiler_smoke_test.dir
+
+
+#############################################
+# Utility command for test
+
+build tests/compiler/CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler && /Applications/CMake.app/Contents/bin/ctest
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build tests/compiler/test: phony tests/compiler/CMakeFiles/test.util
+
+
+#############################################
+# Utility command for edit_cache
+
+build tests/compiler/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler && /Applications/CMake.app/Contents/bin/cmake-gui -S/Users/cyclone/github/kumo-rpc/shark -B/Users/cyclone/github/kumo-rpc/shark/build-test
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build tests/compiler/edit_cache: phony tests/compiler/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build tests/compiler/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler && /Applications/CMake.app/Contents/bin/cmake --regenerate-during-build -S/Users/cyclone/github/kumo-rpc/shark -B/Users/cyclone/github/kumo-rpc/shark/build-test
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build tests/compiler/rebuild_cache: phony tests/compiler/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build tests/compiler/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build tests/compiler/CMakeFiles/install.util: CUSTOM_COMMAND tests/compiler/all
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler && /Applications/CMake.app/Contents/bin/cmake -P cmake_install.cmake
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build tests/compiler/install: phony tests/compiler/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build tests/compiler/CMakeFiles/install/local.util: CUSTOM_COMMAND tests/compiler/all
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler && /Applications/CMake.app/Contents/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build tests/compiler/install/local: phony tests/compiler/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build tests/compiler/CMakeFiles/install/strip.util: CUSTOM_COMMAND tests/compiler/all
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler && /Applications/CMake.app/Contents/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build tests/compiler/install/strip: phony tests/compiler/CMakeFiles/install/strip.util
+
+
+#############################################
+# Custom command for /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.sk.cc
+
+build /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.sk.cc /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.sk.h: CUSTOM_COMMAND /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.shark shark/sharkc || shark/libshark-parser.a shark/libshark.a shark/shark-parser_OBJECT shark/shark_OBJECT shark/sharkc
+  COMMAND = cd /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler && /Users/cyclone/github/kumo-rpc/shark/build-test/shark/sharkc -F /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.shark -I /Users/cyclone/github/kumo-rpc/shark -l cpp -o /Users/cyclone/github/kumo-rpc/shark && /Applications/CMake.app/Contents/bin/cmake -E cmake_echo_color --switch=ON --blue "generated /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.sk.cc" && /Applications/CMake.app/Contents/bin/cmake -E cmake_echo_color --switch=ON --blue "generated /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.sk.h"
+  DESC = Compiling shark schema /Users/cyclone/github/kumo-rpc/shark/tests/compiler/smoke.shark
+  restat = 1
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /Users/cyclone/github/kumo-rpc/shark/tests/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
 # Object build statements for EXECUTABLE target io_coded_stream_test
 
 
@@ -2521,6 +2823,8 @@ build tests/persist/json/install/strip: phony tests/persist/json/CMakeFiles/inst
 # =============================================================================
 # Target aliases.
 
+build compiler_compiler_smoke_test: phony tests/compiler/compiler_compiler_smoke_test
+
 build io_coded_stream_test: phony tests/io/io_coded_stream_test
 
 build json_json_md_test: phony tests/persist/json/json_json_md_test
@@ -2542,6 +2846,10 @@ build parser_parse_md_test: phony tests/parser/parser_parse_md_test
 build persist_test_messages_OBJECT: phony tests/persist/persist_test_messages_OBJECT
 
 build persist_test_messages_static: phony tests/persist/libpersist_test_messages.a
+
+build schema_schema_bind_test: phony tests/schema/schema_schema_bind_test
+
+build schema_schema_pool_test: phony tests/schema/schema_schema_pool_test
 
 build shark-parser_OBJECT: phony shark/shark-parser_OBJECT
 
@@ -2597,7 +2905,14 @@ build shark/codegen: phony
 #############################################
 # Folder: /Users/cyclone/github/kumo-rpc/shark/build-test/tests
 
-build tests/codegen: phony tests/parser/codegen tests/io/codegen tests/persist/codegen
+build tests/codegen: phony tests/parser/codegen tests/schema/codegen tests/compiler/codegen tests/io/codegen tests/persist/codegen
+
+# =============================================================================
+
+#############################################
+# Folder: /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler
+
+build tests/compiler/codegen: phony
 
 # =============================================================================
 
@@ -2651,6 +2966,13 @@ build tests/persist/wire/codegen: phony
 # =============================================================================
 
 #############################################
+# Folder: /Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema
+
+build tests/schema/codegen: phony
+
+# =============================================================================
+
+#############################################
 # Folder: /Users/cyclone/github/kumo-rpc/shark/build-test
 
 build all: phony shark/all tests/all
@@ -2667,7 +2989,14 @@ build shark/all: phony shark/shark-parser_OBJECT shark/libshark-parser.a shark/s
 #############################################
 # Folder: /Users/cyclone/github/kumo-rpc/shark/build-test/tests
 
-build tests/all: phony tests/parser/all tests/io/all tests/persist/all
+build tests/all: phony tests/parser/all tests/schema/all tests/compiler/all tests/io/all tests/persist/all
+
+# =============================================================================
+
+#############################################
+# Folder: /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler
+
+build tests/compiler/all: phony tests/compiler/compiler_compiler_smoke_test
 
 # =============================================================================
 
@@ -2719,20 +3048,27 @@ build tests/persist/toml/all: phony tests/persist/toml/toml_toml_roundtrip_test 
 build tests/persist/wire/all: phony tests/persist/wire/wire_wire_tag_test tests/persist/wire/wire_measure_test tests/persist/wire/wire_wire_plan_test tests/persist/wire/wire_wire_decide_test tests/persist/wire/wire_wire_serializer_test tests/persist/wire/wire_generated_pool_bind_test tests/persist/wire/wire_wire_deserializer_test
 
 # =============================================================================
+
+#############################################
+# Folder: /Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema
+
+build tests/schema/all: phony tests/schema/schema_schema_pool_test tests/schema/schema_schema_bind_test
+
+# =============================================================================
 # Built-in targets
 
 
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /Users/cyclone/github/kumo-rpc/shark/build-test/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/shark/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/parser/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/io/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/wire/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/shark/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/parser/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/io/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/wire/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CTestTestfile.cmake: RERUN_CMAKE | /Applications/CMake.app/Contents/share/cmake-4.4/Modules/BasicConfigVersion-SameMajorVersion.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDependentOption.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeFindDependencyMacro.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeGenericSystem.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckCXXSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckIncludeFileCXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckLibraryExists.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GNU.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGTest.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGit.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageMessage.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindThreads.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GNUInstallDirs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GoogleTest.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckCommon.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin-Initialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/UnixPaths.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake /Users/cyclone/github/kumo-rpc/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cc_generate.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_config.cmake.in /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cxx_config.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_deps.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_install_header.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_user_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_detect.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_level.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/kmcmake_arch.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_module.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/package/pkg_dump_template.pc.in /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/default_setting.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/git_commit.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_shared.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_static.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_benchmark.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_binary.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_interface.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_library.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_test.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_xxd.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_compiler_flags.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_product_interface.cmake /Users/cyclone/github/kumo-rpc/shark/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/shark/version.h.in /Users/cyclone/github/kumo-rpc/shark/tests/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/config.h.in /Users/cyclone/github/kumo-rpc/shark/tests/io/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/parser/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/json/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/text/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/toml/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/wire/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/vcpkg-configuration.json /Users/cyclone/github/kumo-rpc/shark/vcpkg.json /Users/cyclone/kumo-vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.4.2/CMakeCXXCompiler.cmake CMakeFiles/4.4.2/CMakeSystem.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfig.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfigVersion.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-debug.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-release.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets.cmake vcpkg_installed/arm64-osx/share/gtest/GTestConfig.cmake vcpkg_installed/arm64-osx/share/gtest/GTestConfigVersion.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets-debug.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets-release.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets.cmake vcpkg_installed/arm64-osx/share/qtest/qtestConfig.cmake vcpkg_installed/arm64-osx/share/qtest/qtestConfigVersion.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets-debug.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets-release.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets.cmake vcpkg_installed/arm64-osx/share/tomlplusplus/tomlplusplusConfig.cmake vcpkg_installed/arm64-osx/share/tomlplusplus/tomlplusplusConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfig.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-debug.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-release.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets.cmake
+build build.ninja /Users/cyclone/github/kumo-rpc/shark/build-test/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/shark/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/parser/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/io/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/wire/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/cmake_install.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/shark/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/parser/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/schema/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/compiler/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/io/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/wire/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/toml/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/text/CTestTestfile.cmake /Users/cyclone/github/kumo-rpc/shark/build-test/tests/persist/json/CTestTestfile.cmake: RERUN_CMAKE | /Applications/CMake.app/Contents/share/cmake-4.4/Modules/BasicConfigVersion-SameMajorVersion.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDependentOption.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeFindDependencyMacro.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeGenericSystem.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckCXXSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckIncludeFileCXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckLibraryExists.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GNU.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGTest.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGit.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageMessage.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindThreads.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GNUInstallDirs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GoogleTest.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckCommon.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin-Initialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/UnixPaths.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake /Users/cyclone/github/kumo-rpc/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cc_generate.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_config.cmake.in /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cxx_config.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_deps.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_install_header.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_user_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_detect.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_level.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/kmcmake_arch.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_module.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/package/pkg_dump_template.pc.in /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/default_setting.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/git_commit.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_shared.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_static.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_benchmark.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_binary.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_interface.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_library.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_test.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_xxd.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_compiler_flags.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_product_interface.cmake /Users/cyclone/github/kumo-rpc/shark/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/shark/version.h.in /Users/cyclone/github/kumo-rpc/shark/tests/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/compiler/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/config.h.in /Users/cyclone/github/kumo-rpc/shark/tests/io/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/parser/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/json/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/text/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/toml/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/wire/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/schema/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/vcpkg-configuration.json /Users/cyclone/github/kumo-rpc/shark/vcpkg.json /Users/cyclone/kumo-vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.4.2/CMakeCXXCompiler.cmake CMakeFiles/4.4.2/CMakeSystem.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfig.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfigVersion.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-debug.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-release.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets.cmake vcpkg_installed/arm64-osx/share/gtest/GTestConfig.cmake vcpkg_installed/arm64-osx/share/gtest/GTestConfigVersion.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets-debug.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets-release.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets.cmake vcpkg_installed/arm64-osx/share/qtest/qtestConfig.cmake vcpkg_installed/arm64-osx/share/qtest/qtestConfigVersion.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets-debug.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets-release.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets.cmake vcpkg_installed/arm64-osx/share/tomlplusplus/tomlplusplusConfig.cmake vcpkg_installed/arm64-osx/share/tomlplusplus/tomlplusplusConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfig.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-debug.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-release.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /Applications/CMake.app/Contents/share/cmake-4.4/Modules/BasicConfigVersion-SameMajorVersion.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDependentOption.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeFindDependencyMacro.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeGenericSystem.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckCXXSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckIncludeFileCXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckLibraryExists.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GNU.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGTest.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGit.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageMessage.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindThreads.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GNUInstallDirs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GoogleTest.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckCommon.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin-Initialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/UnixPaths.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake /Users/cyclone/github/kumo-rpc/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cc_generate.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_config.cmake.in /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cxx_config.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_deps.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_install_header.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_user_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_detect.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_level.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/kmcmake_arch.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_module.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/package/pkg_dump_template.pc.in /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/default_setting.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/git_commit.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_shared.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_static.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_benchmark.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_binary.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_interface.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_library.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_test.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_xxd.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_compiler_flags.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_product_interface.cmake /Users/cyclone/github/kumo-rpc/shark/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/shark/version.h.in /Users/cyclone/github/kumo-rpc/shark/tests/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/config.h.in /Users/cyclone/github/kumo-rpc/shark/tests/io/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/parser/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/json/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/text/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/toml/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/wire/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/vcpkg-configuration.json /Users/cyclone/github/kumo-rpc/shark/vcpkg.json /Users/cyclone/kumo-vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.4.2/CMakeCXXCompiler.cmake CMakeFiles/4.4.2/CMakeSystem.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfig.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfigVersion.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-debug.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-release.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets.cmake vcpkg_installed/arm64-osx/share/gtest/GTestConfig.cmake vcpkg_installed/arm64-osx/share/gtest/GTestConfigVersion.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets-debug.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets-release.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets.cmake vcpkg_installed/arm64-osx/share/qtest/qtestConfig.cmake vcpkg_installed/arm64-osx/share/qtest/qtestConfigVersion.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets-debug.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets-release.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets.cmake vcpkg_installed/arm64-osx/share/tomlplusplus/tomlplusplusConfig.cmake vcpkg_installed/arm64-osx/share/tomlplusplus/tomlplusplusConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfig.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-debug.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-release.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets.cmake: phony
+build /Applications/CMake.app/Contents/share/cmake-4.4/Modules/BasicConfigVersion-SameMajorVersion.cmake.in /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCXXInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeDependentOption.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeFindDependencyMacro.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeGenericSystem.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckCXXSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckIncludeFileCXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/CheckLibraryExists.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Compiler/GNU.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGTest.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindGit.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindPackageMessage.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/FindThreads.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GNUInstallDirs.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/GoogleTest.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckCommon.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Linker/AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Apple-Clang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin-Initialize.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Darwin.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/Linker/Apple-AppleClang.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/Platform/UnixPaths.cmake /Applications/CMake.app/Contents/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake /Users/cyclone/github/kumo-rpc/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cc_generate.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_config.cmake.in /Users/cyclone/github/kumo-rpc/shark/cmake/shark_cxx_config.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_deps.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_install_header.cmake /Users/cyclone/github/kumo-rpc/shark/cmake/shark_user_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_detect.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/arm/kmcmake_arch_level.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/arch/kmcmake_arch.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_module.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/kmcmake_option.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/package/pkg_dump_template.pc.in /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/default_setting.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/git_commit.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_shared.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_ar_static.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_benchmark.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_binary.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_interface.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_library.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_proto_object.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_test.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_cc_xxd.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_compiler_flags.cmake /Users/cyclone/github/kumo-rpc/shark/kmcmake/tools/kmcmake_product_interface.cmake /Users/cyclone/github/kumo-rpc/shark/shark/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/shark/version.h.in /Users/cyclone/github/kumo-rpc/shark/tests/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/compiler/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/config.h.in /Users/cyclone/github/kumo-rpc/shark/tests/io/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/parser/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/json/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/text/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/toml/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/persist/wire/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/tests/schema/CMakeLists.txt /Users/cyclone/github/kumo-rpc/shark/vcpkg-configuration.json /Users/cyclone/github/kumo-rpc/shark/vcpkg.json /Users/cyclone/kumo-vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.4.2/CMakeCXXCompiler.cmake CMakeFiles/4.4.2/CMakeSystem.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfig.cmake vcpkg_installed/arm64-osx/share/fermat/fermatConfigVersion.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-debug.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets-release.cmake vcpkg_installed/arm64-osx/share/fermat/fermatTargets.cmake vcpkg_installed/arm64-osx/share/gtest/GTestConfig.cmake vcpkg_installed/arm64-osx/share/gtest/GTestConfigVersion.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets-debug.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets-release.cmake vcpkg_installed/arm64-osx/share/gtest/GTestTargets.cmake vcpkg_installed/arm64-osx/share/qtest/qtestConfig.cmake vcpkg_installed/arm64-osx/share/qtest/qtestConfigVersion.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets-debug.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets-release.cmake vcpkg_installed/arm64-osx/share/qtest/qtestTargets.cmake vcpkg_installed/arm64-osx/share/tomlplusplus/tomlplusplusConfig.cmake vcpkg_installed/arm64-osx/share/tomlplusplus/tomlplusplusConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfig.cmake vcpkg_installed/arm64-osx/share/turbo/turboConfigVersion.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-debug.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets-release.cmake vcpkg_installed/arm64-osx/share/turbo/turboTargets.cmake: phony
 
 
 #############################################
