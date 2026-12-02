@@ -183,10 +183,10 @@ namespace shark::io {
         void Append(const char* bytes, size_t len);
         void Write(std::string_view str) { Append(str.data(), str.size()); }
 
-        [[nodiscard]] size_t bytes_written() {
+        [[nodiscard]] size_t bytes_written() const {
             return bytes_written_;
         }
-        [[nodiscard]] bool failed() { return failed_; }
+        [[nodiscard]] bool failed() const { return failed_; }
 
     private:
         io::ZeroCopyOutputStream* stream_;
