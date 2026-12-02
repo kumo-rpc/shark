@@ -14,6 +14,7 @@
 //
 
 #include <shark/io/zero_copy_stream.h>
+#include <shark/io/cord_stream.h>
 #include <turbo/log/logging.h>
 
 namespace shark::io {
