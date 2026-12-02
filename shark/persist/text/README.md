@@ -2,18 +2,17 @@ text format
 ===========
 
 Shark **text** is a **Message serialization** format at the same level as JSON:
-`Message ↔` human-readable text. It is not an AST or document DOM, and it is
-not the TOML config projection.
+`Message ↔` human-readable text. It is not an AST or document DOM, and it is not the TOML config projection.
 
-Reference: protobuf **TextFormat** (see `refs/skkk/shark/persist/text/text_format.*`).
-Shark text follows that layout; encoding is **schema-driven** (field type from
+Reference: protobuf **TextFormat** (see `refs/skkk/shark/persist/text/text_format.*`). Shark text follows that layout;
+encoding is **schema-driven** (field type from
 `TypeInfo` / field), same idea as the reference `cpp_type` switch.
 
-| Format | Role |
-|--------|------|
-| JSON / **text** | General Message serialization |
-| toml | Config projection (different tier) |
-| wire | On-wire binary |
+| Format          | Role                               |
+|-----------------|------------------------------------|
+| JSON / **text** | General Message serialization      |
+| toml            | Config projection (different tier) |
+| wire            | On-wire binary                     |
 
 ## Syntax (TextFormat)
 
@@ -43,8 +42,8 @@ values {
 
 ## Repeated read
 
-Always **append**. `mark` the field; each scalar/`[]` element appends into the
-list/set. No clear-then-replace on each occurrence.
+Always **append**. `mark` the field; each scalar/`[]` element appends into the list/set. No clear-then-replace on each
+occurrence.
 
 ## API
 

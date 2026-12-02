@@ -60,11 +60,11 @@ namespace shark {
         };
 
         struct Frame {
-            const TypeInfo* info{nullptr};
-            FrameKind kind{FrameKind::kStruct};
+            const TypeInfo* info { nullptr };
+            FrameKind kind { FrameKind::kStruct };
             std::string field_name;
-            bool in_field{false};
-            bool map_expect_key{true};
+            bool in_field { false };
+            bool map_expect_key { true };
             std::string pending_map_key;
         };
 
@@ -77,7 +77,7 @@ namespace shark {
 
         std::string out_;
         std::vector<Frame> stack_;
-        int indent_{0};
+        int indent_ { 0 };
     };
 
-}  // namespace shark
+} // namespace shark

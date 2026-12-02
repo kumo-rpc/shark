@@ -64,16 +64,16 @@ namespace shark {
         };
 
         struct Frame {
-            const TypeInfo* info{nullptr};
-            FrameKind kind{FrameKind::kTable};
-            toml::table* table{nullptr};
-            toml::array* array{nullptr};
-            uint16_t field_id{0};
-            bool in_field{false};
+            const TypeInfo* info { nullptr };
+            FrameKind kind { FrameKind::kTable };
+            toml::table* table { nullptr };
+            toml::array* array { nullptr };
+            uint16_t field_id { 0 };
+            bool in_field { false };
             std::string pending_key;
             std::string pending_map_key;
             // True while serializing an element of a top-level array-of-tables.
-            bool in_array_of_tables_element{false};
+            bool in_array_of_tables_element { false };
         };
 
         turbo::Status ensure_in_field() const;
@@ -86,8 +86,8 @@ namespace shark {
         std::string text_;
         std::vector<Frame> stack_;
         // Counts active list/set/map frames (for nesting rejection).
-        int container_depth_{0};
-        bool array_of_tables_active_{false};
+        int container_depth_ { 0 };
+        bool array_of_tables_active_ { false };
     };
 
     template <typename T>
@@ -121,4 +121,4 @@ namespace shark {
         return turbo::ok_status();
     }
 
-}  // namespace shark
+} // namespace shark

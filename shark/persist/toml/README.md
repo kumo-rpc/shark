@@ -1,26 +1,26 @@
 toml format (config)
 ====================
 
-TOML is a **configuration document** projection of Shark messages.
-It is **not** a general Message dump (unlike JSON). Unsupported shapes fail hard.
+TOML is a **configuration document** projection of Shark messages. It is **not** a general Message dump (unlike JSON).
+Unsupported shapes fail hard.
 
-Library: [toml++](https://github.com/marzer/tomlplusplus) via vcpkg `tomlplusplus`.
-Shark only maps Message ↔ `toml::table` / values; it does not implement a TOML parser.
+Library: [toml++](https://github.com/marzer/tomlplusplus) via vcpkg `tomlplusplus`. Shark only maps Message ↔
+`toml::table` / values; it does not implement a TOML parser.
 
 ## Mapping
 
-| Shark | TOML |
-|-------|------|
-| root struct | document table |
-| nested struct field | sub-table (`[a.b]` / dotted keys) |
-| bool / int / float / string | native TOML value |
-| optional unset | key omitted |
-| explicit NULL | **unsupported** (error) |
-| `list`/`set` of scalar or string | TOML array |
-| `list`/`set` of struct | **one** level of `[[array.of.tables]]` |
-| `map` with **string** keys | sub-table |
-| enum | underlying integer |
-| int128 / uint128 | decimal **string** |
+| Shark                            | TOML                                   |
+|----------------------------------|----------------------------------------|
+| root struct                      | document table                         |
+| nested struct field              | sub-table (`[a.b]` / dotted keys)      |
+| bool / int / float / string      | native TOML value                      |
+| optional unset                   | key omitted                            |
+| explicit NULL                    | **unsupported** (error)                |
+| `list`/`set` of scalar or string | TOML array                             |
+| `list`/`set` of struct           | **one** level of `[[array.of.tables]]` |
+| `map` with **string** keys       | sub-table                              |
+| enum                             | underlying integer                     |
+| int128 / uint128                 | decimal **string**                     |
 
 Root must be a plain struct (not list/set/map).
 

@@ -60,15 +60,15 @@ namespace shark {
     private:
         struct MapEntry {
             std::string key;
-            const toml::node* value{nullptr};
+            const toml::node* value { nullptr };
         };
 
         struct Frame {
-            const toml::node* node{nullptr};
-            std::size_t cursor{0};
-            bool is_array{false};
-            bool is_map_table{false};
-            bool is_map_key{false};
+            const toml::node* node { nullptr };
+            std::size_t cursor { 0 };
+            bool is_array { false };
+            bool is_map_table { false };
+            bool is_map_key { false };
             std::string map_key;
             std::vector<MapEntry> map_entries;
         };
@@ -82,4 +82,4 @@ namespace shark {
         std::vector<Frame> stack_;
     };
 
-}  // namespace shark
+} // namespace shark
