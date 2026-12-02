@@ -1,1 +1,0 @@
-#define UNICODE_IMPLEMENTATION ppc64
