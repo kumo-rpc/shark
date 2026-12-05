@@ -85,6 +85,9 @@ namespace shark {
             return unknown_field;
         }
 
+       [[nodiscard]] virtual bool is_dynamic() const {
+            return false;
+        }
     protected:
         std::vector<Entity> unknown_field;
     };

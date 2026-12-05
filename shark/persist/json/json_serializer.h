@@ -57,9 +57,9 @@ namespace shark {
 
     private:
         struct Frame {
-            const TypeInfo* info{nullptr};
-            uint16_t field_id{0};
-            bool in_field{false};
+            const TypeInfo* info { nullptr };
+            uint16_t field_id { 0 };
+            bool in_field { false };
         };
 
         rapidjson::StringBuffer buffer_;
@@ -67,4 +67,4 @@ namespace shark {
         std::vector<Frame> stack_;
     };
 
-}  // namespace shark
+} // namespace shark

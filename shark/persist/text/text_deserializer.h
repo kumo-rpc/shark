@@ -74,19 +74,19 @@ namespace shark {
                 kString,
                 kIdent,
             };
-            Type type{Type::kNumber};
-            bool bool_value{false};
+            Type type { Type::kNumber };
+            bool bool_value { false };
             std::string text;
         };
 
         struct Frame {
-            FrameKind kind{FrameKind::kMessage};
-            bool close_brace{false};
-            ScalarValue scalar{};
-            std::size_t array_remaining{0};
-            bool array_open{false};
+            FrameKind kind { FrameKind::kMessage };
+            bool close_brace { false };
+            ScalarValue scalar { };
+            std::size_t array_remaining { 0 };
+            bool array_open { false };
             // Single repeated message element: '{' already consumed.
-            bool pending_message_element{false};
+            bool pending_message_element { false };
         };
 
         void skip_trivia();
@@ -107,4 +107,4 @@ namespace shark {
         std::vector<Frame> stack_;
     };
 
-}  // namespace shark
+} // namespace shark

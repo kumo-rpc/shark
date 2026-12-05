@@ -58,8 +58,8 @@ namespace shark {
         struct Frame {
             std::string_view value;
             std::vector<std::string_view> array_elements;
-            bool array_parsed{false};
-            std::size_t array_cursor{0};
+            bool array_parsed { false };
+            std::size_t array_cursor { 0 };
         };
 
         [[nodiscard]] std::string_view current() const;
@@ -76,4 +76,4 @@ namespace shark {
         std::vector<Frame> stack_;
     };
 
-}  // namespace shark
+} // namespace shark
